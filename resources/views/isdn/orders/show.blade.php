@@ -1,219 +1,226 @@
 @extends('layouts.isdn')
 
 @section('content')
-    <div class="d-flex align-items-center justify-content-between mb-3">
-        <div>
-            <h1 class="h4 mb-0">Order {{ $order->order_number }}</h1>
-            <div class="text-muted">Status: {{ $order->status }}</div>
-        </div>
-        <a href="{{ route('orders.invoice', $order) }}" class="btn btn-outline-primary btn-sm">View invoice</a>
-    </div>
-
-    <div class="row g-3">
-        <div class="col-lg-8">
-            <div class="card">
-                <div class="card-header fw-semibold">Order Items</div>
-                <div class="card-body p-0">
-                    <div class="table-responsive">
-                        <table class="table mb-0">
-                            <thead>
-                            <tr>
-                                <th>Product</th>
-                                <th class="text-end">Unit</th>
-                                <th class="text-end">Qty</th>
-                                <th class="text-end">Line</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            @foreach($order->items as $item)
-                                <tr>
-                                    <td>{{ $item->product->name }}</td>
-                                    <td class="text-end">{{ number_format($item->unit_price, 2) }}</td>
-                                    <td class="text-end">{{ $item->quantity }}</td>
-                                    <td class="text-end">{{ number_format($item->line_total, 2) }}</td>
-                                </tr>
-                            @endforeach
-                            </tbody>
-                            <tfoot>
-                            <tr>
-                                <td colspan="3" class="text-end fw-semibold">Total</td>
-                                <td class="text-end fw-semibold">{{ number_format($order->total_amount, 2) }}</td>
-                            </tr>
-                            </tfoot>
-                        </table>
+<div class="row g-4 mt-2 mb-5">
+    <div class="col-lg-12">
+        <div class="p-4 rounded-4 bg-white shadow-sm border-start border-4 border-primary mb-4">
+            <div class="row align-items-center">
+                <div class="col">
+                    <div class="text-muted small fw-bold text-uppercase mb-1">Order Transaction Detail</div>
+                    <h2 class="fw-bold mb-0 text-dark">REF: {{ $order->order_number }}</h2>
+                    <div class="mt-2 text-muted small"><i class="fa-solid fa-clock me-1"></i> Recorded on {{ $order->created_at->format('M d, Y | H:i') }}</div>
+                </div>
+                <div class="col-auto">
+                    <div class="btn-group shadow-sm rounded-pill overflow-hidden">
+                        <a href="{{ route('orders.index') }}" class="btn btn-outline-secondary border-0 fw-bold px-4"><i class="fa-solid fa-arrow-left me-2"></i> Back to List</a>
+                        <button class="btn btn-primary fw-bold px-4"><i class="fa-solid fa-print me-2"></i> Print Invoice</button>
                     </div>
                 </div>
             </div>
-
-            @if($order->delivery)
-            <div class="card mt-3">
-                <div class="card-header fw-semibold">Live Delivery Tracking</div>
-                <div class="card-body">
-                    <div id="map-placeholder" style="width: 100%; height: 350px; background-color: #e9ecef; border-radius: 4px; z-index: 1;" class="mb-3"></div>
-                    <div id="distance-display" class="mb-3 fw-bold text-primary fs-5"></div>
-                    
-                    @if($order->delivery->last_lat && $order->delivery->last_lng)
-                        <div class="mb-2"><span class="text-muted">Driver Position:</span> <span id="pos-text">{{ $order->delivery->last_lat }}, {{ $order->delivery->last_lng }}</span></div>
-                        <div><span class="text-muted">Updated:</span> <span id="time-text">{{ $order->delivery->last_position_at ? $order->delivery->last_position_at->diffForHumans() : '-' }}</span></div>
-                    @else
-                        <div class="text-muted" id="initial-no-data">Waiting for driver location...</div>
-                    @endif
-                </div>
-            </div>
-            @endif
         </div>
-        <div class="col-lg-4">
-            <div class="card mb-3">
-                <div class="card-header fw-semibold">Customer & RDC</div>
-                <div class="card-body">
-                    <div><span class="text-muted">Customer:</span> {{ $order->user->name }}</div>
-                    <div><span class="text-muted">Email:</span> {{ $order->user->email }}</div>
-                    <hr>
-                    <div><span class="text-muted">RDC:</span> {{ $order->rdcCenter?->code ?? '-' }}</div>
+    </div>
+
+    <!-- Status Control Bar -->
+    <div class="col-12">
+        <div class="card border-0 shadow-sm rounded-4 p-4 overflow-hidden mb-4 border-top border-4 border-info">
+            <div class="row align-items-center">
+                <div class="col-md-3">
+                    <div class="fw-bold text-dark small mb-1">CURRENT STATUS</div>
+                    <span class="badge rounded-pill bg-primary bg-opacity-10 text-primary border border-primary px-3 py-2 fw-semibold">{{ $order->status }}</span>
                 </div>
-            </div>
-
-            <div class="card mb-3">
-                <div class="card-header fw-semibold">Delivery</div>
-                <div class="card-body">
-                    @if($order->delivery)
-                        <div><span class="text-muted">Tracking:</span> {{ $order->delivery->tracking_code ?? '-' }}</div>
-                        <div><span class="text-muted">Status:</span> {{ $order->delivery->status }}</div>
-                        <div><span class="text-muted">Scheduled:</span> {{ optional($order->delivery->scheduled_at)->format('Y-m-d H:i') ?? '-' }}</div>
-                        <div><span class="text-muted">Driver:</span> {{ $order->delivery->driver?->name ?? 'Unassigned' }}</div>
-
-                        @if($order->delivery_lat && $order->delivery_lng)
-                            <div class="mt-2"><span class="text-muted">Destination:</span> {{ $order->delivery_lat }}, {{ $order->delivery_lng }}</div>
-                        @endif
-                    @else
-                        <div class="text-muted">No delivery record yet.</div>
-                    @endif
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="card-header fw-semibold">Payment / Invoice</div>
-                <div class="card-body">
-                    @if($order->payment)
-                        <div><span class="text-muted">Status:</span> {{ $order->payment->status }}</div>
-                        <div><span class="text-muted">Method:</span> {{ $order->payment->method }}</div>
-                        <div><span class="text-muted">Amount:</span> {{ number_format($order->payment->amount, 2) }}</div>
-                        <div class="text-muted small mt-2">Online payment integration placeholder.</div>
-                    @else
-                        <div class="text-muted">No payment record yet.</div>
-                    @endif
+                <div class="col-md-9 text-md-end mt-3 mt-md-0">
+                    <form action="{{ route('orders.update', $order) }}" method="POST" class="d-flex align-items-center justify-content-md-end gap-2">
+                        @csrf @method('PUT')
+                        <span class="fw-bold text-muted small me-2">Transition Order Status:</span>
+                        <div class="input-group" style="width: 260px;">
+                            <select name="status" class="form-select border-2 rounded-start-pill shadow-none" required>
+                                <option value="Pending" @selected($order->status == 'Pending')>Pending Payment</option>
+                                <option value="Confirmed" @selected($order->status == 'Confirmed')>Order Confirmed</option>
+                                <option value="Shipped" @selected($order->status == 'Shipped')>Shipped (In Transit)</option>
+                                <option value="Delivered" @selected($order->status == 'Delivered')>Delivered to User</option>
+                                <option value="Cancelled" @selected($order->status == 'Cancelled')>Cancelled Order</option>
+                            </select>
+                            <button class="btn btn-info rounded-end-pill px-4 fw-bold text-white shadow-sm border-2">Update Stage</button>
+                        </div>
+                    </form>
                 </div>
             </div>
         </div>
     </div>
 
-    @if($order->delivery)
-    @push('styles')
-        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
-    @endpush
+    <!-- Main Content Grid -->
+    <div class="col-lg-8">
+        <!-- Order Items Card -->
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
+            <div class="card-header bg-white p-4 border-0 border-bottom d-flex justify-content-between align-items-center">
+                <h5 class="fw-bold mb-0">Purchased Products</h5>
+                <span class="badge bg-light text-dark fw-bold">{{ $order->items->count() }} Total Items</span>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table align-middle table-hover mb-0">
+                        <thead class="bg-light text-muted small">
+                            <tr>
+                                <th class="ps-4">PRODUCT / SKU</th>
+                                <th>UNIT PRICE</th>
+                                <th class="text-center">QTY</th>
+                                <th class="text-end pe-4">SUBTOTAL</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach($order->items as $item)
+                                <tr>
+                                    <td class="ps-4 py-3">
+                                        <div class="d-flex align-items-center">
+                                            <div class="bg-light rounded p-2 me-3" style="width: 40px; height: 40px;">
+                                                <i class="fa-solid fa-box text-muted"></i>
+                                            </div>
+                                            <div>
+                                                <div class="fw-bold text-dark mb-0">{{ $item->product->name }}</div>
+                                                <div class="text-muted small">ID: {{ $item->product->id }}</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="small fw-semibold text-muted">${{ number_format($item->price, 2) }}</td>
+                                    <td class="text-center"><span class="badge bg-secondary opacity-75">{{ $item->quantity }}</span></td>
+                                    <td class="text-end pe-4 fw-bold text-dark">${{ number_format($item->price * $item->quantity, 2) }}</td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                        <tfoot class="bg-light border-top">
+                            <tr>
+                                <td colspan="3" class="text-end fw-bold text-muted small py-3">Order Total Gross Revenue:</td>
+                                <td class="text-end pe-4 fw-bold text-primary fs-5">${{ number_format($order->total_amount, 2) }}</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
 
-    @push('scripts')
-        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-        <script>
-            document.addEventListener("DOMContentLoaded", function () {
-                const map = L.map('map-placeholder').setView([0, 0], 2);
-                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                    maxZoom: 19,
-                    attribution: '© OpenStreetMap'
-                }).addTo(map);
+        <!-- Tracking Map Widget -->
+        @if($order->status != 'Pending' && $order->delivery)
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
+                <div class="card-header bg-white p-4 border-0 d-flex justify-content-between align-items-center">
+                    <h5 class="fw-bold mb-0">Fleet Logistics / Real-time Route</h5>
+                    <div id="distance-display" class="badge rounded-pill bg-success px-3 py-2 fw-bold" style="font-size: 0.8rem;">Awaiting position update...</div>
+                </div>
+                <div id="tracking-map" style="width: 100%; height: 450px; background-color: #f1f5f9; z-index: 1;"></div>
+            </div>
+        @endif
+    </div>
 
-                const bounds = [];
-                let driverMarker = null;
-                let routeLine = null;
+    <!-- Right Sidebar -->
+    <div class="col-lg-4">
+        <!-- Customer Info -->
+        <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden p-4">
+            <h6 class="fw-bold text-muted small mb-3 text-uppercase"><i class="fa-solid fa-address-card me-2"></i> Client Information</h6>
+            <div class="d-flex align-items-center p-3 bg-light rounded-3 mb-3">
+                <div class="bg-primary bg-opacity-10 text-primary p-3 rounded-circle me-3">
+                    <i class="fa-solid fa-user-tie fs-4"></i>
+                </div>
+                <div>
+                    <div class="fw-bold text-dark mb-0 fs-6">{{ $order->user->name }}</div>
+                    <div class="text-muted small mb-0">{{ $order->user->email }}</div>
+                </div>
+            </div>
+            <div class="small fw-bold text-muted mb-1">Shipping Destination Map point:</div>
+            <div class="alert alert-info border-0 py-2 small mb-0 fw-bold">
+                <i class="fa-solid fa-location-dot me-2"></i> {{ $order->delivery_lat }}, {{ $order->delivery_lng }}
+            </div>
+        </div>
 
-                const driverIcon = L.icon({
-                    iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-red.png',
-                    shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png',
-                    iconSize: [25, 41],
-                    iconAnchor: [12, 41],
-                    popupAnchor: [1, -34],
-                    shadowSize: [41, 41]
-                });
+        <!-- Fulfillment Center -->
+        <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden p-4 bg-dark text-white">
+            <h6 class="fw-bold text-white-50 small mb-4 text-uppercase"><i class="fa-solid fa-industry me-2"></i> Fulfillment Center</h6>
+            <div class="d-flex align-items-center">
+                <div class="bg-white bg-opacity-10 text-white p-3 rounded-circle me-3 border border-white border-opacity-25">
+                    <i class="fa-solid fa-warehouse fs-4"></i>
+                </div>
+                <div>
+                    <div class="fw-bold text-white mb-0 h5">{{ $order->rdcCenter?->name }}</div>
+                    <div class="text-white-50 small mb-0">RDC CODE: {{ $order->rdcCenter?->code }}</div>
+                </div>
+            </div>
+        </div>
 
-                @if($order->delivery_lat && $order->delivery_lng)
-                    const destLat = {{ $order->delivery_lat }};
-                    const destLng = {{ $order->delivery_lng }};
-                    L.marker([destLat, destLng], {
-                        title: "Customer Destination"
-                    }).addTo(map).bindPopup("<b>Your Destination</b>");
-                    bounds.push([destLat, destLng]);
-                @endif
-
-                function updateDriverPosition(lat, lng, humanTime) {
-                    if (driverMarker) {
-                        driverMarker.setLatLng([lat, lng]);
-                        driverMarker.getPopup().setContent("<b>Driver Location</b><br>Updated " + humanTime);
-                    } else {
-                        driverMarker = L.marker([lat, lng], {
-                            icon: driverIcon,
-                            title: "Driver"
-                        }).addTo(map).bindPopup("<b>Driver Location</b><br>Updated " + humanTime);
-                    }
-
-                    @if($order->delivery_lat && $order->delivery_lng)
-                        const dLat = parseFloat(lat);
-                        const dLng = parseFloat(lng);
-                        const destL = parseFloat(destLat);
-                        const destG = parseFloat(destLng);
-
-                        if (routeLine) {
-                            routeLine.setLatLngs([[destL, destG], [dLat, dLng]]);
-                        } else {
-                            routeLine = L.polyline([[destL, destG], [dLat, dLng]], {
-                                color: '#0d6efd', weight: 4, opacity: 0.7, dashArray: '10, 10'
-                            }).addTo(map);
-                        }
-
-                        const distanceMeters = map.distance([destL, destG], [dLat, dLng]);
-                        const distanceText = distanceMeters < 1000 
-                            ? Math.round(distanceMeters) + ' meters away'
-                            : (distanceMeters / 1000).toFixed(2) + ' km away';
-                        
-                        const distEl = document.getElementById('distance-display');
-                        if (distEl) distEl.innerText = '📍 Driver is approx. ' + distanceText;
-                    @endif
-                    
-                    const posText = document.getElementById('pos-text');
-                    if (posText) posText.innerText = lat.toFixed(5) + ', ' + lng.toFixed(5);
-                    
-                    const timeText = document.getElementById('time-text');
-                    if (timeText) timeText.innerText = humanTime;
-                    
-                    const noData = document.getElementById('initial-no-data');
-                    if (noData) noData.style.display = 'none';
-                }
-
-                @if($order->delivery->last_lat && $order->delivery->last_lng)
-                    updateDriverPosition(
-                        {{ $order->delivery->last_lat }}, 
-                        {{ $order->delivery->last_lng }}, 
-                        "{{ $order->delivery->last_position_at ? $order->delivery->last_position_at->diffForHumans() : 'recently' }}"
-                    );
-                    bounds.push([{{ $order->delivery->last_lat }}, {{ $order->delivery->last_lng }}]);
-                @endif
-
-                if (bounds.length > 0) {
-                    map.fitBounds(bounds, { padding: [50, 50], maxZoom: 15 });
-                }
-
-                setInterval(() => {
-                    fetch('/deliveries/{{ $order->delivery->id }}/tracking-data', { headers: { 'ngrok-skip-browser-warning': 'true' } })
-                        .then(res => res.json())
-                        .then(data => {
-                            if (data.last_lat && data.last_lng) {
-                                updateDriverPosition(data.last_lat, data.last_lng, data.last_position_at_human);
-                            }
-                        })
-                        .catch(err => console.error("Error fetching tracking data"));
-                }, 5000);
-            });
-        </script>
-    @endpush
-    @endif
+        <!-- Payment Details -->
+        @if($order->payment)
+            <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden p-4">
+                <h6 class="fw-bold text-muted small mb-3 text-uppercase"><i class="fa-solid fa-money-bill-transfer me-2"></i> Payment Status</h6>
+                <div class="d-flex align-items-center justify-content-between p-3 border rounded-3 mb-3">
+                    <div>
+                        <div class="fw-bold text-dark small">REF: {{ $order->payment->reference }}</div>
+                        <div class="text-muted small">Channel: {{ $order->payment->method }}</div>
+                    </div>
+                    <span class="badge border border-2 px-3 py-2 rounded-pill border-success bg-success bg-opacity-10 text-success small">
+                        {{ $order->payment->status }}
+                    </span>
+                </div>
+                <div class="fw-bold text-center text-muted small">Payment amount: ${{ number_format($order->payment->amount, 2) }}</div>
+            </div>
+        @endif
+    </div>
+</div>
 @endsection
 
+@push('styles')
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+@endpush
+
+@push('scripts')
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+@if($order->delivery && $order->status != 'Pending')
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const map = L.map('tracking-map').setView([0, 0], 13);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+        let driverMarker = null;
+        let customerMarker = null;
+        let routeLine = null;
+
+        const customerIcon = L.divIcon({
+            html: '<div style="background-color:#4f46e5; width:30px; height:30px; border-radius:50%; border:3px solid white; box-shadow:0 0 10px rgba(0,0,0,0.2); display:flex; align-items:center; justify-content:center;"><i class="fa-solid fa-house text-white" style="font-size:12px;"></i></div>',
+            iconSize: [30, 30], className: ''
+        });
+        const driverIcon = L.divIcon({
+            html: '<div style="background-color:#ef4444; width:36px; height:36px; border-radius:50%; border:3px solid white; box-shadow:0 0 15px rgba(239, 68, 68, 0.4); display:flex; align-items:center; justify-content:center;"><i class="fa-solid fa-motorcycle text-white" style="font-size:16px;"></i></div>',
+            iconSize: [36, 36], className: ''
+        });
+
+        function fetchTracking() {
+            fetch(`/deliveries/{{ $order->id }}/tracking-data`, {
+                headers: { 'ngrok-skip-browser-warning': 'true' }
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (!data.customer || !data.driver) return;
+
+                const cPos = [parseFloat(data.customer.lat), parseFloat(data.customer.lng)];
+                const dPos = [parseFloat(data.driver.lat), parseFloat(data.driver.lng)];
+
+                if (!customerMarker) customerMarker = L.marker(cPos, {icon: customerIcon}).addTo(map);
+                if (!driverMarker) driverMarker = L.marker(dPos, {icon: driverIcon}).addTo(map);
+                else driverMarker.setLatLng(dPos);
+
+                if (routeLine) map.removeLayer(routeLine);
+                routeLine = L.polyline([cPos, dPos], {color: '#4f46e5', dashArray: '5, 10', weight: 4, opacity: 0.6}).addTo(map);
+
+                const bounds = L.latLngBounds([cPos, dPos]);
+                map.fitBounds(bounds, {padding: [100, 100]});
+
+                const distKm = map.distance(cPos, dPos) / 1000;
+                const distDisp = document.getElementById('distance-display');
+                if (distDisp) {
+                    distDisp.innerHTML = `<i class="fa-solid fa-route me-1"></i> Driver is ${distKm.toFixed(1)} km away from user`;
+                }
+            });
+        }
+
+        fetchTracking();
+        setInterval(fetchTracking, 15000);
+    });
+</script>
+@endif
+@endpush

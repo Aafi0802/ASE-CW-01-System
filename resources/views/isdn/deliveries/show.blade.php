@@ -1,256 +1,149 @@
 @extends('layouts.isdn')
 
 @section('content')
-    <div class="d-flex align-items-center justify-content-between mb-3">
-        <div>
-            <h1 class="h4 mb-0">Delivery {{ $delivery->tracking_code ?? ('#'.$delivery->id) }}</h1>
-            <div class="text-muted">Order: <a href="{{ route('orders.show', $delivery->order) }}">{{ $delivery->order->order_number }}</a></div>
+<div class="row g-4 mt-2">
+    <div class="col-lg-12">
+        <div class="p-4 rounded-4 bg-white shadow-sm border-start border-4 border-info mb-4 d-flex justify-content-between align-items-center">
+            <div>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-1">
+                        <li class="breadcrumb-item small"><a href="{{ route('deliveries.index') }}" class="text-secondary text-decoration-none">Operations</a></li>
+                        <li class="breadcrumb-item small active" aria-current="page">{{ $delivery->tracking_code }}</li>
+                    </ol>
+                </nav>
+                <h2 class="fw-bold mb-0 text-dark">
+                    <i class="fa-solid fa-satellite-dish text-info me-2"></i> Tracking Logistics: {{ $delivery->tracking_code }}
+                </h2>
+                <div class="mt-2">
+                    <span class="badge rounded-pill border border-2 px-3 py-2 
+                        @if($delivery->status == 'Delivered') border-success bg-success bg-opacity-10 text-success @else border-info bg-info bg-opacity-10 text-info @endif">
+                        {{ $delivery->status }}
+                    </span>
+                    <span class="ms-3 text-muted small"><i class="fa-regular fa-clock me-1"></i> Updated {{ $delivery->updated_at->format('M d, Y | H:i') }}</span>
+                </div>
+            </div>
+            <a href="{{ route('orders.show', $delivery->order) }}" class="btn btn-outline-info rounded-pill px-4 fw-bold">
+                <i class="fa-solid fa-file-invoice-dollar me-2"></i> View Related Order Details
+            </a>
         </div>
     </div>
 
-    <div class="row g-3">
-        <div class="col-lg-7">
-            <div class="card">
-                <div class="card-header fw-semibold">Status</div>
-                <div class="card-body">
-                    <div class="mb-2"><span class="text-muted">Current:</span> <span class="badge bg-secondary">{{ $delivery->status }}</span></div>
-                    <div class="mb-2"><span class="text-muted">Scheduled:</span> {{ optional($delivery->scheduled_at)->format('Y-m-d H:i') ?? '-' }}</div>
-                    <div class="mb-2"><span class="text-muted">Delivered:</span> {{ optional($delivery->delivered_at)->format('Y-m-d H:i') ?? '-' }}</div>
-                    <div><span class="text-muted">Route notes:</span> {{ $delivery->route_notes ?? '-' }}</div>
-                    
-                    @if($delivery->order->delivery_lat && $delivery->order->delivery_lng)
-                        <hr>
-                        <div><span class="text-muted">Customer Destination:</span> {{ $delivery->order->delivery_lat }}, {{ $delivery->order->delivery_lng }}</div>
-                    @endif
-                </div>
+    <!-- Active Map Widget -->
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
+             <div class="card-header bg-white p-4 border-0 d-flex justify-content-between align-items-center">
+                <h5 class="fw-bold mb-0 text-indigo-900">Live Agent Geo-Tracking Pipeline</h5>
+                <div id="distance-display" class="badge rounded-pill bg-info px-3 py-2 fw-bold text-white shadow-sm" style="font-size: 0.8rem;">Pinging agent sensor...</div>
             </div>
-
-            <div class="card mt-3">
-                <div class="card-header fw-semibold">Live Tracking</div>
-                <div class="card-body">
-                    <div id="map-placeholder" style="width: 100%; height: 350px; background-color: #e9ecef; border-radius: 4px; z-index: 1;" class="mb-3"></div>
-                    <div id="distance-display" class="mb-3 fw-bold text-primary fs-5"></div>
-                    @if($delivery->last_lat && $delivery->last_lng)
-                        <div class="mb-2"><span class="text-muted">Last Known Position:</span> <span id="pos-text">{{ $delivery->last_lat }}, {{ $delivery->last_lng }}</span></div>
-                        <div><span class="text-muted">Updated:</span> <span id="time-text">{{ $delivery->last_position_at ? $delivery->last_position_at->diffForHumans() : '-' }}</span></div>
-                    @else
-                        <div class="text-muted" id="initial-no-data">Waiting for driver location...</div>
-                    @endif
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-5">
-            <div class="card">
-                <div class="card-header fw-semibold">Update (Logistics)</div>
-                <div class="card-body">
-                    @if(auth()->user()?->role?->slug === 'logistics_staff' || auth()->user()?->role?->slug === 'admin')
-                        <form method="POST" action="{{ route('deliveries.update', $delivery) }}">
-                            @csrf
-                            @method('PUT')
-
-                            <div class="mb-3">
-                                <label class="form-label">Status</label>
-                                <select class="form-select" name="status" required>
-                                    @foreach(['Scheduled','In Transit','Delivered','Failed'] as $st)
-                                        <option value="{{ $st }}" @selected(old('status', $delivery->status) === $st)>{{ $st }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                            <div class="mb-3">
-                                <label class="form-label">Route notes</label>
-                                <input class="form-control" name="route_notes" value="{{ old('route_notes', $delivery->route_notes) }}">
-                            </div>
-
-                            <button class="btn btn-primary w-100">Save Update</button>
-                        </form>
-
-                        @if(auth()->user()?->role?->slug === 'logistics_staff')
-                            <hr class="my-4">
-                            <h6 class="mb-3">Live Location Update</h6>
-                            <button type="button" class="btn btn-outline-info w-100 mb-2" onclick="updateDriverLocation()">
-                                📍 Ping My Location
-                            </button>
-                            <div id="location-status" class="form-text small text-muted"></div>
-
-                            <script>
-                                function updateDriverLocation() {
-                                    const statusEl = document.getElementById('location-status');
-                                    
-                                    if (!confirm("IslandLink needs to access your current location. Allow?")) {
-                                        statusEl.className = 'form-text small text-muted';
-                                        statusEl.innerText = 'Location update cancelled.';
-                                        return;
-                                    }
-
-                                    statusEl.innerText = 'Getting location...';
-
-                                    if (!navigator.geolocation) {
-                                        statusEl.className = 'form-text small text-danger';
-                                        statusEl.innerText = 'Geolocation not supported by your browser.';
-                                        return;
-                                    }
-
-                                    navigator.geolocation.getCurrentPosition(
-                                        (position) => {
-                                            const lat = position.coords.latitude;
-                                            const lng = position.coords.longitude;
-                                            
-                                            fetch('/driver/deliveries/{{ $delivery->id }}/location', {
-                                                method: 'PUT',
-                                                headers: {
-                                                    'Content-Type': 'application/json',
-                                                    'X-CSRF-TOKEN': '{{ csrf_token() }}',
-                                                    'ngrok-skip-browser-warning': 'true'
-                                                },
-                                                body: JSON.stringify({ lat: lat, lng: lng })
-                                            })
-                                            .then(async response => {
-                                                if (!response.ok) {
-                                                    const text = await response.text();
-                                                    throw new Error('Backend returned ' + response.status + ': ' + text.substring(0, 50));
-                                                }
-                                                return response.json();
-                                            })
-                                            .then(data => {
-                                                if(data.success) {
-                                                    statusEl.className = 'form-text small text-success';
-                                                    statusEl.innerText = 'Location updated successfully.';
-                                                    setTimeout(() => window.location.reload(), 1000);
-                                                } else {
-                                                    statusEl.className = 'form-text small text-danger';
-                                                    statusEl.innerText = 'Failed to update location.';
-                                                }
-                                            })
-                                            .catch(err => {
-                                                console.error(err);
-                                                statusEl.className = 'form-text small text-danger';
-                                                statusEl.innerText = 'Error occurred updating location.';
-                                            });
-                                        },
-                                        (error) => {
-                                            console.error(error);
-                                            statusEl.className = 'form-text small text-danger';
-                                            statusEl.innerText = 'Unable to get location. Check permissions.';
-                                        }
-                                    );
-                                }
-                            </script>
-                        @endif
-
-                    @else
-                        <div class="text-muted">You don’t have permission to update deliveries.</div>
-                    @endif
-                </div>
+            <div id="tracking-map" style="width: 100%; height: 600px; background-color: #f1f5f9; z-index: 1;"></div>
+            <div class="card-footer bg-light p-4 border-0 d-flex justify-content-between align-items-center">
+                <div class="small text-muted"><i class="fa-solid fa-info-circle me-1"></i> Data automatically refreshes every 5 seconds for precision logistics.</div>
+                <button class="btn btn-sm btn-light border fw-bold text-info shadow-none" onclick="window.location.reload();">Manual Reset</button>
             </div>
         </div>
     </div>
 
-    @push('styles')
-        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
-    @endpush
+    <!-- Agent & Destination Sidebar -->
+    <div class="col-lg-4">
+        <!-- Agent Statistics Card -->
+        <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden p-4">
+            <h6 class="fw-bold text-muted small mb-4 text-uppercase"><i class="fa-solid fa-id-card-clip me-2"></i> Delivery Personnel</h6>
+            <div class="d-flex align-items-center mb-4">
+                <div class="bg-indigo-100 p-3 rounded-circle me-3" style="background: var(--primary-light); color: var(--primary-brand);">
+                    <i class="fa-solid fa-user-ninja fs-3"></i>
+                </div>
+                <div>
+                    <div class="fw-bold text-dark h5 mb-0">{{ $delivery->driver->name ?? 'Unallocated' }}</div>
+                    <div class="text-muted small">Assigned Fleet Agent</div>
+                </div>
+            </div>
+            @if($delivery->driver)
+                <div class="grid grid-cols-2 gap-3 mb-0">
+                    <div class="bg-light p-3 rounded-3 mb-2">
+                        <div class="text-muted small fw-bold text-uppercase">Vehicle Tracked</div>
+                        <div class="fw-bold text-indigo-900">ISDN-FL-{{ $delivery->id + 100 }}</div>
+                    </div>
+                </div>
+            @endif
+        </div>
 
-    @push('scripts')
-        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-        <script>
-            document.addEventListener("DOMContentLoaded", function () {
-                const map = L.map('map-placeholder').setView([0, 0], 2);
-                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                    maxZoom: 19,
-                    attribution: '© OpenStreetMap'
-                }).addTo(map);
-
-                const bounds = [];
-                let driverMarker = null;
-                let routeLine = null;
-
-                const driverIcon = L.icon({
-                    iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-red.png',
-                    shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png',
-                    iconSize: [25, 41],
-                    iconAnchor: [12, 41],
-                    popupAnchor: [1, -34],
-                    shadowSize: [41, 41]
-                });
-
-                @if($delivery->order->delivery_lat && $delivery->order->delivery_lng)
-                    const destLat = {{ $delivery->order->delivery_lat }};
-                    const destLng = {{ $delivery->order->delivery_lng }};
-                    L.marker([destLat, destLng], {
-                        title: "Customer Destination"
-                    }).addTo(map).bindPopup("<b>Customer Destination</b>");
-                    bounds.push([destLat, destLng]);
-                @endif
-
-                function updateDriverPosition(lat, lng, humanTime) {
-                    if (driverMarker) {
-                        driverMarker.setLatLng([lat, lng]);
-                        driverMarker.getPopup().setContent("<b>Driver Location</b><br>Updated " + humanTime);
-                    } else {
-                        driverMarker = L.marker([lat, lng], {
-                            icon: driverIcon,
-                            title: "Driver Location"
-                        }).addTo(map).bindPopup("<b>Driver Location</b><br>Updated " + humanTime);
-                    }
-
-                    @if($delivery->order->delivery_lat && $delivery->order->delivery_lng)
-                        const dLat = parseFloat(lat);
-                        const dLng = parseFloat(lng);
-                        const destL = parseFloat(destLat);
-                        const destG = parseFloat(destLng);
-
-                        if (routeLine) {
-                            routeLine.setLatLngs([[destL, destG], [dLat, dLng]]);
-                        } else {
-                            routeLine = L.polyline([[destL, destG], [dLat, dLng]], {
-                                color: '#0d6efd', weight: 4, opacity: 0.7, dashArray: '10, 10'
-                            }).addTo(map);
-                        }
-
-                        const distanceMeters = map.distance([destL, destG], [dLat, dLng]);
-                        const distanceText = distanceMeters < 1000 
-                            ? Math.round(distanceMeters) + ' meters away'
-                            : (distanceMeters / 1000).toFixed(2) + ' km away';
-                        
-                        const distEl = document.getElementById('distance-display');
-                        if (distEl) distEl.innerText = '📍 Driver is approx. ' + distanceText;
-                    @endif
-                    
-                    const posText = document.getElementById('pos-text');
-                    if (posText) posText.innerText = lat.toFixed(5) + ', ' + lng.toFixed(5);
-                    
-                    const timeText = document.getElementById('time-text');
-                    if (timeText) timeText.innerText = humanTime;
-                    
-                    const noData = document.getElementById('initial-no-data');
-                    if (noData) noData.style.display = 'none';
-                }
-
-                @if($delivery->last_lat && $delivery->last_lng)
-                    updateDriverPosition(
-                        {{ $delivery->last_lat }}, 
-                        {{ $delivery->last_lng }}, 
-                        "{{ $delivery->last_position_at ? $delivery->last_position_at->diffForHumans() : 'recently' }}"
-                    );
-                    bounds.push([{{ $delivery->last_lat }}, {{ $delivery->last_lng }}]);
-                @endif
-
-                if (bounds.length > 0) {
-                    map.fitBounds(bounds, { padding: [50, 50], maxZoom: 15 });
-                }
-
-                // Live Tracking Polling (every 5 seconds)
-                setInterval(() => {
-                    fetch('/deliveries/{{ $delivery->id }}/tracking-data', { headers: { 'ngrok-skip-browser-warning': 'true' } })
-                        .then(res => res.json())
-                        .then(data => {
-                            if (data.last_lat && data.last_lng) {
-                                updateDriverPosition(data.last_lat, data.last_lng, data.last_position_at_human);
-                            }
-                        })
-                        .catch(err => console.error("Error fetching live tracking data"));
-                }, 5000);
-            });
-        </script>
-    @endpush
+        <!-- Destination Information -->
+        <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden p-4 bg-dark text-white">
+            <h6 class="fw-bold text-white-50 small mb-4 text-uppercase"><i class="fa-solid fa-location-crosshairs me-2"></i> Final Point of Delivery</h6>
+            <div class="d-flex align-items-center mb-3">
+                 <div class="bg-white bg-opacity-10 text-white p-3 rounded-circle me-3 border border-white border-opacity-25">
+                    <i class="fa-solid fa-house-chimney fs-4"></i>
+                </div>
+                <div>
+                     <div class="fw-bold text-white mb-0 fs-5 text-indigo-50">{{ $delivery->order->user->name }}</div>
+                     <div class="text-white-50 small mb-0">{{ $delivery->order->user->email }}</div>
+                </div>
+            </div>
+            <div class="fw-bold text-white-50 mb-1 small mt-2">GEO-COORDINATES:</div>
+            <div class="badge bg-white bg-opacity-10 text-white border border-white border-opacity-25 p-3 w-100 text-start" style="font-family: monospace;">
+                Lat: {{ $delivery->order->delivery_lat }}<br>
+                Lng: {{ $delivery->order->delivery_lng }}
+            </div>
+        </div>
+    </div>
+</div>
 @endsection
 
+@push('styles')
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+@endpush
+
+@push('scripts')
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const map = L.map('tracking-map').setView([0, 0], 13);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+        let driverMarker = null;
+        let customerMarker = null;
+        let routeLine = null;
+
+        const customerIcon = L.divIcon({
+            html: '<div style="background-color:#4f46e5; width:30px; height:30px; border-radius:50%; border:3px solid white; box-shadow:0 0 10px rgba(0,0,0,0.2); display:flex; align-items:center; justify-content:center;"><i class="fa-solid fa-house text-white" style="font-size:12px;"></i></div>',
+            iconSize: [30, 30], className: ''
+        });
+        const driverIcon = L.divIcon({
+            html: '<div style="background-color:#ef4444; width:36px; height:36px; border-radius:50%; border:3px solid white; box-shadow:0 0 15px rgba(239, 68, 68, 0.4); display:flex; align-items:center; justify-content:center;"><i class="fa-solid fa-motorcycle text-white" style="font-size:16px;"></i></div>',
+            iconSize: [36, 36], className: ''
+        });
+
+        function fetchTracking() {
+            fetch(`/deliveries/{{ $delivery->order_id }}/tracking-data`, {
+                headers: { 'ngrok-skip-browser-warning': 'true' }
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (!data.customer || !data.driver) return;
+
+                const cPos = [parseFloat(data.customer.lat), parseFloat(data.customer.lng)];
+                const dPos = [parseFloat(data.driver.lat), parseFloat(data.driver.lng)];
+
+                if (!customerMarker) customerMarker = L.marker(cPos, {icon: customerIcon}).addTo(map);
+                if (!driverMarker) driverMarker = L.marker(dPos, {icon: driverIcon}).addTo(map);
+                else driverMarker.setLatLng(dPos);
+
+                if (routeLine) map.removeLayer(routeLine);
+                routeLine = L.polyline([cPos, dPos], {color: '#4f46e5', dashArray: '5, 10', weight: 4, opacity: 0.6}).addTo(map);
+
+                const bounds = L.latLngBounds([cPos, dPos]);
+                map.fitBounds(bounds, {padding: [100, 100]});
+
+                const distKm = map.distance(cPos, dPos) / 1000;
+                const distDisp = document.getElementById('distance-display');
+                if (distDisp) {
+                    distDisp.innerHTML = `<i class="fa-solid fa-route me-1"></i> Fleet Agent is ${distKm.toFixed(1)} km from Destination Point`;
+                }
+            });
+        }
+
+        fetchTracking();
+        setInterval(fetchTracking, 5000);
+    });
+</script>
+@endpush
