@@ -41,7 +41,7 @@ class ProductController extends Controller
     {
         $this->authorizeAdmin();
 
-        $categories = Category::query()->orderBy('name')->get();
+        $categories = Category::query()->whereNull('parent_id')->with('children')->orderBy('name')->get();
         return view('isdn.products.create', compact('categories'));
     }
 
@@ -57,6 +57,7 @@ class ProductController extends Controller
             'sku' => ['required', 'string', 'max:255', 'unique:products,sku'],
             'name' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
+            'image' => ['nullable', 'string'],
             'price' => ['required', 'numeric', 'min:0'],
             'promo_price' => ['nullable', 'numeric', 'min:0'],
             'promo_starts_at' => ['nullable', 'date'],
@@ -86,7 +87,7 @@ class ProductController extends Controller
     {
         $this->authorizeAdmin();
 
-        $categories = Category::query()->orderBy('name')->get();
+        $categories = Category::query()->whereNull('parent_id')->with('children')->orderBy('name')->get();
         return view('isdn.products.edit', compact('product', 'categories'));
     }
 
@@ -102,6 +103,7 @@ class ProductController extends Controller
             'sku' => ['required', 'string', 'max:255', 'unique:products,sku,'.$product->id],
             'name' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
+            'image' => ['nullable', 'string'],
             'price' => ['required', 'numeric', 'min:0'],
             'promo_price' => ['nullable', 'numeric', 'min:0'],
             'promo_starts_at' => ['nullable', 'date'],

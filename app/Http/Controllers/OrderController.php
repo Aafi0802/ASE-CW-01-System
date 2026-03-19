@@ -36,7 +36,13 @@ class OrderController extends Controller
         }
 
         $orders = $query->paginate(15);
-        return view('isdn.orders.index', compact('orders'));
+        
+        $view = 'isdn.orders.index';
+        if ($role === 'customer') {
+            $view = 'isdn.customer.orders.index';
+        }
+
+        return view($view, compact('orders'));
     }
 
     /**
@@ -172,7 +178,13 @@ class OrderController extends Controller
         $this->authorizeView($order);
 
         $order->load(['user', 'rdcCenter', 'items.product', 'delivery.driver', 'payment']);
-        return view('isdn.orders.show', compact('order'));
+        
+        $view = 'isdn.orders.show';
+        if (auth()->user()?->role?->slug === 'customer') {
+            $view = 'isdn.customer.orders.show';
+        }
+
+        return view($view, compact('order'));
     }
 
     /**

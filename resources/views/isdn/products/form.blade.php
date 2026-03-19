@@ -13,9 +13,16 @@
         <label class="form-label">Category</label>
         <select name="category_id" class="form-select" required>
             @foreach($categories as $category)
-                <option value="{{ $category->id }}" @selected(old('category_id', $product->category_id ?? null) == $category->id)>
-                    {{ $category->name }}
-                </option>
+                @if($category->parent_id === null)
+                    <option value="{{ $category->id }}" @selected(old('category_id', $product->category_id ?? null) == $category->id)>
+                        {{ $category->name }}
+                    </option>
+                    @foreach($category->children as $child)
+                        <option value="{{ $child->id }}" @selected(old('category_id', $product->category_id ?? null) == $child->id)>
+                            &nbsp;&nbsp;&mdash; {{ $child->name }}
+                        </option>
+                    @endforeach
+                @endif
             @endforeach
         </select>
     </div>
@@ -28,7 +35,11 @@
         <textarea name="description" class="form-control" rows="3">{{ old('description', $product->description ?? '') }}</textarea>
     </div>
 
-    <div class="col-md-4">
+    <div class="col-md-9">
+        <label class="form-label">Image URL</label>
+        <input name="image" class="form-control" value="{{ old('image', $product->image ?? '') }}" placeholder="https://example.com/image.jpg">
+    </div>
+    <div class="col-md-3">
         <label class="form-label">Promo price</label>
         <input name="promo_price" type="number" step="0.01" class="form-control" value="{{ old('promo_price', $product->promo_price ?? '') }}">
     </div>

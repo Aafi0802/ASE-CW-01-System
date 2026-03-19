@@ -14,9 +14,10 @@
                 <table class="table mb-0">
                     <thead>
                     <tr>
+                        <th style="width: 50px;"></th>
                         <th>SKU</th>
                         <th>Name</th>
-                        <th>Category</th>
+                        <th>Category Hierarchy</th>
                         <th class="text-end">Price</th>
                         <th>Status</th>
                         <th class="text-end">Actions</th>
@@ -25,9 +26,23 @@
                     <tbody>
                     @forelse($products as $product)
                         <tr>
+                            <td>
+                                @if($product->image)
+                                    <img src="{{ $product->image }}" alt="" style="width: 40px; height: 40px; object-fit: cover;" class="rounded border">
+                                @else
+                                    <div class="bg-light rounded border d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                        <i class="fa-solid fa-image text-muted small"></i>
+                                    </div>
+                                @endif
+                            </td>
                             <td>{{ $product->sku }}</td>
                             <td>{{ $product->name }}</td>
-                            <td>{{ $product->category->name }}</td>
+                            <td>
+                                @if($product->category->parent)
+                                    <span class="text-muted small">{{ $product->category->parent->name }} &gt;</span>
+                                @endif
+                                <span class="fw-semibold">{{ $product->category->name }}</span>
+                            </td>
                             <td class="text-end">{{ number_format($product->price, 2) }}</td>
                             <td>
                                 @if($product->is_active)

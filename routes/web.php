@@ -12,10 +12,15 @@ use App\Http\Controllers\StockTransferController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return redirect()->route('catalog');
+    return redirect()->route('storefront.index');
 });
 
-Route::get('/catalog', [ProductController::class, 'catalog'])->name('catalog');
+Route::get('/storefront', [\App\Http\Controllers\StorefrontController::class, 'index'])->name('storefront.index');
+Route::get('/storefront/cart', [\App\Http\Controllers\StorefrontController::class, 'viewCart'])->name('storefront.cart');
+Route::post('/storefront/cart/update', [\App\Http\Controllers\StorefrontController::class, 'updateCart'])->name('storefront.cart.update');
+Route::post('/storefront/add-to-cart/{product}', [\App\Http\Controllers\StorefrontController::class, 'addToCart'])->name('storefront.cart.add');
+Route::post('/storefront/cart/clear', [\App\Http\Controllers\StorefrontController::class, 'clearCart'])->name('storefront.cart.clear');
+Route::get('/storefront/checkout', [\App\Http\Controllers\StorefrontController::class, 'checkout'])->middleware('auth')->name('storefront.checkout');
 
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
@@ -53,6 +58,9 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware('role:admin')->group(function () {
         Route::get('/admin/permissions', PermissionsController::class)->name('admin.permissions');
+        Route::get('/admin/reports', [\App\Http\Controllers\ReportController::class, 'index'])->name('reports.index');
+        Route::resource('/admin/categories', \App\Http\Controllers\CategoryController::class)->except(['show']);
+        Route::resource('/admin/outlets', \App\Http\Controllers\OutletController::class)->except(['show']);
     });
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

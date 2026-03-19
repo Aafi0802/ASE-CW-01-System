@@ -42,6 +42,12 @@ class DashboardController extends Controller
             'values' => $salesRows->pluck('total')->map(fn ($t) => (float) $t)->all(),
         ];
 
-        return view('isdn.dashboard', compact('recentOrders', 'lowStock', 'kpis', 'salesByDay'));
+        $view = 'isdn.dashboard';
+        if (auth()->user()?->role?->slug === 'customer') {
+            $view = 'isdn.customer.dashboard';
+            $recentOrders = Order::where('user_id', auth()->id())->latest()->take(5)->get();
+        }
+
+        return view($view, compact('recentOrders', 'lowStock', 'kpis', 'salesByDay'));
     }
 }

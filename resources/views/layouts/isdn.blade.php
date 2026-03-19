@@ -36,9 +36,12 @@
                     @endif
                     @if(auth()->user()?->role?->slug === 'admin')
                         <li class="nav-item"><a class="nav-link" href="{{ route('admin.permissions') }}">Permissions</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ route('reports.index') }}">Reports</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ route('outlets.index') }}">Outlets</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ route('categories.index') }}">Categories</a></li>
                     @endif
                 @endauth
-                <li class="nav-item"><a class="nav-link" href="{{ route('catalog') }}">Catalog</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ route('storefront.index') }}">Storefront</a></li>
             </ul>
 
             <ul class="navbar-nav ms-auto">
@@ -67,7 +70,7 @@
     @if (session('status'))
         <div class="alert alert-success">{{ session('status') }}</div>
     @endif
-    @if ($errors->any())
+    @if (isset($errors) && $errors->any())
         <div class="alert alert-danger">
             <div class="fw-semibold mb-1">Please fix the following:</div>
             <ul class="mb-0">

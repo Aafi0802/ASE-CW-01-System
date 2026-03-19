@@ -16,7 +16,12 @@ class ProfileController extends Controller
      */
     public function edit(Request $request): View
     {
-        return view('profile.edit', [
+        $view = 'profile.edit';
+        if ($request->user()?->role?->slug === 'customer') {
+            $view = 'isdn.customer.profile';
+        }
+
+        return view($view, [
             'user' => $request->user(),
         ]);
     }

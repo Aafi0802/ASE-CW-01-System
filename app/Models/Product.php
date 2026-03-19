@@ -16,6 +16,7 @@ class Product extends Model
         'sku',
         'name',
         'description',
+        'image',
         'price',
         'promo_price',
         'promo_starts_at',
