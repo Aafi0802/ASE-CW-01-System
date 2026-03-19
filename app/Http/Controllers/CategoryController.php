@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 
 class CategoryController extends Controller
 {
+    //Aafir
     public function index()
     {
         $this->authorizeAdmin();
