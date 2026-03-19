@@ -129,6 +129,38 @@ class DeliveryController extends Controller
         }
 
         $delivery->update($data);
+        \App\Services\NotificationService::sendOrderStatusUpdate($delivery->order);
         return back()->with('status', 'Status updated successfully.');
+    }
+
+    public function confirmCollection(Request $request, Delivery $delivery)
+    {
+        $data = $request->validate([
+            'collection_method' => ['required', 'in:Cash,Cheque'],
+            'cheque_number' => ['nullable', 'string', 'required_if:collection_method,Cheque'],
+            'collection_notes' => ['nullable', 'string'],
+        ]);
+
+        $order = $delivery->order;
+        
+        $payment = \App\Models\Payment::updateOrCreate(
+            ['order_id' => $order->id],
+            [
+                'amount' => $order->total_amount,
+                'method' => $data['collection_method'],
+                'status' => 'Paid',
+                'paid_at' => now(),
+                'reference' => 'COL-' . strtoupper(\Illuminate\Support\Str::random(10)),
+                'collected_by_id' => auth()->id(),
+                'collection_method' => $data['collection_method'],
+                'cheque_number' => $data['cheque_number'],
+                'collection_notes' => $data['collection_notes'],
+            ]
+        );
+
+        $order->update(['status' => 'Delivered']);
+        $delivery->update(['status' => 'Delivered']);
+
+        return back()->with('status', 'Field Payment Collected! Delivery and Order marked as Delivered.');
     }
 }

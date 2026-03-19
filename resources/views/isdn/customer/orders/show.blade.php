@@ -56,9 +56,9 @@
                                 <div class="flex-grow-1">
                                     <div class="d-flex justify-content-between">
                                         <h6 class="fw-bold mb-0 small">{{ $item->product->name }}</h6>
-                                        <span class="fw-bold text-dark small">${{ number_format($item->price * $item->quantity, 2) }}</span>
+                                        <span class="fw-bold text-dark small">Rs. {{ number_format($item->unit_price * $item->quantity, 2) }}</span>
                                     </div>
-                                    <div class="text-muted small mt-1">Qty: {{ $item->quantity }} x ${{ number_format($item->price, 2) }}</div>
+                                    <div class="text-muted small mt-1">Qty: {{ $item->quantity }} x Rs. {{ number_format($item->unit_price, 2) }}</div>
                                 </div>
                             </div>
                         </li>
@@ -68,17 +68,31 @@
             <div class="card-footer bg-light p-4 border-top">
                 <div class="d-flex justify-content-between mb-2">
                     <span class="text-muted small">Subtotal</span>
-                    <span class="fw-bold text-dark small">${{ number_format($order->total_amount, 2) }}</span>
+                    <span class="fw-bold text-dark small">Rs. {{ number_format($order->total_amount, 2) }}</span>
                 </div>
                 <div class="d-flex justify-content-between mb-3">
                     <span class="text-muted small">Delivery Fee</span>
                     <span class="text-success fw-bold small">FREE</span>
                 </div>
                 <hr>
-                <div class="d-flex justify-content-between">
-                    <span class="fw-bold text-dark fs-5">Total Paid</span>
-                    <span class="fw-bolder text-primary fs-4">${{ number_format($order->total_amount, 2) }}</span>
+                <div class="d-flex justify-content-between mb-3">
+                    <span class="fw-bold text-dark fs-5">Total Amount</span>
+                    <span class="fw-bolder text-primary fs-4">Rs. {{ number_format($order->total_amount, 2) }}</span>
                 </div>
+
+                @if($order->payment && $order->payment->status === 'Unpaid')
+                    <form method="POST" action="{{ route('orders.pay.stripe', $order) }}">
+                        @csrf
+                        <button class="btn btn-success w-100 rounded-pill fw-bold py-2 shadow-sm">
+                            <i class="fa-brands fa-stripe me-2 fs-5"></i> Pay Online with Card
+                        </button>
+                    </form>
+                    <div class="text-center mt-2 small text-muted italic">OR settle manually with driver on delivery</div>
+                @elseif($order->payment && $order->payment->status === 'Paid')
+                    <div class="alert alert-success border-0 rounded-pill mb-0 py-2 text-center small fw-bold">
+                        <i class="fa-solid fa-check-circle me-1"></i> Payment Settled Online (Card)
+                    </div>
+                @endif
             </div>
         </div>
 

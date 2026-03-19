@@ -21,6 +21,10 @@ class Payment extends Model
         'stripe_checkout_session_id',
         'stripe_payment_intent_id',
         'checkout_started_at',
+        'collected_by_id',
+        'collection_method',
+        'cheque_number',
+        'collection_notes',
     ];
 
     protected $casts = [
@@ -32,5 +36,10 @@ class Payment extends Model
     public function order(): BelongsTo
     {
         return $this->belongsTo(Order::class);
+    }
+
+    public function collectedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'collected_by_id');
     }
 }

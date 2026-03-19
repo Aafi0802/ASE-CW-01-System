@@ -121,7 +121,7 @@
                         <thead>
                         <tr>
                             <th>Product</th>
-                            <th class="text-end">Price</th>
+                            <th class="text-end">UNIT PRICE</th>
                             <th style="width: 140px">Qty</th>
                         </tr>
                         </thead>
@@ -132,7 +132,7 @@
                                     <div class="fw-semibold">{{ $product->name }}</div>
                                     <div class="text-muted small">{{ $product->category->name }} • SKU {{ $product->sku }}</div>
                                 </td>
-                                <td class="text-end">{{ number_format($product->effective_price, 2) }}</td>
+                                <td class="text-end">Rs. {{ number_format($product->effective_price, 2) }}</td>
                                 <td>
                                     <input
                                         type="number"

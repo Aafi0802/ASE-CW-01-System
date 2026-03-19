@@ -29,7 +29,7 @@
                         <th class="ps-4">Product View</th>
                         <th>Name</th>
                         <th>Classification Hierarchy</th>
-                        <th class="text-end">RRP Price</th>
+                        <th class="text-end">UNIT PRICE</th>
                         <th class="text-end pe-4">Catalog Actions</th>
                     </tr>
                     </thead>
@@ -61,9 +61,9 @@
                                 @endif
                             </td>
                             <td class="text-end">
-                                <div class="fw-bold text-dark fs-6">${{ number_format($product->price, 2) }}</div>
+                                <div class="fw-bold text-dark fs-6">Rs. {{ number_format($product->price, 2) }}</div>
                                 @if($product->promo_price)
-                                    <div class="text-danger small fw-bold">PROMO: ${{ number_format($product->promo_price, 2) }}</div>
+                                    <div class="text-danger small fw-bold">PROMO: Rs. {{ number_format($product->promo_price, 2) }}</div>
                                 @endif
                             </td>
                             <td class="text-end pe-4">

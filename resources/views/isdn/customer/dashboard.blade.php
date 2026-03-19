@@ -53,7 +53,7 @@
                 </div>
                 <div>
                     <div class="text-muted small fw-semibold">Total Spent</div>
-                    <div class="fs-4 fw-bold">${{ number_format(auth()->user()->orders()->sum('total_amount'), 2) }}</div>
+                    <div class="fs-4 fw-bold">Rs. {{ number_format(auth()->user()->orders()->sum('total_amount'), 2) }}</div>
                 </div>
             </div>
         </div>
@@ -92,7 +92,7 @@
                                             {{ $order->status }}
                                         </span>
                                     </td>
-                                    <td class="text-end pe-4 fw-bold">${{ number_format($order->total_amount, 2) }}</td>
+                                    <td class="text-end pe-4 fw-bold">Rs. {{ number_format($order->total_amount, 2) }}</td>
                                 </tr>
                             @empty
                                 <tr>

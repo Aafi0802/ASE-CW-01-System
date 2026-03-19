@@ -65,9 +65,9 @@
 
                         <div class="mt-auto d-flex justify-content-between align-items-end pt-3 border-top">
                             <div>
-                                <span class="price-tag fs-4 fw-bold text-dark">${{ number_format($product->effective_price, 2) }}</span>
+                                <span class="price-tag fs-4 fw-bold text-dark">Rs. {{ number_format($product->effective_price, 2) }}</span>
                                 @if($product->effective_price < $product->price)
-                                    <div class="text-muted text-decoration-line-through small">${{ number_format($product->price, 2) }}</div>
+                                    <div class="text-muted text-decoration-line-through small">Rs. {{ number_format($product->price, 2) }}</div>
                                 @endif
                             </div>
                             

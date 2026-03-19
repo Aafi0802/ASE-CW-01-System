@@ -19,7 +19,7 @@
                 <div class="d-flex justify-content-between align-items-start">
                     <div>
                         <div class="text-muted small fw-bold mb-1 text-uppercase">Sales (30d)</div>
-                        <div class="h3 fw-bold mb-0">${{ number_format($kpis['sales_30d'], 2) }}</div>
+                        <div class="h3 fw-bold mb-0">Rs. {{ number_format($kpis['sales_30d'], 2) }}</div>
                         <div class="text-success small fw-bold mt-2"><i class="fa-solid fa-arrow-trend-up me-1"></i> +12.5%</div>
                     </div>
                     <div class="bg-primary bg-opacity-10 text-primary p-3 rounded-4 shadow-sm">
@@ -119,7 +119,7 @@
                                                 {{ $order->status }}
                                             </span>
                                         </td>
-                                        <td class="text-end pe-4 fw-bold text-dark">${{ number_format($order->total_amount, 2) }}</td>
+                                        <td class="text-end pe-4 fw-bold text-dark">Rs. {{ number_format($order->total_amount, 2) }}</td>
                                     </tr>
                                 @empty
                                     <tr><td colspan="4" class="text-center py-5 text-muted">No sales activity reported yet.</td></tr>

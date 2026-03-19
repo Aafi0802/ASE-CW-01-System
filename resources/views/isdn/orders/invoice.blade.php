@@ -40,16 +40,16 @@
                     @foreach($order->items as $item)
                         <tr>
                             <td>{{ $item->product->name }}</td>
-                            <td class="text-end">{{ number_format($item->unit_price, 2) }}</td>
+                            <td class="text-end">Rs. {{ number_format($item->unit_price, 2) }}</td>
                             <td class="text-end">{{ $item->quantity }}</td>
-                            <td class="text-end">{{ number_format($item->line_total, 2) }}</td>
+                            <td class="text-end">Rs. {{ number_format($item->line_total, 2) }}</td>
                         </tr>
                     @endforeach
                     </tbody>
                     <tfoot>
                     <tr>
                         <td colspan="3" class="text-end fw-semibold">Total</td>
-                        <td class="text-end fw-semibold">{{ number_format($order->total_amount, 2) }}</td>
+                        <td class="text-end fw-semibold">Rs. {{ number_format($order->total_amount, 2) }}</td>
                     </tr>
                     @if($order->payment)
                         <tr>

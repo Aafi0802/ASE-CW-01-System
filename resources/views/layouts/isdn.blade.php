@@ -190,9 +190,16 @@
                 <a class="nav-link {{ request()->routeIs('reports.*') ? 'active' : '' }}" href="{{ route('reports.index') }}">
                     <i class="fa-solid fa-chart-line"></i> Analytics Reports
                 </a>
-                <a class="nav-link {{ request()->routeIs('outlets.*') ? 'active' : '' }}" href="{{ route('outlets.index') }}">
-                    <i class="fa-solid fa-layer-group"></i> Manage Outlets
+                <a class="nav-link {{ request()->routeIs('returns.index') ? 'active' : '' }}" href="{{ route('returns.index') }}">
+                    <i class="fa-solid fa-rotate-left"></i> Returns & Damaged
                 </a>
+                <a class="nav-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }}" href="{{ route('admin.users.index') }}">
+                    <i class="fa-solid fa-users-gear"></i> Users & Staff
+                </a>
+                <a class="nav-link {{ request()->routeIs('admin.rdcs.*') ? 'active' : '' }}" href="{{ route('admin.rdcs.index') }}">
+                    <i class="fa-solid fa-industry"></i> Regional RDC Hubs
+                </a>
+              
                 <a class="nav-link {{ request()->routeIs('categories.*') ? 'active' : '' }}" href="{{ route('categories.index') }}">
                     <i class="fa-solid fa-tags"></i> Categories
                 </a>

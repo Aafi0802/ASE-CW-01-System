@@ -210,6 +210,7 @@ class OrderController extends Controller
         ]);
 
         $order->update(['status' => $data['status']]);
+        \App\Services\NotificationService::sendOrderStatusUpdate($order);
         return back()->with('status', 'Order status updated.');
     }
 

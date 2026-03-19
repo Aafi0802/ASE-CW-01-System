@@ -81,16 +81,16 @@
                                             </div>
                                         </div>
                                     </td>
-                                    <td class="small fw-semibold text-muted">${{ number_format($item->price, 2) }}</td>
+                                    <td class="small fw-semibold text-muted">Rs. {{ number_format($item->unit_price, 2) }}</td>
                                     <td class="text-center"><span class="badge bg-secondary opacity-75">{{ $item->quantity }}</span></td>
-                                    <td class="text-end pe-4 fw-bold text-dark">${{ number_format($item->price * $item->quantity, 2) }}</td>
+                                    <td class="text-end pe-4 fw-bold text-dark">Rs. {{ number_format($item->unit_price * $item->quantity, 2) }}</td>
                                 </tr>
                             @endforeach
                         </tbody>
                         <tfoot class="bg-light border-top">
                             <tr>
                                 <td colspan="3" class="text-end fw-bold text-muted small py-3">Order Total Gross Revenue:</td>
-                                <td class="text-end pe-4 fw-bold text-primary fs-5">${{ number_format($order->total_amount, 2) }}</td>
+                                <td class="text-end pe-4 fw-bold text-primary fs-5">Rs. {{ number_format($order->total_amount, 2) }}</td>
                             </tr>
                         </tfoot>
                     </table>
@@ -157,8 +157,34 @@
                         {{ $order->payment->status }}
                     </span>
                 </div>
-                <div class="fw-bold text-center text-muted small">Payment amount: ${{ number_format($order->payment->amount, 2) }}</div>
+                <div class="fw-bold text-center text-muted small">Payment amount: Rs. {{ number_format($order->payment->amount, 2) }}</div>
             </div>
+        @else
+            @if(in_array(auth()->user()?->role?->slug, ['admin', 'logistics_staff', 'rdc_staff']))
+                <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden p-4 border-start border-4 border-warning bg-warning bg-opacity-10">
+                    <h6 class="fw-bold text-dark small mb-3 text-uppercase"><i class="fa-solid fa-hand-holding-dollar me-2" style="color: #ca8a04;"></i> Record Doorstep Collection</h6>
+                    <form action="{{ route('deliveries.confirm_collection', $order->delivery) }}" method="POST">
+                        @csrf
+                        <div class="mb-3">
+                            <label class="small fw-bold text-muted mb-1 text-uppercase">Payment Medium</label>
+                            <select name="collection_method" class="form-select border-2 shadow-sm rounded-pill" required onchange="this.value=='Cheque' ? document.getElementById('cheque_box').classList.remove('d-none') : document.getElementById('cheque_box').classList.add('d-none')">
+                                <option value="Cash">Cash (Immediate Settlement)</option>
+                                <option value="Cheque">Bank Cheque</option>
+                            </select>
+                        </div>
+                        <div id="cheque_box" class="mb-3 d-none">
+                            <label class="small fw-bold text-muted mb-1 text-uppercase">Serial #</label>
+                            <input type="text" name="cheque_number" class="form-control border-2 shadow-sm rounded-pill" placeholder="Cheque Reference">
+                        </div>
+                        <div class="mb-3">
+                            <textarea name="collection_notes" class="form-control border-2 shadow-sm rounded-3" rows="1" placeholder="Add note..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-warning w-100 rounded-pill fw-bold text-dark">
+                            <i class="fa-solid fa-check-double me-2"></i> Confirm Field Payment
+                        </button>
+                    </form>
+                </div>
+            @endif
         @endif
     </div>
 </div>

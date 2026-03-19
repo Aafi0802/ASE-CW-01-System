@@ -72,7 +72,7 @@
                                         <span class="badge bg-secondary rounded-pill me-3 px-3 py-2 fs-6 shadow-sm">{{ $item['quantity'] }}</span>
                                         <div>
                                             <h6 class="fw-bold mb-1 text-dark">{{ $item['name'] }}</h6>
-                                            <div class="text-muted small">${{ number_format($item['price'], 2) }} each</div>
+                                            <div class="text-muted small">Rs. {{ number_format($item['price'], 2) }} each</div>
                                         </div>
                                     </div>
                                     <div class="fw-bold fs-5 text-dark">
@@ -86,7 +86,7 @@
                 <div class="card-footer bg-light p-4 border-top">
                     <div class="d-flex justify-content-between mb-3 text-muted">
                         <span>Items Subtotal</span>
-                        <span class="fw-semibold">${{ number_format($total, 2) }}</span>
+                        <span class="fw-semibold">Rs. {{ number_format($total, 2) }}</span>
                     </div>
                     <div class="d-flex justify-content-between mb-3 text-muted">
                         <span>Taxes & Fees</span>
@@ -99,7 +99,7 @@
                     <hr class="mb-4">
                     <div class="d-flex justify-content-between align-items-center">
                         <span class="fs-4 text-dark fw-bold">Total Due</span>
-                        <span class="fs-2 text-primary fw-bolder">${{ number_format($total, 2) }}</span>
+                        <span class="fs-2 text-primary fw-bolder">Rs. {{ number_format($total, 2) }}</span>
                     </div>
                 </div>
             </div>

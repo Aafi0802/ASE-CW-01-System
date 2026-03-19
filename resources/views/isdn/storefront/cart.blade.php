@@ -31,7 +31,7 @@
                                         </div>
                                         <div class="col-md-4 col-4">
                                             <h6 class="fw-bold mb-1">{{ $item['name'] }}</h6>
-                                            <div class="text-success fw-semibold">${{ number_format($item['price'], 2) }} each</div>
+                                            <div class="text-success fw-semibold">Rs. {{ number_format($item['price'], 2) }} each</div>
                                         </div>
                                         <div class="col-md-4 col-5 text-end text-md-center mt-3 mt-md-0">
                                             <div class="input-group input-group-sm d-inline-flex border rounded" style="width: auto;">
@@ -49,7 +49,7 @@
                                             </div>
                                         </div>
                                         <div class="col-md-2 col-12 text-end mt-3 mt-md-0">
-                                            <div class="fw-bold fs-5">${{ number_format($item['price'] * $item['quantity'], 2) }}</div>
+                                            <div class="fw-bold fs-5">Rs. {{ number_format($item['price'] * $item['quantity'], 2) }}</div>
                                             <form action="{{ route('storefront.cart.update') }}" method="POST" class="mt-1">
                                                 @csrf <input type="hidden" name="id" value="{{ $id }}"><input type="hidden" name="action" value="remove">
                                                 <button class="btn btn-link text-danger text-decoration-none p-0 small fw-semibold"><i class="fa-solid fa-trash-can me-1"></i> Remove</button>
@@ -70,7 +70,7 @@
                         
                         <div class="d-flex justify-content-between mb-2 text-muted">
                             <span>Subtotal</span>
-                            <span>${{ number_format($total, 2) }}</span>
+                            <span>Rs. {{ number_format($total, 2) }}</span>
                         </div>
                         <div class="d-flex justify-content-between mb-3 text-muted">
                             <span>Delivery</span>
@@ -81,7 +81,7 @@
                         
                         <div class="d-flex justify-content-between mb-4">
                             <span class="fs-5 fw-bold text-dark">Total</span>
-                            <span class="fs-4 fw-bold text-primary">${{ number_format($total, 2) }}</span>
+                            <span class="fs-4 fw-bold text-primary">Rs. {{ number_format($total, 2) }}</span>
                         </div>
                         
                         <a href="{{ route('storefront.checkout') }}" class="btn btn-theme w-100 py-3 fs-5 mb-3">

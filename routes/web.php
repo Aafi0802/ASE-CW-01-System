@@ -54,9 +54,17 @@ Route::middleware('auth')->group(function () {
         Route::get('/driver/routes', [DeliveryController::class, 'driverIndex'])->name('driver.routes');
         Route::put('/driver/deliveries/{delivery}/location', [DeliveryController::class, 'updateLocation'])->name('driver.location.update');
         Route::put('/driver/deliveries/{delivery}/status', [DeliveryController::class, 'updateDriverStatus'])->name('driver.status.update');
+        Route::post('/deliveries/{delivery}/confirm-collection', [DeliveryController::class, 'confirmCollection'])->name('deliveries.confirm_collection');
     });
 
-    Route::middleware('role:admin')->group(function () {
+    Route::post('/orders/{order}/returns', [\App\Http\Controllers\ReturnRequestController::class, 'store'])->name('returns.store');
+
+    Route::middleware('role:admin', 'auth')->group(function () {
+        Route::get('/admin/returns', [\App\Http\Controllers\ReturnRequestController::class, 'index'])->name('returns.index');
+        Route::put('/admin/returns/{returnRequest}', [\App\Http\Controllers\ReturnRequestController::class, 'updateStatus'])->name('returns.update_status');
+        
+        Route::resource('/admin/users', \App\Http\Controllers\AdminUserController::class)->names('admin.users');
+        Route::resource('/admin/rdcs', \App\Http\Controllers\AdminRdcController::class)->names('admin.rdcs');
         Route::get('/admin/permissions', PermissionsController::class)->name('admin.permissions');
         Route::get('/admin/reports', [\App\Http\Controllers\ReportController::class, 'index'])->name('reports.index');
         Route::resource('/admin/categories', \App\Http\Controllers\CategoryController::class)->except(['show']);

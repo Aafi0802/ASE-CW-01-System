@@ -15,7 +15,7 @@
             <div class="card h-100 bg-primary text-white">
                 <div class="card-body">
                     <div class="text-white-50">Total Global Revenue</div>
-                    <div class="h2 mb-0">${{ number_format($totalRevenue, 2) }}</div>
+                    <div class="h2 mb-0">Rs. {{ number_format($totalRevenue, 2) }}</div>
                 </div>
             </div>
         </div>
@@ -61,7 +61,7 @@
                             <td>{{ $outlet->name }}</td>
                             <td class="text-end">{{ $outlet->orders_count }}</td>
                             <td class="text-end">{{ $outlet->completed }}</td>
-                            <td class="text-end fw-semibold text-success">${{ number_format($outlet->revenue, 2) }}</td>
+                            <td class="text-end fw-semibold text-success">Rs. {{ number_format($outlet->revenue, 2) }}</td>
                         </tr>
                     @endforeach
                     </tbody>
@@ -70,7 +70,7 @@
                             <td colspan="2" class="text-end fw-bold">Grand Totals:</td>
                             <td class="text-end fw-bold">{{ $outlets->sum('orders_count') }}</td>
                             <td class="text-end fw-bold">{{ $outlets->sum('completed') }}</td>
-                            <td class="text-end fw-bold text-success">${{ number_format($outlets->sum('revenue'), 2) }}</td>
+                            <td class="text-end fw-bold text-success">Rs. {{ number_format($outlets->sum('revenue'), 2) }}</td>
                         </tr>
                     </tfoot>
                 </table>
