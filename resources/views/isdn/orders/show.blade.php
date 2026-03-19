@@ -6,6 +6,7 @@
             <h1 class="h4 mb-0">Order {{ $order->order_number }}</h1>
             <div class="text-muted">Status: {{ $order->status }}</div>
         </div>
+        <a href="{{ route('orders.invoice', $order) }}" class="btn btn-outline-primary btn-sm">View invoice</a>
     </div>
 
     <div class="row g-3">
@@ -43,6 +44,23 @@
                     </div>
                 </div>
             </div>
+
+            @if($order->delivery)
+            <div class="card mt-3">
+                <div class="card-header fw-semibold">Live Delivery Tracking</div>
+                <div class="card-body">
+                    <div id="map-placeholder" style="width: 100%; height: 350px; background-color: #e9ecef; border-radius: 4px; z-index: 1;" class="mb-3"></div>
+                    <div id="distance-display" class="mb-3 fw-bold text-primary fs-5"></div>
+                    
+                    @if($order->delivery->last_lat && $order->delivery->last_lng)
+                        <div class="mb-2"><span class="text-muted">Driver Position:</span> <span id="pos-text">{{ $order->delivery->last_lat }}, {{ $order->delivery->last_lng }}</span></div>
+                        <div><span class="text-muted">Updated:</span> <span id="time-text">{{ $order->delivery->last_position_at ? $order->delivery->last_position_at->diffForHumans() : '-' }}</span></div>
+                    @else
+                        <div class="text-muted" id="initial-no-data">Waiting for driver location...</div>
+                    @endif
+                </div>
+            </div>
+            @endif
         </div>
         <div class="col-lg-4">
             <div class="card mb-3">
@@ -62,7 +80,11 @@
                         <div><span class="text-muted">Tracking:</span> {{ $order->delivery->tracking_code ?? '-' }}</div>
                         <div><span class="text-muted">Status:</span> {{ $order->delivery->status }}</div>
                         <div><span class="text-muted">Scheduled:</span> {{ optional($order->delivery->scheduled_at)->format('Y-m-d H:i') ?? '-' }}</div>
-                        <div><span class="text-muted">Driver:</span> {{ $order->delivery->driver?->name ?? '-' }}</div>
+                        <div><span class="text-muted">Driver:</span> {{ $order->delivery->driver?->name ?? 'Unassigned' }}</div>
+
+                        @if($order->delivery_lat && $order->delivery_lng)
+                            <div class="mt-2"><span class="text-muted">Destination:</span> {{ $order->delivery_lat }}, {{ $order->delivery_lng }}</div>
+                        @endif
                     @else
                         <div class="text-muted">No delivery record yet.</div>
                     @endif
@@ -84,5 +106,114 @@
             </div>
         </div>
     </div>
+
+    @if($order->delivery)
+    @push('styles')
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+    @endpush
+
+    @push('scripts')
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                const map = L.map('map-placeholder').setView([0, 0], 2);
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    maxZoom: 19,
+                    attribution: '© OpenStreetMap'
+                }).addTo(map);
+
+                const bounds = [];
+                let driverMarker = null;
+                let routeLine = null;
+
+                const driverIcon = L.icon({
+                    iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-red.png',
+                    shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png',
+                    iconSize: [25, 41],
+                    iconAnchor: [12, 41],
+                    popupAnchor: [1, -34],
+                    shadowSize: [41, 41]
+                });
+
+                @if($order->delivery_lat && $order->delivery_lng)
+                    const destLat = {{ $order->delivery_lat }};
+                    const destLng = {{ $order->delivery_lng }};
+                    L.marker([destLat, destLng], {
+                        title: "Customer Destination"
+                    }).addTo(map).bindPopup("<b>Your Destination</b>");
+                    bounds.push([destLat, destLng]);
+                @endif
+
+                function updateDriverPosition(lat, lng, humanTime) {
+                    if (driverMarker) {
+                        driverMarker.setLatLng([lat, lng]);
+                        driverMarker.getPopup().setContent("<b>Driver Location</b><br>Updated " + humanTime);
+                    } else {
+                        driverMarker = L.marker([lat, lng], {
+                            icon: driverIcon,
+                            title: "Driver"
+                        }).addTo(map).bindPopup("<b>Driver Location</b><br>Updated " + humanTime);
+                    }
+
+                    @if($order->delivery_lat && $order->delivery_lng)
+                        const dLat = parseFloat(lat);
+                        const dLng = parseFloat(lng);
+                        const destL = parseFloat(destLat);
+                        const destG = parseFloat(destLng);
+
+                        if (routeLine) {
+                            routeLine.setLatLngs([[destL, destG], [dLat, dLng]]);
+                        } else {
+                            routeLine = L.polyline([[destL, destG], [dLat, dLng]], {
+                                color: '#0d6efd', weight: 4, opacity: 0.7, dashArray: '10, 10'
+                            }).addTo(map);
+                        }
+
+                        const distanceMeters = map.distance([destL, destG], [dLat, dLng]);
+                        const distanceText = distanceMeters < 1000 
+                            ? Math.round(distanceMeters) + ' meters away'
+                            : (distanceMeters / 1000).toFixed(2) + ' km away';
+                        
+                        const distEl = document.getElementById('distance-display');
+                        if (distEl) distEl.innerText = '📍 Driver is approx. ' + distanceText;
+                    @endif
+                    
+                    const posText = document.getElementById('pos-text');
+                    if (posText) posText.innerText = lat.toFixed(5) + ', ' + lng.toFixed(5);
+                    
+                    const timeText = document.getElementById('time-text');
+                    if (timeText) timeText.innerText = humanTime;
+                    
+                    const noData = document.getElementById('initial-no-data');
+                    if (noData) noData.style.display = 'none';
+                }
+
+                @if($order->delivery->last_lat && $order->delivery->last_lng)
+                    updateDriverPosition(
+                        {{ $order->delivery->last_lat }}, 
+                        {{ $order->delivery->last_lng }}, 
+                        "{{ $order->delivery->last_position_at ? $order->delivery->last_position_at->diffForHumans() : 'recently' }}"
+                    );
+                    bounds.push([{{ $order->delivery->last_lat }}, {{ $order->delivery->last_lng }}]);
+                @endif
+
+                if (bounds.length > 0) {
+                    map.fitBounds(bounds, { padding: [50, 50], maxZoom: 15 });
+                }
+
+                setInterval(() => {
+                    fetch('/deliveries/{{ $order->delivery->id }}/tracking-data', { headers: { 'ngrok-skip-browser-warning': 'true' } })
+                        .then(res => res.json())
+                        .then(data => {
+                            if (data.last_lat && data.last_lng) {
+                                updateDriverPosition(data.last_lat, data.last_lng, data.last_position_at_human);
+                            }
+                        })
+                        .catch(err => console.error("Error fetching tracking data"));
+                }, 5000);
+            });
+        </script>
+    @endpush
+    @endif
 @endsection
 

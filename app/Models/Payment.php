@@ -13,15 +13,20 @@ class Payment extends Model
     protected $fillable = [
         'order_id',
         'amount',
+        'currency',
         'method',
         'status',
         'paid_at',
         'reference',
+        'stripe_checkout_session_id',
+        'stripe_payment_intent_id',
+        'checkout_started_at',
     ];
 
     protected $casts = [
         'amount' => 'decimal:2',
         'paid_at' => 'datetime',
+        'checkout_started_at' => 'datetime',
     ];
 
     public function order(): BelongsTo

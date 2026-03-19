@@ -9,6 +9,7 @@ use App\Models\OrderItem;
 use App\Models\Payment;
 use App\Models\Product;
 use App\Models\RdcCenter;
+use App\Mail\OrderPlacedMail;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
@@ -61,6 +62,8 @@ class OrderController extends Controller
         $data = $request->validate([
             'rdc_center_id' => ['required', 'exists:rdc_centers,id'],
             'items' => ['required', 'array'],
+            'delivery_lat' => ['required', 'numeric'],
+            'delivery_lng' => ['required', 'numeric'],
         ]);
 
         /** @var array<string, mixed> $items */
@@ -105,6 +108,8 @@ class OrderController extends Controller
                 'order_number' => 'ORD-'.now()->format('Ymd-His').'-'.Str::upper(Str::random(6)),
                 'status' => 'Pending',
                 'total_amount' => 0,
+                'delivery_lat' => $data['delivery_lat'] ?? null,
+                'delivery_lng' => $data['delivery_lng'] ?? null,
             ]);
 
             $total = 0;
@@ -140,14 +145,22 @@ class OrderController extends Controller
                 'reference' => 'PAY-'.Str::upper(Str::random(10)),
             ]);
 
+            $driverLat = isset($data['delivery_lat']) ? (float)$data['delivery_lat'] - 0.045 : null;
+            $driverLng = isset($data['delivery_lng']) ? (float)$data['delivery_lng'] - 0.045 : null;
+
             Delivery::create([
                 'order_id' => $order->id,
                 'tracking_code' => 'TRK-'.Str::upper(Str::random(10)),
                 'status' => 'Scheduled',
                 'scheduled_at' => now()->addDay(),
+                'last_lat' => $driverLat,
+                'last_lng' => $driverLng,
+                'last_position_at' => now(),
             ]);
 
-            return redirect()->route('orders.show', $order)->with('status', 'Order placed successfully.');
+            \Mail::to($order->user->email)->send(new OrderPlacedMail($order));
+
+            return redirect()->route('orders.show', $order)->with('status', 'Order placed successfully. A confirmation email has been sent.');
         });
     }
 
@@ -156,15 +169,7 @@ class OrderController extends Controller
      */
     public function show(Order $order): View
     {
-        $user = auth()->user();
-        $role = $user?->role?->slug;
-
-        if ($role === 'customer' && $order->user_id !== $user->id) {
-            abort(403);
-        }
-        if ($role === 'rdc_staff' && $user->rdc_center_id && $order->rdc_center_id !== $user->rdc_center_id) {
-            abort(403);
-        }
+        $this->authorizeView($order);
 
         $order->load(['user', 'rdcCenter', 'items.product', 'delivery.driver', 'payment']);
         return view('isdn.orders.show', compact('order'));
@@ -204,9 +209,31 @@ class OrderController extends Controller
         abort(404);
     }
 
+    public function invoice(Order $order): View
+    {
+        $this->authorizeView($order);
+
+        $order->load(['user', 'rdcCenter', 'items.product', 'payment']);
+
+        return view('isdn.orders.invoice', compact('order'));
+    }
+
     private function authorizeCustomer(): void
     {
         if (auth()->user()?->role?->slug !== 'customer') {
+            abort(403);
+        }
+    }
+
+    private function authorizeView(Order $order): void
+    {
+        $user = auth()->user();
+        $role = $user?->role?->slug;
+
+        if ($role === 'customer' && $order->user_id !== $user->id) {
+            abort(403);
+        }
+        if ($role === 'rdc_staff' && $user->rdc_center_id && $order->rdc_center_id !== $user->rdc_center_id) {
             abort(403);
         }
     }

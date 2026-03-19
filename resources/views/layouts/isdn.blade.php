@@ -8,6 +8,7 @@
     <title>{{ config('app.name', 'IslandLink ISDN') }}</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    @stack('styles')
 </head>
 <body class="bg-light">
 <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
@@ -23,8 +24,19 @@
                     <li class="nav-item"><a class="nav-link" href="{{ route('dashboard') }}">Dashboard</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ route('products.index') }}">Products</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ route('orders.index') }}">Orders</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ route('inventory.index') }}">Inventory</a></li>
+                    @if(auth()->user()?->role?->slug === 'admin' || auth()->user()?->role?->slug === 'rdc_staff')
+                        <li class="nav-item"><a class="nav-link" href="{{ route('inventory.index') }}">Inventory</a></li>
+                    @endif
                     <li class="nav-item"><a class="nav-link" href="{{ route('deliveries.index') }}">Deliveries</a></li>
+                    @if(auth()->user()?->role?->slug === 'admin' || auth()->user()?->role?->slug === 'rdc_staff')
+                        <li class="nav-item"><a class="nav-link" href="{{ route('stock-transfers.index') }}">Stock Transfers</a></li>
+                    @endif
+                    @if(auth()->user()?->role?->slug === 'logistics_staff' || auth()->user()?->role?->slug === 'admin')
+                        <li class="nav-item"><a class="nav-link" href="{{ route('driver.routes') }}">Driver Routes</a></li>
+                    @endif
+                    @if(auth()->user()?->role?->slug === 'admin')
+                        <li class="nav-item"><a class="nav-link" href="{{ route('admin.permissions') }}">Permissions</a></li>
+                    @endif
                 @endauth
                 <li class="nav-item"><a class="nav-link" href="{{ route('catalog') }}">Catalog</a></li>
             </ul>
@@ -70,6 +82,7 @@
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 @stack('scripts')
 </body>
 </html>

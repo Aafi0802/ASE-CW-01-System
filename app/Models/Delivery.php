@@ -18,11 +18,15 @@ class Delivery extends Model
         'delivered_at',
         'status',
         'route_notes',
+        'last_lat',
+        'last_lng',
+        'last_position_at',
     ];
 
     protected $casts = [
         'scheduled_at' => 'datetime',
         'delivered_at' => 'datetime',
+        'last_position_at' => 'datetime',
     ];
 
     public function order(): BelongsTo

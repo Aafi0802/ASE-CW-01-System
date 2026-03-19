@@ -43,6 +43,17 @@
         </div>
     </div>
 
+    <div class="row g-3 mt-3">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header fw-semibold">Sales last 30 days</div>
+                <div class="card-body">
+                    <canvas id="salesChart" height="80"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="row g-3 mt-1">
         <div class="col-lg-6">
             <div class="card">
@@ -107,5 +118,40 @@
             </div>
         </div>
     </div>
+@push('scripts')
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const ctx = document.getElementById('salesChart');
+        if (!ctx) return;
+
+        const labels = @json($salesByDay['labels'] ?? []);
+        const data = @json($salesByDay['values'] ?? []);
+
+        if (labels.length === 0) return;
+
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels,
+                datasets: [{
+                    label: 'Sales',
+                    data,
+                    borderColor: '#0d6efd',
+                    backgroundColor: 'rgba(13,110,253,0.15)',
+                    fill: true,
+                    tension: 0.2,
+                }],
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                    },
+                },
+            },
+        });
+    });
+</script>
+@endpush
 @endsection
 

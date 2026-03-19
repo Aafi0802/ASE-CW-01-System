@@ -4,8 +4,11 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DeliveryController;
 use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\PermissionsController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\StripeCheckoutController;
+use App\Http\Controllers\StockTransferController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -19,12 +22,38 @@ Route::middleware('auth')->group(function () {
 
     Route::resource('products', ProductController::class)->except(['show']);
     Route::resource('orders', OrderController::class)->except(['edit', 'destroy']);
+    Route::get('/orders/{order}/invoice', [OrderController::class, 'invoice'])->name('orders.invoice');
 
-    Route::get('/inventory', [InventoryController::class, 'index'])->name('inventory.index');
+    Route::post('/orders/{order}/pay/stripe', [StripeCheckoutController::class, 'checkout'])
+        ->name('orders.pay.stripe');
+    Route::get('/orders/{order}/pay/stripe/success', [StripeCheckoutController::class, 'success'])
+        ->name('orders.pay.stripe.success');
+    Route::get('/orders/{order}/pay/stripe/cancel', [StripeCheckoutController::class, 'cancel'])
+        ->name('orders.pay.stripe.cancel');
+
+    Route::middleware('role:admin,rdc_staff')->group(function () {
+        Route::get('/inventory', [InventoryController::class, 'index'])->name('inventory.index');
+    });
+
+    Route::middleware('role:admin,rdc_staff')->group(function () {
+        Route::resource('stock-transfers', StockTransferController::class)
+            ->only(['index', 'create', 'store', 'show', 'update']);
+    });
 
     Route::get('/deliveries', [DeliveryController::class, 'index'])->name('deliveries.index');
     Route::get('/deliveries/{delivery}', [DeliveryController::class, 'show'])->name('deliveries.show');
+    Route::get('/deliveries/{delivery}/tracking-data', [DeliveryController::class, 'trackingData'])->name('deliveries.tracking_data');
     Route::put('/deliveries/{delivery}', [DeliveryController::class, 'update'])->name('deliveries.update');
+
+    Route::middleware('role:logistics_staff,admin')->group(function () {
+        Route::get('/driver/routes', [DeliveryController::class, 'driverIndex'])->name('driver.routes');
+        Route::put('/driver/deliveries/{delivery}/location', [DeliveryController::class, 'updateLocation'])->name('driver.location.update');
+        Route::put('/driver/deliveries/{delivery}/status', [DeliveryController::class, 'updateDriverStatus'])->name('driver.status.update');
+    });
+
+    Route::middleware('role:admin')->group(function () {
+        Route::get('/admin/permissions', PermissionsController::class)->name('admin.permissions');
+    });
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');

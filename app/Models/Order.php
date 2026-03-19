@@ -19,6 +19,8 @@ class Order extends Model
         'status',
         'total_amount',
         'notes',
+        'delivery_lat',
+        'delivery_lng',
     ];
 
     protected $casts = [

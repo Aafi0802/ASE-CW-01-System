@@ -30,6 +30,18 @@ class DashboardController extends Controller
             'deliveries_pending' => Order::query()->whereIn('status', ['Pending', 'Confirmed', 'Shipped'])->count(),
         ];
 
-        return view('isdn.dashboard', compact('recentOrders', 'lowStock', 'kpis'));
+        $salesRows = Order::query()
+            ->selectRaw('DATE(created_at) as d, SUM(total_amount) as total')
+            ->where('created_at', '>=', now()->subDays(30))
+            ->groupBy('d')
+            ->orderBy('d')
+            ->get();
+
+        $salesByDay = [
+            'labels' => $salesRows->pluck('d')->map(fn ($d) => (string) $d)->all(),
+            'values' => $salesRows->pluck('total')->map(fn ($t) => (float) $t)->all(),
+        ];
+
+        return view('isdn.dashboard', compact('recentOrders', 'lowStock', 'kpis', 'salesByDay'));
     }
 }
