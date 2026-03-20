@@ -29,7 +29,6 @@ class StripeWebhookController extends Controller
         }
 
         if (($event->type ?? '') === 'checkout.session.completed') {
-            /** @var \Stripe\Checkout\Session $session */
             $session = $event->data->object;
 
             $payment = Payment::query()
@@ -43,6 +42,10 @@ class StripeWebhookController extends Controller
                     'stripe_payment_intent_id' => $session->payment_intent ?? null,
                     'method' => 'stripe',
                 ]);
+
+                if ($payment->order && $payment->order->status === 'Pending') {
+                    $payment->order->update(['status' => 'Confirmed']);
+                }
             }
         }
 

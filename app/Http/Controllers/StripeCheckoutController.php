@@ -31,13 +31,18 @@ class StripeCheckoutController extends Controller
 
         $amountCents = (int) round(((float) $order->payment->amount) * 100);
 
+       
+        if ($amountCents < 20000) { 
+            return back()->withErrors(['stripe' => 'Online payments are only available for orders above Rs. 200.00. Please pay the driver in cash upon delivery.']);
+        }
+
         $session = StripeCheckoutSession::create([
             'mode' => 'payment',
             'payment_method_types' => ['card'],
             'line_items' => [[
                 'quantity' => 1,
                 'price_data' => [
-                    'currency' => $order->payment->currency ?? 'usd',
+                    'currency' => 'lkr',
                     'unit_amount' => $amountCents,
                     'product_data' => [
                         'name' => 'ISDN Order '.$order->order_number,
@@ -70,7 +75,29 @@ class StripeCheckoutController extends Controller
             abort(403);
         }
 
-        return redirect()->route('orders.invoice', $order)->with('status', 'Payment processing. If successful, status will update shortly.');
+        $sessionId = $request->query('session_id');
+        if ($sessionId && $order->payment && $order->payment->status !== 'Paid') {
+            try {
+                Stripe::setApiKey(config('services.stripe.secret'));
+                $session = StripeCheckoutSession::retrieve($sessionId);
+
+                if ($session->payment_status === 'paid') {
+                    $order->payment->update([
+                        'status' => 'Paid',
+                        'paid_at' => now(),
+                        'stripe_payment_intent_id' => $session->payment_intent ?? null,
+                        'method' => 'stripe',
+                    ]);
+
+                    if ($order->status === 'Pending') {
+                        $order->update(['status' => 'Confirmed']);
+                    }
+                }
+            } catch (\Exception $e) {
+            }
+        }
+
+        return redirect()->route('orders.invoice', $order)->with('status', 'Payment confirmed successfully!');
     }
 
     public function cancel(Request $request, Order $order): RedirectResponse

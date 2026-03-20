@@ -146,6 +146,7 @@ class OrderController extends Controller
             Payment::create([
                 'order_id' => $order->id,
                 'amount' => $total,
+                'currency' => 'lkr',
                 'method' => 'placeholder',
                 'status' => 'Unpaid',
                 'reference' => 'PAY-'.Str::upper(Str::random(10)),

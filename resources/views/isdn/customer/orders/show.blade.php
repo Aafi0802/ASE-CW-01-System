@@ -80,6 +80,12 @@
                     <span class="fw-bolder text-primary fs-4">Rs. {{ number_format($order->total_amount, 2) }}</span>
                 </div>
 
+                @if($errors->has('stripe'))
+                    <div class="alert alert-warning border-0 rounded-4 small p-3 mb-3">
+                        <i class="fa-solid fa-circle-exclamation me-2"></i> {{ $errors->first('stripe') }}
+                    </div>
+                @endif
+
                 @if($order->payment && $order->payment->status === 'Unpaid')
                     <form method="POST" action="{{ route('orders.pay.stripe', $order) }}">
                         @csrf
