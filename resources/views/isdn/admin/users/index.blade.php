@@ -52,10 +52,10 @@
                                     </td>
                                     <td>
                                         <span class="badge border border-2 px-3 py-1 rounded-pill 
-                                            @if($user->role?->slug == 'admin') border-danger text-danger bg-danger bg-opacity-10
-                                            @elseif($user->role?->slug == 'customer') border-info text-info bg-info bg-opacity-10
+                                            @if($user->primaryRole?->slug == 'admin') border-danger text-danger bg-danger bg-opacity-10
+                                            @elseif($user->primaryRole?->slug == 'customer') border-info text-info bg-info bg-opacity-10
                                             @else border-primary text-primary bg-primary bg-opacity-10 @endif">
-                                            {{ $user->role?->name ?? 'None' }}
+                                            {{ $user->primaryRole?->name ?? 'None' }}
                                         </span>
                                     </td>
                                     <td>

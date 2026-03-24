@@ -1,79 +1,137 @@
-<?php
+<?php // routes/web.php
 
-use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\DeliveryController;
-use App\Http\Controllers\InventoryController;
-use App\Http\Controllers\OrderController;
-use App\Http\Controllers\PermissionsController;
-use App\Http\Controllers\ProductController;
+use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\StripeCheckoutController;
-use App\Http\Controllers\StockTransferController;
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\StripeWebhookController;
+use App\Http\Controllers\StorefrontController;
+use App\Http\Controllers\Auth\StaffAuthController;
+use App\Http\Controllers\Web\Admin;
+use App\Http\Controllers\Web\Staff;
+use App\Http\Controllers\Web\Logistics;
 
+// ── Public Storefront ──
 Route::get('/', function () {
     return redirect()->route('storefront.index');
 });
 
-Route::get('/storefront', [\App\Http\Controllers\StorefrontController::class, 'index'])->name('storefront.index');
-Route::get('/storefront/cart', [\App\Http\Controllers\StorefrontController::class, 'viewCart'])->name('storefront.cart');
-Route::post('/storefront/cart/update', [\App\Http\Controllers\StorefrontController::class, 'updateCart'])->name('storefront.cart.update');
-Route::post('/storefront/add-to-cart/{product}', [\App\Http\Controllers\StorefrontController::class, 'addToCart'])->name('storefront.cart.add');
-Route::post('/storefront/cart/clear', [\App\Http\Controllers\StorefrontController::class, 'clearCart'])->name('storefront.cart.clear');
-Route::get('/storefront/checkout', [\App\Http\Controllers\StorefrontController::class, 'checkout'])->middleware('auth')->name('storefront.checkout');
+Route::get('/dashboard', function () {
+    if (!auth()->check()) return redirect()->route('login');
+    $user = auth()->user();
+    if ($user->hasAnyRole(['hq_admin', 'hq_manager'])) return redirect()->route('admin.dashboard');
+    if ($user->hasAnyRole(['rdc_manager', 'rdc_clerk', 'logistics_officer'])) return redirect()->route('staff.rdc.dashboard');
+    if ($user->hasRole('driver')) return redirect()->route('driver.dashboard');
+    if ($user->hasRole('retail_customer')) return redirect()->route('customer.dashboard');
+    return redirect()->route('storefront.index');
+})->name('dashboard');
 
-Route::middleware('auth')->group(function () {
-    Route::get('/dashboard', DashboardController::class)->name('dashboard');
+Route::get('/customer/dashboard', [App\Http\Controllers\OrderController::class, 'dashboard'])
+    ->middleware(['auth', 'role:retail_customer'])
+    ->name('customer.dashboard');
 
-    Route::resource('products', ProductController::class)->except(['show']);
-    Route::resource('orders', OrderController::class)->except(['edit', 'destroy']);
-    Route::get('/orders/{order}/invoice', [OrderController::class, 'invoice'])->name('orders.invoice');
 
-    Route::post('/orders/{order}/pay/stripe', [StripeCheckoutController::class, 'checkout'])
-        ->name('orders.pay.stripe');
-    Route::get('/orders/{order}/pay/stripe/success', [StripeCheckoutController::class, 'success'])
-        ->name('orders.pay.stripe.success');
-    Route::get('/orders/{order}/pay/stripe/cancel', [StripeCheckoutController::class, 'cancel'])
-        ->name('orders.pay.stripe.cancel');
+Route::get('/storefront', [StorefrontController::class, 'index'])->name('storefront.index');
+Route::get('/storefront/cart', [StorefrontController::class, 'viewCart'])->name('storefront.cart');
+Route::post('/storefront/cart/update', [StorefrontController::class, 'updateCart'])->name('storefront.cart.update');
+Route::post('/storefront/cart/add/{product}', [StorefrontController::class, 'addToCart'])->name('storefront.cart.add');
+Route::post('/storefront/cart/clear', [StorefrontController::class, 'clearCart'])->name('storefront.cart.clear');
+Route::get('/storefront/checkout', [StorefrontController::class, 'checkout'])->middleware('auth')->name('storefront.checkout');
 
-    Route::middleware('role:admin,rdc_staff')->group(function () {
-        Route::get('/inventory', [InventoryController::class, 'index'])->name('inventory.index');
+// ── Staff Authentication ──
+Route::get('/staff/login',  [StaffAuthController::class, 'showLoginForm'])->name('staff.login');
+Route::post('/staff/login', [StaffAuthController::class, 'login'])->name('staff.login.post');
+Route::post('/staff/logout', [StaffAuthController::class, 'logout'])->name('staff.logout')->middleware('auth');
+
+// ── Admin Portal (Central HQ) ──
+Route::prefix('admin')
+    ->middleware(['auth', 'role:hq_admin,hq_manager'])
+    ->name('admin.')
+    ->group(function () {
+        Route::get('/dashboard', [Admin\DashboardController::class, 'index'])->name('dashboard');
+
+        Route::middleware('role:hq_admin')->group(function () {
+            Route::resource('users', Admin\UserController::class);
+            Route::patch('users/{user}/toggle-active', [Admin\UserController::class, 'toggleActive'])->name('users.toggle-active');
+            Route::get('audit', [Admin\AuditLogController::class, 'index'])->name('audit.index');
+        });
+
+        Route::resource('products', Admin\ProductController::class);
+
+        Route::prefix('reports')->name('reports.')->group(function () {
+            Route::get('/',          [Admin\ReportController::class, 'index'])->name('index');
+            Route::get('/sales',     [Admin\ReportController::class, 'sales'])->name('sales');
+            Route::get('/inventory', [Admin\ReportController::class, 'inventory'])->name('inventory');
+            Route::get('/delivery',  [Admin\ReportController::class, 'delivery'])->name('delivery');
+            Route::get('/export',    [Admin\ReportController::class, 'export'])->name('export');
+        });
     });
 
-    Route::middleware('role:admin,rdc_staff')->group(function () {
-        Route::resource('stock-transfers', StockTransferController::class)
-            ->only(['index', 'create', 'store', 'show', 'update']);
+// ── RDC Staff Portal ──
+Route::prefix('staff/rdc')
+    ->middleware(['auth', 'role:rdc_manager,rdc_clerk,hq_manager,logistics_officer'])
+    ->name('staff.')
+    ->group(function () {
+        Route::get('dashboard', [Staff\RdcDashboardController::class, 'index'])->name('rdc.dashboard');
+
+        // Orders Management
+        Route::prefix('orders')->name('orders.')->group(function () {
+            Route::get('/',                  [Staff\OrderController::class, 'index'])->name('index');
+            Route::get('{order}',            [Staff\OrderController::class, 'show'])->name('show');
+            Route::patch('{order}/confirm', [Staff\OrderController::class, 'confirm'])->name('confirm');
+            Route::patch('{order}/cancel',  [Staff\OrderController::class, 'cancel'])->name('cancel');
+            Route::post('{order}/invoice',  [Staff\OrderController::class, 'generateInvoice'])->name('invoice');
+        });
+
+        // Inventory Coordination
+        Route::prefix('inventory')->name('inventory.')->group(function () {
+            Route::get('/',                   [Staff\InventoryController::class, 'index'])->name('index');
+            Route::patch('{inventory}/adjust', [Staff\InventoryController::class, 'adjust'])->name('adjust');
+            Route::get('{inventory}/movements', [Staff\InventoryController::class, 'movements'])->name('movements');
+        });
+
+        // Inter-DC Transfer Coordination
+        Route::resource('transfers', Staff\StockTransferController::class);
+        Route::patch('transfers/{transfer}/approve', [Staff\StockTransferController::class, 'approve'])->name('transfers.approve');
+        Route::patch('transfers/{transfer}/dispatch', [Staff\StockTransferController::class, 'dispatch'])->name('transfers.dispatch');
+        Route::patch('transfers/{transfer}/receive', [Staff\StockTransferController::class, 'receive'])->name('transfers.receive');
     });
 
-    Route::get('/deliveries', [DeliveryController::class, 'index'])->name('deliveries.index');
-    Route::get('/deliveries/{delivery}', [DeliveryController::class, 'show'])->name('deliveries.show');
-    Route::get('/deliveries/{delivery}/tracking-data', [DeliveryController::class, 'trackingData'])->name('deliveries.tracking_data');
-    Route::put('/deliveries/{delivery}', [DeliveryController::class, 'update'])->name('deliveries.update');
-
-    Route::middleware('role:logistics_staff,admin')->group(function () {
-        Route::get('/driver/routes', [DeliveryController::class, 'driverIndex'])->name('driver.routes');
-        Route::put('/driver/deliveries/{delivery}/location', [DeliveryController::class, 'updateLocation'])->name('driver.location.update');
-        Route::put('/driver/deliveries/{delivery}/status', [DeliveryController::class, 'updateDriverStatus'])->name('driver.status.update');
-        Route::post('/deliveries/{delivery}/confirm-collection', [DeliveryController::class, 'confirmCollection'])->name('deliveries.confirm_collection');
-    });
-
-    Route::post('/orders/{order}/returns', [\App\Http\Controllers\ReturnRequestController::class, 'store'])->name('returns.store');
-
-    Route::middleware('role:admin', 'auth')->group(function () {
-        Route::get('/admin/returns', [\App\Http\Controllers\ReturnRequestController::class, 'index'])->name('returns.index');
-        Route::put('/admin/returns/{returnRequest}', [\App\Http\Controllers\ReturnRequestController::class, 'updateStatus'])->name('returns.update_status');
+// ── Logistics & Fleet Portal ──
+Route::prefix('staff/logistics')
+    ->middleware(['auth', 'role:logistics_officer,hq_manager'])
+    ->name('logistics.')
+    ->group(function () {
+        Route::resource('routes', Logistics\RouteController::class);
+        Route::patch('routes/{route}/dispatch', [Logistics\RouteController::class, 'dispatch'])->name('routes.dispatch');
         
-        Route::resource('/admin/users', \App\Http\Controllers\AdminUserController::class)->names('admin.users');
-        Route::resource('/admin/rdcs', \App\Http\Controllers\AdminRdcController::class)->names('admin.rdcs');
-        Route::get('/admin/permissions', PermissionsController::class)->name('admin.permissions');
-        Route::get('/admin/reports', [\App\Http\Controllers\ReportController::class, 'index'])->name('reports.index');
-        Route::resource('/admin/categories', \App\Http\Controllers\CategoryController::class)->except(['show']);
-        Route::resource('/admin/outlets', \App\Http\Controllers\OutletController::class)->except(['show']);
+        Route::resource('vehicles', Logistics\VehicleController::class);
     });
 
+// ── Driver Portal ──
+Route::middleware(['auth', 'role:driver'])->prefix('driver')->group(function () {
+    Route::get('/dashboard', [App\Http\Controllers\DeliveryController::class, 'driverIndex'])->name('driver.dashboard');
+    Route::get('/deliveries/{delivery}', [App\Http\Controllers\DeliveryController::class, 'show'])->name('deliveries.show');
+    Route::patch('/deliveries/{delivery}/status', [App\Http\Controllers\DeliveryController::class, 'updateDriverStatus'])->name('deliveries.update-status');
+    Route::post('/deliveries/{delivery}/collection', [App\Http\Controllers\DeliveryController::class, 'confirmCollection'])->name('deliveries.confirm-collection');
+});
+
+// ── User Profile (Shared) ──
+Route::middleware('auth')->group(function () {
+    Route::resource('orders', \App\Http\Controllers\OrderController::class);
+    Route::get('/orders/{order}/invoice', [\App\Http\Controllers\OrderController::class, 'invoice'])->name('orders.invoice');
+    
+    // Stripe Payments
+    Route::post('/orders/{order}/pay/stripe', [StripeCheckoutController::class, 'checkout'])->name('orders.pay.stripe');
+    Route::get('/orders/{order}/pay/stripe/success', [StripeCheckoutController::class, 'success'])->name('orders.pay.stripe.success');
+    Route::get('/orders/{order}/pay/stripe/cancel', [StripeCheckoutController::class, 'cancel'])->name('orders.pay.stripe.cancel');
+    
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    // Live Tracking Data
+    Route::get('/deliveries/{order}/tracking-data', [\App\Http\Controllers\DeliveryController::class, 'trackingData'])->name('deliveries.tracking-data');
 });
+
 
 require __DIR__.'/auth.php';

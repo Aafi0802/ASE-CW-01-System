@@ -1,0 +1,1050 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="CLI Arguments" tests="145" assertions="347" errors="5" failures="10" skipped="0" time="45.967643">
+    <testsuite name="Tests\Feature\Api\ApiContractTest" file="tests\Feature\Api\ApiContractTest.php" tests="6" assertions="43" errors="0" failures="0" skipped="0" time="1.160933">
+      <testcase name="it product index response has correct structure" file="tests\Feature\Api\ApiContractTest.php::it product index response has correct structure" class="Tests\Feature\Api\ApiContractTest" classname="Tests.Feature.Api.ApiContractTest" assertions="11" time="0.616269"/>
+      <testcase name="it order show response has correct structure" file="tests\Feature\Api\ApiContractTest.php::it order show response has correct structure" class="Tests\Feature\Api\ApiContractTest" classname="Tests.Feature.Api.ApiContractTest" assertions="9" time="0.041679"/>
+      <testcase name="it notification index response has correct structure" file="tests\Feature\Api\ApiContractTest.php::it notification index response has correct structure" class="Tests\Feature\Api\ApiContractTest" classname="Tests.Feature.Api.ApiContractTest" assertions="11" time="0.040123"/>
+      <testcase name="it unread notifications response includes unread_count meta" file="tests\Feature\Api\ApiContractTest.php::it unread notifications response includes unread_count meta" class="Tests\Feature\Api\ApiContractTest" classname="Tests.Feature.Api.ApiContractTest" assertions="4" time="0.029597"/>
+      <testcase name="it error responses have consistent structure" file="tests\Feature\Api\ApiContractTest.php::it error responses have consistent structure" class="Tests\Feature\Api\ApiContractTest" classname="Tests.Feature.Api.ApiContractTest" assertions="5" time="0.040218"/>
+      <testcase name="it invoice download returns PDF content type" file="tests\Feature\Api\ApiContractTest.php::it invoice download returns PDF content type" class="Tests\Feature\Api\ApiContractTest" classname="Tests.Feature.Api.ApiContractTest" assertions="3" time="0.393047"/>
+    </testsuite>
+    <testsuite name="Tests\Feature\Api\DriverApiTest" file="tests\Feature\Api\DriverApiTest.php" tests="5" assertions="6" errors="0" failures="2" skipped="0" time="0.308000">
+      <testcase name="it driver can view their delivery schedule" file="tests\Feature\Api\DriverApiTest.php::it driver can view their delivery schedule" class="Tests\Feature\Api\DriverApiTest" classname="Tests.Feature.Api.DriverApiTest" assertions="2" time="0.173249"/>
+      <testcase name="it driver can update delivery status to delivered" file="tests\Feature\Api\DriverApiTest.php::it driver can update delivery status to delivered" class="Tests\Feature\Api\DriverApiTest" classname="Tests.Feature.Api.DriverApiTest" assertions="1" time="0.047941">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">it driver can update delivery status to deliveredExpected response status code [200] but received 403.
+Failed asserting that 403 is identical to 200.&#13;
+at vendor\laravel\framework\src\Illuminate\Testing\TestResponseAssert.php:45
+at vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:175
+at tests\Feature\Api\DriverApiTest.php:47</failure>
+      </testcase>
+      <testcase name="it driver can update GPS coordinates" file="tests\Feature\Api\DriverApiTest.php::it driver can update GPS coordinates" class="Tests\Feature\Api\DriverApiTest" classname="Tests.Feature.Api.DriverApiTest" assertions="1" time="0.037821">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">it driver can update GPS coordinatesExpected response status code [200] but received 403.
+Failed asserting that 403 is identical to 200.&#13;
+at vendor\laravel\framework\src\Illuminate\Testing\TestResponseAssert.php:45
+at vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:175
+at tests\Feature\Api\DriverApiTest.php:60</failure>
+      </testcase>
+      <testcase name="it driver cannot access customer order routes" file="tests\Feature\Api\DriverApiTest.php::it driver cannot access customer order routes" class="Tests\Feature\Api\DriverApiTest" classname="Tests.Feature.Api.DriverApiTest" assertions="1" time="0.024181"/>
+      <testcase name="it customer cannot access driver routes" file="tests\Feature\Api\DriverApiTest.php::it customer cannot access driver routes" class="Tests\Feature\Api\DriverApiTest" classname="Tests.Feature.Api.DriverApiTest" assertions="1" time="0.024808"/>
+    </testsuite>
+    <testsuite name="Tests\Feature\Api\InvoiceApiTest" file="tests\Feature\Api\InvoiceApiTest.php" tests="3" assertions="7" errors="0" failures="0" skipped="0" time="0.425637">
+      <testcase name="it customer can view their invoices" file="tests\Feature\Api\InvoiceApiTest.php::it customer can view their invoices" class="Tests\Feature\Api\InvoiceApiTest" classname="Tests.Feature.Api.InvoiceApiTest" assertions="2" time="0.042928"/>
+      <testcase name="it customer can download invoice as PDF" file="tests\Feature\Api\InvoiceApiTest.php::it customer can download invoice as PDF" class="Tests\Feature\Api\InvoiceApiTest" classname="Tests.Feature.Api.InvoiceApiTest" assertions="3" time="0.294535"/>
+      <testcase name="it customer can make a payment against an invoice" file="tests\Feature\Api\InvoiceApiTest.php::it customer can make a payment against an invoice" class="Tests\Feature\Api\InvoiceApiTest" classname="Tests.Feature.Api.InvoiceApiTest" assertions="2" time="0.088174"/>
+    </testsuite>
+    <testsuite name="Tests\Feature\Api\NotificationApiTest" file="tests\Feature\Api\NotificationApiTest.php" tests="4" assertions="9" errors="0" failures="0" skipped="0" time="0.142917">
+      <testcase name="it returns all notifications for authenticated user" file="tests\Feature\Api\NotificationApiTest.php::it returns all notifications for authenticated user" class="Tests\Feature\Api\NotificationApiTest" classname="Tests.Feature.Api.NotificationApiTest" assertions="2" time="0.040430"/>
+      <testcase name="it returns only unread notifications with count" file="tests\Feature\Api\NotificationApiTest.php::it returns only unread notifications with count" class="Tests\Feature\Api\NotificationApiTest" classname="Tests.Feature.Api.NotificationApiTest" assertions="3" time="0.049469"/>
+      <testcase name="it marks a single notification as read" file="tests\Feature\Api\NotificationApiTest.php::it marks a single notification as read" class="Tests\Feature\Api\NotificationApiTest" classname="Tests.Feature.Api.NotificationApiTest" assertions="2" time="0.030188"/>
+      <testcase name="it marks all notifications as read" file="tests\Feature\Api\NotificationApiTest.php::it marks all notifications as read" class="Tests\Feature\Api\NotificationApiTest" classname="Tests.Feature.Api.NotificationApiTest" assertions="2" time="0.022830"/>
+    </testsuite>
+    <testsuite name="Tests\Feature\Api\OrderApiTest" file="tests\Feature\Api\OrderApiTest.php" tests="6" assertions="10" errors="0" failures="2" skipped="0" time="0.233711">
+      <testcase name="it customer can place a valid order" file="tests\Feature\Api\OrderApiTest.php::it customer can place a valid order" class="Tests\Feature\Api\OrderApiTest" classname="Tests.Feature.Api.OrderApiTest" assertions="2" time="0.061351"/>
+      <testcase name="it returns 422 when stock is insufficient" file="tests\Feature\Api\OrderApiTest.php::it returns 422 when stock is insufficient" class="Tests\Feature\Api\OrderApiTest" classname="Tests.Feature.Api.OrderApiTest" assertions="2" time="0.030546"/>
+      <testcase name="it customer can view their own orders" file="tests\Feature\Api\OrderApiTest.php::it customer can view their own orders" class="Tests\Feature\Api\OrderApiTest" classname="Tests.Feature.Api.OrderApiTest" assertions="2" time="0.029790"/>
+      <testcase name="it customer cannot view another customers order" file="tests\Feature\Api\OrderApiTest.php::it customer cannot view another customers order" class="Tests\Feature\Api\OrderApiTest" classname="Tests.Feature.Api.OrderApiTest" assertions="1" time="0.034977">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">it customer cannot view another customers orderExpected response status code [404] but received 403.
+Failed asserting that 403 is identical to 404.&#13;
+at vendor\laravel\framework\src\Illuminate\Testing\TestResponseAssert.php:45
+at vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:175
+at tests\Feature\Api\OrderApiTest.php:94</failure>
+      </testcase>
+      <testcase name="it customer can cancel a pending order" file="tests\Feature\Api\OrderApiTest.php::it customer can cancel a pending order" class="Tests\Feature\Api\OrderApiTest" classname="Tests.Feature.Api.OrderApiTest" assertions="2" time="0.046776"/>
+      <testcase name="it returns 409 when cancelling a delivered order" file="tests\Feature\Api\OrderApiTest.php::it returns 409 when cancelling a delivered order" class="Tests\Feature\Api\OrderApiTest" classname="Tests.Feature.Api.OrderApiTest" assertions="1" time="0.030272">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">it returns 409 when cancelling a delivered orderExpected response status code [409] but received 403.
+Failed asserting that 403 is identical to 409.&#13;
+at vendor\laravel\framework\src\Illuminate\Testing\TestResponseAssert.php:45
+at vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:175
+at tests\Feature\Api\OrderApiTest.php:113</failure>
+      </testcase>
+    </testsuite>
+    <testsuite name="Tests\Feature\Api\ProductApiTest" file="tests\Feature\Api\ProductApiTest.php" tests="5" assertions="14" errors="0" failures="0" skipped="0" time="0.179827">
+      <testcase name="it returns paginated product list for authenticated customer" file="tests\Feature\Api\ProductApiTest.php::it returns paginated product list for authenticated customer" class="Tests\Feature\Api\ProductApiTest" classname="Tests.Feature.Api.ProductApiTest" assertions="5" time="0.066939"/>
+      <testcase name="it filters products by category" file="tests\Feature\Api\ProductApiTest.php::it filters products by category" class="Tests\Feature\Api\ProductApiTest" classname="Tests.Feature.Api.ProductApiTest" assertions="2" time="0.033120"/>
+      <testcase name="it filters products by search term" file="tests\Feature\Api\ProductApiTest.php::it filters products by search term" class="Tests\Feature\Api\ProductApiTest" classname="Tests.Feature.Api.ProductApiTest" assertions="3" time="0.027083"/>
+      <testcase name="it returns single product with stock level" file="tests\Feature\Api\ProductApiTest.php::it returns single product with stock level" class="Tests\Feature\Api\ProductApiTest" classname="Tests.Feature.Api.ProductApiTest" assertions="3" time="0.026994"/>
+      <testcase name="it returns 404 for non-existent product" file="tests\Feature\Api\ProductApiTest.php::it returns 404 for non-existent product" class="Tests\Feature\Api\ProductApiTest" classname="Tests.Feature.Api.ProductApiTest" assertions="1" time="0.025691"/>
+    </testsuite>
+    <testsuite name="Tests\Feature\Api\ReturnApiTest" file="tests\Feature\Api\ReturnApiTest.php" tests="3" assertions="6" errors="0" failures="0" skipped="0" time="0.148725">
+      <testcase name="it customer can submit a return for a delivered order" file="tests\Feature\Api\ReturnApiTest.php::it customer can submit a return for a delivered order" class="Tests\Feature\Api\ReturnApiTest" classname="Tests.Feature.Api.ReturnApiTest" assertions="2" time="0.059927"/>
+      <testcase name="it returns 422 when return window has expired" file="tests\Feature\Api\ReturnApiTest.php::it returns 422 when return window has expired" class="Tests\Feature\Api\ReturnApiTest" classname="Tests.Feature.Api.ReturnApiTest" assertions="2" time="0.056529"/>
+      <testcase name="it customer can view their return requests" file="tests\Feature\Api\ReturnApiTest.php::it customer can view their return requests" class="Tests\Feature\Api\ReturnApiTest" classname="Tests.Feature.Api.ReturnApiTest" assertions="2" time="0.032268"/>
+    </testsuite>
+    <testsuite name="Tests\Feature\Auth\ApiAuthTest" file="tests\Feature\Auth\ApiAuthTest.php" tests="5" assertions="12" errors="0" failures="0" skipped="0" time="0.179797">
+      <testcase name="it registers a new retail customer via API" file="tests\Feature\Auth\ApiAuthTest.php::it registers a new retail customer via API" class="Tests\Feature\Auth\ApiAuthTest" classname="Tests.Feature.Auth.ApiAuthTest" assertions="3" time="0.033857"/>
+      <testcase name="it logs in a retail customer via API" file="tests\Feature\Auth\ApiAuthTest.php::it logs in a retail customer via API" class="Tests\Feature\Auth\ApiAuthTest" classname="Tests.Feature.Auth.ApiAuthTest" assertions="3" time="0.032042"/>
+      <testcase name="it blocks a staff user from API login" file="tests\Feature\Auth\ApiAuthTest.php::it blocks a staff user from API login" class="Tests\Feature\Auth\ApiAuthTest" classname="Tests.Feature.Auth.ApiAuthTest" assertions="1" time="0.033203"/>
+      <testcase name="it returns authenticated user on /api/auth/me" file="tests\Feature\Auth\ApiAuthTest.php::it returns authenticated user on /api/auth/me" class="Tests\Feature\Auth\ApiAuthTest" classname="Tests.Feature.Auth.ApiAuthTest" assertions="3" time="0.045605"/>
+      <testcase name="it logs out via API and invalidates token" file="tests\Feature\Auth\ApiAuthTest.php::it logs out via API and invalidates token" class="Tests\Feature\Auth\ApiAuthTest" classname="Tests.Feature.Auth.ApiAuthTest" assertions="2" time="0.035090"/>
+    </testsuite>
+    <testsuite name="Tests\Feature\Auth\AuthenticationTest" file="Authentication (Tests\Feature\Auth\Authentication)" tests="4" assertions="6" errors="1" failures="1" skipped="0" time="20.228124">
+      <testcase name="Login screen can be rendered" file="Authentication (Tests\Feature\Auth\Authentication)::Login screen can be rendered" class="Tests\Feature\Auth\AuthenticationTest" classname="Tests.Feature.Auth.AuthenticationTest" assertions="1" time="19.444472">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Login screen can be renderedExpected response status code [200] but received 500.
+Failed asserting that 500 is identical to 200.&#13;
+&#13;
+The following exception occurred during the last request:
+
+Symfony\Component\Routing\Exception\RouteNotFoundException: Route [dashboard] not defined. in D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\UrlGenerator.php:528
+Stack trace:
+#0 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\helpers.php(870): Illuminate\Routing\UrlGenerator-&gt;route('dashboard', Array, true)
+#1 D:\ASE\IslandLink\storage\framework\views\e41462390044b76e733c804175141061.php(145): route('dashboard')
+#2 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php(123): require('D:\\ASE\\IslandLi...')
+#3 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php(124): Illuminate\Filesystem\Filesystem::Illuminate\Filesystem\{closure}()
+#4 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php(57): Illuminate\Filesystem\Filesystem-&gt;getRequire('D:\\ASE\\IslandLi...', Array)
+#5 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php(76): Illuminate\View\Engines\PhpEngine-&gt;evaluatePath('D:\\ASE\\IslandLi...', Array)
+#6 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\View.php(208): Illuminate\View\Engines\CompilerEngine-&gt;get('D:\\ASE\\IslandLi...', Array)
+#7 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\View.php(191): Illuminate\View\View-&gt;getContents()
+#8 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\View.php(160): Illuminate\View\View-&gt;renderContents()
+#9 D:\ASE\IslandLink\storage\framework\views\40c47c62c32b7b241a813802a99865fa.php(43): Illuminate\View\View-&gt;render()
+#10 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php(123): require('D:\\ASE\\IslandLi...')
+#11 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php(124): Illuminate\Filesystem\Filesystem::Illuminate\Filesystem\{closure}()
+#12 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php(57): Illuminate\Filesystem\Filesystem-&gt;getRequire('D:\\ASE\\IslandLi...', Array)
+#13 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php(76): Illuminate\View\Engines\PhpEngine-&gt;evaluatePath('D:\\ASE\\IslandLi...', Array)
+#14 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\View.php(208): Illuminate\View\Engines\CompilerEngine-&gt;get('D:\\ASE\\IslandLi...', Array)
+#15 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\View.php(191): Illuminate\View\View-&gt;getContents()
+#16 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\View.php(160): Illuminate\View\View-&gt;renderContents()
+#17 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Http\Response.php(78): Illuminate\View\View-&gt;render()
+#18 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Http\Response.php(34): Illuminate\Http\Response-&gt;setContent(Object(Illuminate\View\View))
+#19 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(939): Illuminate\Http\Response-&gt;__construct(Object(Illuminate\View\View), 200, Array)
+#20 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(906): Illuminate\Routing\Router::toResponse(Object(Illuminate\Http\Request), Object(Illuminate\View\View))
+#21 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(821): Illuminate\Routing\Router-&gt;prepareResponse(Object(Illuminate\Http\Request), Object(Illuminate\View\View))
+#22 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Routing\Router-&gt;Illuminate\Routing\{closure}(Object(Illuminate\Http\Request))
+#23 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Auth\Middleware\RedirectIfAuthenticated.php(47): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#24 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Auth\Middleware\RedirectIfAuthenticated-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#25 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Middleware\SubstituteBindings.php(50): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#26 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Routing\Middleware\SubstituteBindings-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#27 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\VerifyCsrfToken.php(87): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#28 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\VerifyCsrfToken-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#29 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\Middleware\ShareErrorsFromSession.php(48): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#30 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\View\Middleware\ShareErrorsFromSession-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#31 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(120): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#32 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(63): Illuminate\Session\Middleware\StartSession-&gt;handleStatefulRequest(Object(Illuminate\Http\Request), Object(Illuminate\Session\Store), Object(Closure))
+#33 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Session\Middleware\StartSession-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#34 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse.php(36): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#35 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#36 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\EncryptCookies.php(74): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#37 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Cookie\Middleware\EncryptCookies-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#38 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#39 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(821): Illuminate\Pipeline\Pipeline-&gt;then(Object(Closure))
+#40 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(800): Illuminate\Routing\Router-&gt;runRouteWithinStack(Object(Illuminate\Routing\Route), Object(Illuminate\Http\Request))
+#41 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(764): Illuminate\Routing\Router-&gt;runRoute(Object(Illuminate\Http\Request), Object(Illuminate\Routing\Route))
+#42 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(753): Illuminate\Routing\Router-&gt;dispatchToRoute(Object(Illuminate\Http\Request))
+#43 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(200): Illuminate\Routing\Router-&gt;dispatch(Object(Illuminate\Http\Request))
+#44 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Foundation\Http\Kernel-&gt;Illuminate\Foundation\Http\{closure}(Object(Illuminate\Http\Request))
+#45 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(21): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#46 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull.php(31): Illuminate\Foundation\Http\Middleware\TransformsRequest-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#47 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#48 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(21): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#49 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TrimStrings.php(51): Illuminate\Foundation\Http\Middleware\TransformsRequest-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#50 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\TrimStrings-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#51 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePostSize.php(27): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#52 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\ValidatePostSize-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#53 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance.php(109): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#54 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#55 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Http\Middleware\HandleCors.php(61): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#56 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\HandleCors-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#57 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Http\Middleware\TrustProxies.php(58): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#58 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\TrustProxies-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#59 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks.php(22): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#60 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#61 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePathEncoding.php(26): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#62 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\ValidatePathEncoding-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#63 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#64 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(175): Illuminate\Pipeline\Pipeline-&gt;then(Object(Closure))
+#65 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(144): Illuminate\Foundation\Http\Kernel-&gt;sendRequestThroughRouter(Object(Illuminate\Http\Request))
+#66 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(607): Illuminate\Foundation\Http\Kernel-&gt;handle(Object(Illuminate\Http\Request))
+#67 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(368): Illuminate\Foundation\Testing\TestCase-&gt;call('GET', '/login', Array, Array, Array, Array)
+#68 D:\ASE\IslandLink\tests\Feature\Auth\AuthenticationTest.php(15): Illuminate\Foundation\Testing\TestCase-&gt;get('/login')
+#69 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\Framework\TestCase.php(1667): Tests\Feature\Auth\AuthenticationTest-&gt;test_login_screen_can_be_rendered()
+#70 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\Framework\TestCase.php(519): PHPUnit\Framework\TestCase-&gt;runTest()
+#71 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\Framework\TestRunner\TestRunner.php(87): PHPUnit\Framework\TestCase-&gt;runBare()
+#72 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\Framework\TestCase.php(365): PHPUnit\Framework\TestRunner-&gt;run(Object(Tests\Feature\Auth\AuthenticationTest))
+#73 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\Framework\TestSuite.php(369): PHPUnit\Framework\TestCase-&gt;run()
+#74 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\Framework\TestSuite.php(369): PHPUnit\Framework\TestSuite-&gt;run()
+#75 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite-&gt;run()
+#76 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\TextUI\Application.php(211): PHPUnit\TextUI\TestRunner-&gt;run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+#77 D:\ASE\IslandLink\vendor\pestphp\pest\src\Kernel.php(103): PHPUnit\TextUI\Application-&gt;run(Array)
+#78 D:\ASE\IslandLink\vendor\pestphp\pest\bin\pest(184): Pest\Kernel-&gt;handle(Array, Array)
+#79 D:\ASE\IslandLink\vendor\pestphp\pest\bin\pest(192): {closure}()
+#80 D:\ASE\IslandLink\vendor\bin\pest(119): include('D:\\ASE\\IslandLi...')
+#81 {main}
+
+Next Illuminate\View\ViewException: Route [dashboard] not defined. (View: D:\ASE\IslandLink\resources\views\layouts\isdn.blade.php) in D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\UrlGenerator.php:528
+Stack trace:
+#0 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php(59): Illuminate\View\Engines\CompilerEngine-&gt;handleViewException(Object(Symfony\Component\Routing\Exception\RouteNotFoundException), 3)
+#1 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php(76): Illuminate\View\Engines\PhpEngine-&gt;evaluatePath('D:\\ASE\\IslandLi...', Array)
+#2 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\View.php(208): Illuminate\View\Engines\CompilerEngine-&gt;get('D:\\ASE\\IslandLi...', Array)
+#3 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\View.php(191): Illuminate\View\View-&gt;getContents()
+#4 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\View.php(160): Illuminate\View\View-&gt;renderContents()
+#5 D:\ASE\IslandLink\storage\framework\views\40c47c62c32b7b241a813802a99865fa.php(43): Illuminate\View\View-&gt;render()
+#6 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php(123): require('D:\\ASE\\IslandLi...')
+#7 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php(124): Illuminate\Filesystem\Filesystem::Illuminate\Filesystem\{closure}()
+#8 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php(57): Illuminate\Filesystem\Filesystem-&gt;getRequire('D:\\ASE\\IslandLi...', Array)
+#9 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php(76): Illuminate\View\Engines\PhpEngine-&gt;evaluatePath('D:\\ASE\\IslandLi...', Array)
+#10 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\View.php(208): Illuminate\View\Engines\CompilerEngine-&gt;get('D:\\ASE\\IslandLi...', Array)
+#11 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\View.php(191): Illuminate\View\View-&gt;getContents()
+#12 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\View.php(160): Illuminate\View\View-&gt;renderContents()
+#13 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Http\Response.php(78): Illuminate\View\View-&gt;render()
+#14 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Http\Response.php(34): Illuminate\Http\Response-&gt;setContent(Object(Illuminate\View\View))
+#15 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(939): Illuminate\Http\Response-&gt;__construct(Object(Illuminate\View\View), 200, Array)
+#16 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(906): Illuminate\Routing\Router::toResponse(Object(Illuminate\Http\Request), Object(Illuminate\View\View))
+#17 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(821): Illuminate\Routing\Router-&gt;prepareResponse(Object(Illuminate\Http\Request), Object(Illuminate\View\View))
+#18 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Routing\Router-&gt;Illuminate\Routing\{closure}(Object(Illuminate\Http\Request))
+#19 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Auth\Middleware\RedirectIfAuthenticated.php(47): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#20 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Auth\Middleware\RedirectIfAuthenticated-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#21 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Middleware\SubstituteBindings.php(50): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#22 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Routing\Middleware\SubstituteBindings-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#23 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\VerifyCsrfToken.php(87): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#24 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\VerifyCsrfToken-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#25 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\Middleware\ShareErrorsFromSession.php(48): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#26 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\View\Middleware\ShareErrorsFromSession-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#27 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(120): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#28 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(63): Illuminate\Session\Middleware\StartSession-&gt;handleStatefulRequest(Object(Illuminate\Http\Request), Object(Illuminate\Session\Store), Object(Closure))
+#29 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Session\Middleware\StartSession-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#30 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse.php(36): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#31 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#32 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\EncryptCookies.php(74): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#33 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Cookie\Middleware\EncryptCookies-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#34 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#35 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(821): Illuminate\Pipeline\Pipeline-&gt;then(Object(Closure))
+#36 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(800): Illuminate\Routing\Router-&gt;runRouteWithinStack(Object(Illuminate\Routing\Route), Object(Illuminate\Http\Request))
+#37 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(764): Illuminate\Routing\Router-&gt;runRoute(Object(Illuminate\Http\Request), Object(Illuminate\Routing\Route))
+#38 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(753): Illuminate\Routing\Router-&gt;dispatchToRoute(Object(Illuminate\Http\Request))
+#39 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(200): Illuminate\Routing\Router-&gt;dispatch(Object(Illuminate\Http\Request))
+#40 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Foundation\Http\Kernel-&gt;Illuminate\Foundation\Http\{closure}(Object(Illuminate\Http\Request))
+#41 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(21): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#42 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull.php(31): Illuminate\Foundation\Http\Middleware\TransformsRequest-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#43 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#44 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(21): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#45 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TrimStrings.php(51): Illuminate\Foundation\Http\Middleware\TransformsRequest-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#46 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\TrimStrings-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#47 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePostSize.php(27): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#48 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\ValidatePostSize-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#49 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance.php(109): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#50 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#51 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Http\Middleware\HandleCors.php(61): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#52 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\HandleCors-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#53 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Http\Middleware\TrustProxies.php(58): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#54 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\TrustProxies-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#55 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks.php(22): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#56 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#57 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePathEncoding.php(26): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#58 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\ValidatePathEncoding-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#59 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#60 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(175): Illuminate\Pipeline\Pipeline-&gt;then(Object(Closure))
+#61 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(144): Illuminate\Foundation\Http\Kernel-&gt;sendRequestThroughRouter(Object(Illuminate\Http\Request))
+#62 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(607): Illuminate\Foundation\Http\Kernel-&gt;handle(Object(Illuminate\Http\Request))
+#63 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(368): Illuminate\Foundation\Testing\TestCase-&gt;call('GET', '/login', Array, Array, Array, Array)
+#64 D:\ASE\IslandLink\tests\Feature\Auth\AuthenticationTest.php(15): Illuminate\Foundation\Testing\TestCase-&gt;get('/login')
+#65 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\Framework\TestCase.php(1667): Tests\Feature\Auth\AuthenticationTest-&gt;test_login_screen_can_be_rendered()
+#66 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\Framework\TestCase.php(519): PHPUnit\Framework\TestCase-&gt;runTest()
+#67 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\Framework\TestRunner\TestRunner.php(87): PHPUnit\Framework\TestCase-&gt;runBare()
+#68 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\Framework\TestCase.php(365): PHPUnit\Framework\TestRunner-&gt;run(Object(Tests\Feature\Auth\AuthenticationTest))
+#69 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\Framework\TestSuite.php(369): PHPUnit\Framework\TestCase-&gt;run()
+#70 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\Framework\TestSuite.php(369): PHPUnit\Framework\TestSuite-&gt;run()
+#71 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite-&gt;run()
+#72 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\TextUI\Application.php(211): PHPUnit\TextUI\TestRunner-&gt;run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+#73 D:\ASE\IslandLink\vendor\pestphp\pest\src\Kernel.php(103): PHPUnit\TextUI\Application-&gt;run(Array)
+#74 D:\ASE\IslandLink\vendor\pestphp\pest\bin\pest(184): Pest\Kernel-&gt;handle(Array, Array)
+#75 D:\ASE\IslandLink\vendor\pestphp\pest\bin\pest(192): {closure}()
+#76 D:\ASE\IslandLink\vendor\bin\pest(119): include('D:\\ASE\\IslandLi...')
+#77 {main}
+
+Next Illuminate\View\ViewException: Route [dashboard] not defined. (View: D:\ASE\IslandLink\resources\views\layouts\isdn.blade.php) (View: D:\ASE\IslandLink\resources\views\layouts\isdn.blade.php) in D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\UrlGenerator.php:528
+Stack trace:
+#0 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php(59): Illuminate\View\Engines\CompilerEngine-&gt;handleViewException(Object(Illuminate\View\ViewException), 2)
+#1 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php(76): Illuminate\View\Engines\PhpEngine-&gt;evaluatePath('D:\\ASE\\IslandLi...', Array)
+#2 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\View.php(208): Illuminate\View\Engines\CompilerEngine-&gt;get('D:\\ASE\\IslandLi...', Array)
+#3 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\View.php(191): Illuminate\View\View-&gt;getContents()
+#4 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\View.php(160): Illuminate\View\View-&gt;renderContents()
+#5 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Http\Response.php(78): Illuminate\View\View-&gt;render()
+#6 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Http\Response.php(34): Illuminate\Http\Response-&gt;setContent(Object(Illuminate\View\View))
+#7 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(939): Illuminate\Http\Response-&gt;__construct(Object(Illuminate\View\View), 200, Array)
+#8 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(906): Illuminate\Routing\Router::toResponse(Object(Illuminate\Http\Request), Object(Illuminate\View\View))
+#9 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(821): Illuminate\Routing\Router-&gt;prepareResponse(Object(Illuminate\Http\Request), Object(Illuminate\View\View))
+#10 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Routing\Router-&gt;Illuminate\Routing\{closure}(Object(Illuminate\Http\Request))
+#11 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Auth\Middleware\RedirectIfAuthenticated.php(47): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#12 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Auth\Middleware\RedirectIfAuthenticated-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#13 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Middleware\SubstituteBindings.php(50): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#14 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Routing\Middleware\SubstituteBindings-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#15 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\VerifyCsrfToken.php(87): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#16 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\VerifyCsrfToken-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#17 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\Middleware\ShareErrorsFromSession.php(48): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#18 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\View\Middleware\ShareErrorsFromSession-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#19 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(120): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#20 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(63): Illuminate\Session\Middleware\StartSession-&gt;handleStatefulRequest(Object(Illuminate\Http\Request), Object(Illuminate\Session\Store), Object(Closure))
+#21 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Session\Middleware\StartSession-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#22 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse.php(36): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#23 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#24 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\EncryptCookies.php(74): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#25 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Cookie\Middleware\EncryptCookies-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#26 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#27 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(821): Illuminate\Pipeline\Pipeline-&gt;then(Object(Closure))
+#28 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(800): Illuminate\Routing\Router-&gt;runRouteWithinStack(Object(Illuminate\Routing\Route), Object(Illuminate\Http\Request))
+#29 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(764): Illuminate\Routing\Router-&gt;runRoute(Object(Illuminate\Http\Request), Object(Illuminate\Routing\Route))
+#30 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(753): Illuminate\Routing\Router-&gt;dispatchToRoute(Object(Illuminate\Http\Request))
+#31 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(200): Illuminate\Routing\Router-&gt;dispatch(Object(Illuminate\Http\Request))
+#32 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Foundation\Http\Kernel-&gt;Illuminate\Foundation\Http\{closure}(Object(Illuminate\Http\Request))
+#33 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(21): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#34 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull.php(31): Illuminate\Foundation\Http\Middleware\TransformsRequest-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#35 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#36 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(21): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#37 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TrimStrings.php(51): Illuminate\Foundation\Http\Middleware\TransformsRequest-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#38 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\TrimStrings-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#39 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePostSize.php(27): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#40 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\ValidatePostSize-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#41 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance.php(109): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#42 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#43 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Http\Middleware\HandleCors.php(61): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#44 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\HandleCors-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#45 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Http\Middleware\TrustProxies.php(58): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#46 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\TrustProxies-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#47 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks.php(22): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#48 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#49 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePathEncoding.php(26): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#50 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\ValidatePathEncoding-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#51 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#52 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(175): Illuminate\Pipeline\Pipeline-&gt;then(Object(Closure))
+#53 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(144): Illuminate\Foundation\Http\Kernel-&gt;sendRequestThroughRouter(Object(Illuminate\Http\Request))
+#54 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(607): Illuminate\Foundation\Http\Kernel-&gt;handle(Object(Illuminate\Http\Request))
+#55 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(368): Illuminate\Foundation\Testing\TestCase-&gt;call('GET', '/login', Array, Array, Array, Array)
+#56 D:\ASE\IslandLink\tests\Feature\Auth\AuthenticationTest.php(15): Illuminate\Foundation\Testing\TestCase-&gt;get('/login')
+#57 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\Framework\TestCase.php(1667): Tests\Feature\Auth\AuthenticationTest-&gt;test_login_screen_can_be_rendered()
+#58 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\Framework\TestCase.php(519): PHPUnit\Framework\TestCase-&gt;runTest()
+#59 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\Framework\TestRunner\TestRunner.php(87): PHPUnit\Framework\TestCase-&gt;runBare()
+#60 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\Framework\TestCase.php(365): PHPUnit\Framework\TestRunner-&gt;run(Object(Tests\Feature\Auth\AuthenticationTest))
+#61 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\Framework\TestSuite.php(369): PHPUnit\Framework\TestCase-&gt;run()
+#62 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\Framework\TestSuite.php(369): PHPUnit\Framework\TestSuite-&gt;run()
+#63 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite-&gt;run()
+#64 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\TextUI\Application.php(211): PHPUnit\TextUI\TestRunner-&gt;run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+#65 D:\ASE\IslandLink\vendor\pestphp\pest\src\Kernel.php(103): PHPUnit\TextUI\Application-&gt;run(Array)
+#66 D:\ASE\IslandLink\vendor\pestphp\pest\bin\pest(184): Pest\Kernel-&gt;handle(Array, Array)
+#67 D:\ASE\IslandLink\vendor\pestphp\pest\bin\pest(192): {closure}()
+#68 D:\ASE\IslandLink\vendor\bin\pest(119): include('D:\\ASE\\IslandLi...')
+#69 {main}
+
+----------------------------------------------------------------------------------
+
+Route [dashboard] not defined. (View: D:\ASE\IslandLink\resources\views\layouts\isdn.blade.php) (View: D:\ASE\IslandLink\resources\views\layouts\isdn.blade.php)&#13;
+&#13;
+at vendor\laravel\framework\src\Illuminate\Testing\TestResponseAssert.php:45
+at vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:175
+at tests\Feature\Auth\AuthenticationTest.php:17</failure>
+      </testcase>
+      <testcase name="Users can authenticate using the login screen" file="Authentication (Tests\Feature\Auth\Authentication)::Users can authenticate using the login screen" class="Tests\Feature\Auth\AuthenticationTest" classname="Tests.Feature.Auth.AuthenticationTest" assertions="1" time="0.461683">
+        <error type="Symfony\Component\Routing\Exception\RouteNotFoundException">Users can authenticate using the login screenSymfony\Component\Routing\Exception\RouteNotFoundException: Route [dashboard] not defined.&#13;
+at vendor\laravel\framework\src\Illuminate\Routing\UrlGenerator.php:528
+at vendor\laravel\framework\src\Illuminate\Foundation\helpers.php:870
+at tests\Feature\Auth\AuthenticationTest.php:30</error>
+      </testcase>
+      <testcase name="Users can not authenticate with invalid password" file="Authentication (Tests\Feature\Auth\Authentication)::Users can not authenticate with invalid password" class="Tests\Feature\Auth\AuthenticationTest" classname="Tests.Feature.Auth.AuthenticationTest" assertions="1" time="0.278641"/>
+      <testcase name="Users can logout" file="Authentication (Tests\Feature\Auth\Authentication)::Users can logout" class="Tests\Feature\Auth\AuthenticationTest" classname="Tests.Feature.Auth.AuthenticationTest" assertions="3" time="0.043328"/>
+    </testsuite>
+    <testsuite name="Tests\Feature\Auth\EmailVerificationTest" file="Email Verification (Tests\Feature\Auth\EmailVerification)" tests="3" assertions="4" errors="1" failures="0" skipped="0" time="0.539811">
+      <testcase name="Email verification screen can be rendered" file="Email Verification (Tests\Feature\Auth\EmailVerification)::Email verification screen can be rendered" class="Tests\Feature\Auth\EmailVerificationTest" classname="Tests.Feature.Auth.EmailVerificationTest" assertions="1" time="0.063358"/>
+      <testcase name="Email can be verified" file="Email Verification (Tests\Feature\Auth\EmailVerification)::Email can be verified" class="Tests\Feature\Auth\EmailVerificationTest" classname="Tests.Feature.Auth.EmailVerificationTest" assertions="2" time="0.447549">
+        <error type="Symfony\Component\Routing\Exception\RouteNotFoundException">Email can be verifiedSymfony\Component\Routing\Exception\RouteNotFoundException: Route [dashboard] not defined.&#13;
+at vendor\laravel\framework\src\Illuminate\Routing\UrlGenerator.php:528
+at vendor\laravel\framework\src\Illuminate\Foundation\helpers.php:870
+at tests\Feature\Auth\EmailVerificationTest.php:41</error>
+      </testcase>
+      <testcase name="Email is not verified with invalid hash" file="Email Verification (Tests\Feature\Auth\EmailVerification)::Email is not verified with invalid hash" class="Tests\Feature\Auth\EmailVerificationTest" classname="Tests.Feature.Auth.EmailVerificationTest" assertions="1" time="0.028904"/>
+    </testsuite>
+    <testsuite name="Tests\Feature\Auth\PasswordConfirmationTest" file="Password Confirmation (Tests\Feature\Auth\PasswordConfirmation)" tests="3" assertions="3" errors="0" failures="1" skipped="0" time="2.146916">
+      <testcase name="Confirm password screen can be rendered" file="Password Confirmation (Tests\Feature\Auth\PasswordConfirmation)::Confirm password screen can be rendered" class="Tests\Feature\Auth\PasswordConfirmationTest" classname="Tests.Feature.Auth.PasswordConfirmationTest" assertions="1" time="1.525669"/>
+      <testcase name="Password can be confirmed" file="Password Confirmation (Tests\Feature\Auth\PasswordConfirmation)::Password can be confirmed" class="Tests\Feature\Auth\PasswordConfirmationTest" classname="Tests.Feature.Auth.PasswordConfirmationTest" assertions="1" time="0.401943">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Password can be confirmedExpected response status code [201, 301, 302, 303, 307, 308] but received 500.
+Failed asserting that false is true.&#13;
+&#13;
+The following exception occurred during the last request:
+
+Symfony\Component\Routing\Exception\RouteNotFoundException: Route [dashboard] not defined. in D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\UrlGenerator.php:528
+Stack trace:
+#0 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\helpers.php(870): Illuminate\Routing\UrlGenerator-&gt;route('dashboard', Array, false)
+#1 D:\ASE\IslandLink\app\Http\Controllers\Auth\ConfirmablePasswordController.php(38): route('dashboard', Array, false)
+#2 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\ControllerDispatcher.php(46): App\Http\Controllers\Auth\ConfirmablePasswordController-&gt;store(Object(Illuminate\Http\Request))
+#3 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Route.php(265): Illuminate\Routing\ControllerDispatcher-&gt;dispatch(Object(Illuminate\Routing\Route), Object(App\Http\Controllers\Auth\ConfirmablePasswordController), 'store')
+#4 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Route.php(211): Illuminate\Routing\Route-&gt;runController()
+#5 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(822): Illuminate\Routing\Route-&gt;run()
+#6 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Routing\Router-&gt;Illuminate\Routing\{closure}(Object(Illuminate\Http\Request))
+#7 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Middleware\SubstituteBindings.php(50): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#8 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Routing\Middleware\SubstituteBindings-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#9 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Auth\Middleware\Authenticate.php(63): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#10 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Auth\Middleware\Authenticate-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#11 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\VerifyCsrfToken.php(87): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#12 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\VerifyCsrfToken-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#13 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\Middleware\ShareErrorsFromSession.php(48): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#14 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\View\Middleware\ShareErrorsFromSession-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#15 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(120): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#16 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(63): Illuminate\Session\Middleware\StartSession-&gt;handleStatefulRequest(Object(Illuminate\Http\Request), Object(Illuminate\Session\Store), Object(Closure))
+#17 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Session\Middleware\StartSession-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#18 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse.php(36): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#19 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#20 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\EncryptCookies.php(74): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#21 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Cookie\Middleware\EncryptCookies-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#22 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#23 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(821): Illuminate\Pipeline\Pipeline-&gt;then(Object(Closure))
+#24 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(800): Illuminate\Routing\Router-&gt;runRouteWithinStack(Object(Illuminate\Routing\Route), Object(Illuminate\Http\Request))
+#25 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(764): Illuminate\Routing\Router-&gt;runRoute(Object(Illuminate\Http\Request), Object(Illuminate\Routing\Route))
+#26 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(753): Illuminate\Routing\Router-&gt;dispatchToRoute(Object(Illuminate\Http\Request))
+#27 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(200): Illuminate\Routing\Router-&gt;dispatch(Object(Illuminate\Http\Request))
+#28 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Foundation\Http\Kernel-&gt;Illuminate\Foundation\Http\{closure}(Object(Illuminate\Http\Request))
+#29 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(21): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#30 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull.php(31): Illuminate\Foundation\Http\Middleware\TransformsRequest-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#31 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#32 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(21): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#33 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TrimStrings.php(51): Illuminate\Foundation\Http\Middleware\TransformsRequest-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#34 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\TrimStrings-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#35 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePostSize.php(27): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#36 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\ValidatePostSize-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#37 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance.php(109): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#38 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#39 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Http\Middleware\HandleCors.php(61): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#40 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\HandleCors-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#41 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Http\Middleware\TrustProxies.php(58): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#42 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\TrustProxies-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#43 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks.php(22): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#44 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#45 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePathEncoding.php(26): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#46 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\ValidatePathEncoding-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#47 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#48 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(175): Illuminate\Pipeline\Pipeline-&gt;then(Object(Closure))
+#49 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(144): Illuminate\Foundation\Http\Kernel-&gt;sendRequestThroughRouter(Object(Illuminate\Http\Request))
+#50 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(607): Illuminate\Foundation\Http\Kernel-&gt;handle(Object(Illuminate\Http\Request))
+#51 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(397): Illuminate\Foundation\Testing\TestCase-&gt;call('POST', '/confirm-passwo...', Array, Array, Array, Array)
+#52 D:\ASE\IslandLink\tests\Feature\Auth\PasswordConfirmationTest.php(26): Illuminate\Foundation\Testing\TestCase-&gt;post('/confirm-passwo...', Array)
+#53 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\Framework\TestCase.php(1667): Tests\Feature\Auth\PasswordConfirmationTest-&gt;test_password_can_be_confirmed()
+#54 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\Framework\TestCase.php(519): PHPUnit\Framework\TestCase-&gt;runTest()
+#55 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\Framework\TestRunner\TestRunner.php(87): PHPUnit\Framework\TestCase-&gt;runBare()
+#56 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\Framework\TestCase.php(365): PHPUnit\Framework\TestRunner-&gt;run(Object(Tests\Feature\Auth\PasswordConfirmationTest))
+#57 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\Framework\TestSuite.php(369): PHPUnit\Framework\TestCase-&gt;run()
+#58 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\Framework\TestSuite.php(369): PHPUnit\Framework\TestSuite-&gt;run()
+#59 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite-&gt;run()
+#60 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\TextUI\Application.php(211): PHPUnit\TextUI\TestRunner-&gt;run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+#61 D:\ASE\IslandLink\vendor\pestphp\pest\src\Kernel.php(103): PHPUnit\TextUI\Application-&gt;run(Array)
+#62 D:\ASE\IslandLink\vendor\pestphp\pest\bin\pest(184): Pest\Kernel-&gt;handle(Array, Array)
+#63 D:\ASE\IslandLink\vendor\pestphp\pest\bin\pest(192): {closure}()
+#64 D:\ASE\IslandLink\vendor\bin\pest(119): include('D:\\ASE\\IslandLi...')
+#65 {main}
+
+----------------------------------------------------------------------------------
+
+Route [dashboard] not defined.&#13;
+&#13;
+at vendor\laravel\framework\src\Illuminate\Testing\TestResponseAssert.php:45
+at vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:200
+at tests\Feature\Auth\PasswordConfirmationTest.php:30</failure>
+      </testcase>
+      <testcase name="Password is not confirmed with invalid password" file="Password Confirmation (Tests\Feature\Auth\PasswordConfirmation)::Password is not confirmed with invalid password" class="Tests\Feature\Auth\PasswordConfirmationTest" classname="Tests.Feature.Auth.PasswordConfirmationTest" assertions="1" time="0.219304"/>
+    </testsuite>
+    <testsuite name="Tests\Feature\Auth\PasswordResetTest" file="Password Reset (Tests\Feature\Auth\PasswordReset)" tests="4" assertions="8" errors="0" failures="0" skipped="0" time="6.029820">
+      <testcase name="Reset password link screen can be rendered" file="Password Reset (Tests\Feature\Auth\PasswordReset)::Reset password link screen can be rendered" class="Tests\Feature\Auth\PasswordResetTest" classname="Tests.Feature.Auth.PasswordResetTest" assertions="1" time="1.849604"/>
+      <testcase name="Reset password link can be requested" file="Password Reset (Tests\Feature\Auth\PasswordReset)::Reset password link can be requested" class="Tests\Feature\Auth\PasswordResetTest" classname="Tests.Feature.Auth.PasswordResetTest" assertions="1" time="0.244163"/>
+      <testcase name="Reset password screen can be rendered" file="Password Reset (Tests\Feature\Auth\PasswordReset)::Reset password screen can be rendered" class="Tests\Feature\Auth\PasswordResetTest" classname="Tests.Feature.Auth.PasswordResetTest" assertions="2" time="3.652195"/>
+      <testcase name="Password can be reset with valid token" file="Password Reset (Tests\Feature\Auth\PasswordReset)::Password can be reset with valid token" class="Tests\Feature\Auth\PasswordResetTest" classname="Tests.Feature.Auth.PasswordResetTest" assertions="4" time="0.283858"/>
+    </testsuite>
+    <testsuite name="Tests\Feature\Auth\PasswordUpdateTest" file="Password Update (Tests\Feature\Auth\PasswordUpdate)" tests="2" assertions="8" errors="0" failures="0" skipped="0" time="0.111835">
+      <testcase name="Password can be updated" file="Password Update (Tests\Feature\Auth\PasswordUpdate)::Password can be updated" class="Tests\Feature\Auth\PasswordUpdateTest" classname="Tests.Feature.Auth.PasswordUpdateTest" assertions="4" time="0.053509"/>
+      <testcase name="Correct password must be provided to update password" file="Password Update (Tests\Feature\Auth\PasswordUpdate)::Correct password must be provided to update password" class="Tests\Feature\Auth\PasswordUpdateTest" classname="Tests.Feature.Auth.PasswordUpdateTest" assertions="4" time="0.058327"/>
+    </testsuite>
+    <testsuite name="Tests\Feature\Auth\RegistrationTest" file="Registration (Tests\Feature\Auth\Registration)" tests="2" assertions="2" errors="1" failures="1" skipped="0" time="1.153003">
+      <testcase name="Registration screen can be rendered" file="Registration (Tests\Feature\Auth\Registration)::Registration screen can be rendered" class="Tests\Feature\Auth\RegistrationTest" classname="Tests.Feature.Auth.RegistrationTest" assertions="1" time="0.740632">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Registration screen can be renderedExpected response status code [200] but received 500.
+Failed asserting that 500 is identical to 200.&#13;
+&#13;
+The following exception occurred during the last request:
+
+Symfony\Component\Routing\Exception\RouteNotFoundException: Route [dashboard] not defined. in D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\UrlGenerator.php:528
+Stack trace:
+#0 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\helpers.php(870): Illuminate\Routing\UrlGenerator-&gt;route('dashboard', Array, true)
+#1 D:\ASE\IslandLink\storage\framework\views\e41462390044b76e733c804175141061.php(145): route('dashboard')
+#2 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php(123): require('D:\\ASE\\IslandLi...')
+#3 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php(124): Illuminate\Filesystem\Filesystem::Illuminate\Filesystem\{closure}()
+#4 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php(57): Illuminate\Filesystem\Filesystem-&gt;getRequire('D:\\ASE\\IslandLi...', Array)
+#5 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php(76): Illuminate\View\Engines\PhpEngine-&gt;evaluatePath('D:\\ASE\\IslandLi...', Array)
+#6 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\View.php(208): Illuminate\View\Engines\CompilerEngine-&gt;get('D:\\ASE\\IslandLi...', Array)
+#7 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\View.php(191): Illuminate\View\View-&gt;getContents()
+#8 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\View.php(160): Illuminate\View\View-&gt;renderContents()
+#9 D:\ASE\IslandLink\storage\framework\views\55fd032290be20270d05a0ea653cba46.php(42): Illuminate\View\View-&gt;render()
+#10 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php(123): require('D:\\ASE\\IslandLi...')
+#11 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php(124): Illuminate\Filesystem\Filesystem::Illuminate\Filesystem\{closure}()
+#12 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php(57): Illuminate\Filesystem\Filesystem-&gt;getRequire('D:\\ASE\\IslandLi...', Array)
+#13 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php(76): Illuminate\View\Engines\PhpEngine-&gt;evaluatePath('D:\\ASE\\IslandLi...', Array)
+#14 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\View.php(208): Illuminate\View\Engines\CompilerEngine-&gt;get('D:\\ASE\\IslandLi...', Array)
+#15 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\View.php(191): Illuminate\View\View-&gt;getContents()
+#16 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\View.php(160): Illuminate\View\View-&gt;renderContents()
+#17 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Http\Response.php(78): Illuminate\View\View-&gt;render()
+#18 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Http\Response.php(34): Illuminate\Http\Response-&gt;setContent(Object(Illuminate\View\View))
+#19 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(939): Illuminate\Http\Response-&gt;__construct(Object(Illuminate\View\View), 200, Array)
+#20 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(906): Illuminate\Routing\Router::toResponse(Object(Illuminate\Http\Request), Object(Illuminate\View\View))
+#21 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(821): Illuminate\Routing\Router-&gt;prepareResponse(Object(Illuminate\Http\Request), Object(Illuminate\View\View))
+#22 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Routing\Router-&gt;Illuminate\Routing\{closure}(Object(Illuminate\Http\Request))
+#23 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Auth\Middleware\RedirectIfAuthenticated.php(47): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#24 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Auth\Middleware\RedirectIfAuthenticated-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#25 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Middleware\SubstituteBindings.php(50): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#26 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Routing\Middleware\SubstituteBindings-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#27 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\VerifyCsrfToken.php(87): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#28 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\VerifyCsrfToken-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#29 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\Middleware\ShareErrorsFromSession.php(48): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#30 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\View\Middleware\ShareErrorsFromSession-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#31 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(120): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#32 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(63): Illuminate\Session\Middleware\StartSession-&gt;handleStatefulRequest(Object(Illuminate\Http\Request), Object(Illuminate\Session\Store), Object(Closure))
+#33 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Session\Middleware\StartSession-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#34 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse.php(36): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#35 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#36 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\EncryptCookies.php(74): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#37 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Cookie\Middleware\EncryptCookies-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#38 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#39 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(821): Illuminate\Pipeline\Pipeline-&gt;then(Object(Closure))
+#40 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(800): Illuminate\Routing\Router-&gt;runRouteWithinStack(Object(Illuminate\Routing\Route), Object(Illuminate\Http\Request))
+#41 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(764): Illuminate\Routing\Router-&gt;runRoute(Object(Illuminate\Http\Request), Object(Illuminate\Routing\Route))
+#42 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(753): Illuminate\Routing\Router-&gt;dispatchToRoute(Object(Illuminate\Http\Request))
+#43 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(200): Illuminate\Routing\Router-&gt;dispatch(Object(Illuminate\Http\Request))
+#44 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Foundation\Http\Kernel-&gt;Illuminate\Foundation\Http\{closure}(Object(Illuminate\Http\Request))
+#45 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(21): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#46 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull.php(31): Illuminate\Foundation\Http\Middleware\TransformsRequest-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#47 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#48 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(21): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#49 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TrimStrings.php(51): Illuminate\Foundation\Http\Middleware\TransformsRequest-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#50 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\TrimStrings-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#51 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePostSize.php(27): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#52 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\ValidatePostSize-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#53 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance.php(109): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#54 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#55 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Http\Middleware\HandleCors.php(61): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#56 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\HandleCors-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#57 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Http\Middleware\TrustProxies.php(58): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#58 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\TrustProxies-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#59 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks.php(22): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#60 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#61 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePathEncoding.php(26): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#62 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\ValidatePathEncoding-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#63 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#64 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(175): Illuminate\Pipeline\Pipeline-&gt;then(Object(Closure))
+#65 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(144): Illuminate\Foundation\Http\Kernel-&gt;sendRequestThroughRouter(Object(Illuminate\Http\Request))
+#66 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(607): Illuminate\Foundation\Http\Kernel-&gt;handle(Object(Illuminate\Http\Request))
+#67 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(368): Illuminate\Foundation\Testing\TestCase-&gt;call('GET', '/register', Array, Array, Array, Array)
+#68 D:\ASE\IslandLink\tests\Feature\Auth\RegistrationTest.php(14): Illuminate\Foundation\Testing\TestCase-&gt;get('/register')
+#69 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\Framework\TestCase.php(1667): Tests\Feature\Auth\RegistrationTest-&gt;test_registration_screen_can_be_rendered()
+#70 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\Framework\TestCase.php(519): PHPUnit\Framework\TestCase-&gt;runTest()
+#71 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\Framework\TestRunner\TestRunner.php(87): PHPUnit\Framework\TestCase-&gt;runBare()
+#72 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\Framework\TestCase.php(365): PHPUnit\Framework\TestRunner-&gt;run(Object(Tests\Feature\Auth\RegistrationTest))
+#73 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\Framework\TestSuite.php(369): PHPUnit\Framework\TestCase-&gt;run()
+#74 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\Framework\TestSuite.php(369): PHPUnit\Framework\TestSuite-&gt;run()
+#75 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite-&gt;run()
+#76 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\TextUI\Application.php(211): PHPUnit\TextUI\TestRunner-&gt;run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+#77 D:\ASE\IslandLink\vendor\pestphp\pest\src\Kernel.php(103): PHPUnit\TextUI\Application-&gt;run(Array)
+#78 D:\ASE\IslandLink\vendor\pestphp\pest\bin\pest(184): Pest\Kernel-&gt;handle(Array, Array)
+#79 D:\ASE\IslandLink\vendor\pestphp\pest\bin\pest(192): {closure}()
+#80 D:\ASE\IslandLink\vendor\bin\pest(119): include('D:\\ASE\\IslandLi...')
+#81 {main}
+
+Next Illuminate\View\ViewException: Route [dashboard] not defined. (View: D:\ASE\IslandLink\resources\views\layouts\isdn.blade.php) in D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\UrlGenerator.php:528
+Stack trace:
+#0 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php(59): Illuminate\View\Engines\CompilerEngine-&gt;handleViewException(Object(Symfony\Component\Routing\Exception\RouteNotFoundException), 3)
+#1 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php(76): Illuminate\View\Engines\PhpEngine-&gt;evaluatePath('D:\\ASE\\IslandLi...', Array)
+#2 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\View.php(208): Illuminate\View\Engines\CompilerEngine-&gt;get('D:\\ASE\\IslandLi...', Array)
+#3 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\View.php(191): Illuminate\View\View-&gt;getContents()
+#4 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\View.php(160): Illuminate\View\View-&gt;renderContents()
+#5 D:\ASE\IslandLink\storage\framework\views\55fd032290be20270d05a0ea653cba46.php(42): Illuminate\View\View-&gt;render()
+#6 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php(123): require('D:\\ASE\\IslandLi...')
+#7 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php(124): Illuminate\Filesystem\Filesystem::Illuminate\Filesystem\{closure}()
+#8 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php(57): Illuminate\Filesystem\Filesystem-&gt;getRequire('D:\\ASE\\IslandLi...', Array)
+#9 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php(76): Illuminate\View\Engines\PhpEngine-&gt;evaluatePath('D:\\ASE\\IslandLi...', Array)
+#10 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\View.php(208): Illuminate\View\Engines\CompilerEngine-&gt;get('D:\\ASE\\IslandLi...', Array)
+#11 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\View.php(191): Illuminate\View\View-&gt;getContents()
+#12 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\View.php(160): Illuminate\View\View-&gt;renderContents()
+#13 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Http\Response.php(78): Illuminate\View\View-&gt;render()
+#14 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Http\Response.php(34): Illuminate\Http\Response-&gt;setContent(Object(Illuminate\View\View))
+#15 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(939): Illuminate\Http\Response-&gt;__construct(Object(Illuminate\View\View), 200, Array)
+#16 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(906): Illuminate\Routing\Router::toResponse(Object(Illuminate\Http\Request), Object(Illuminate\View\View))
+#17 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(821): Illuminate\Routing\Router-&gt;prepareResponse(Object(Illuminate\Http\Request), Object(Illuminate\View\View))
+#18 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Routing\Router-&gt;Illuminate\Routing\{closure}(Object(Illuminate\Http\Request))
+#19 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Auth\Middleware\RedirectIfAuthenticated.php(47): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#20 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Auth\Middleware\RedirectIfAuthenticated-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#21 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Middleware\SubstituteBindings.php(50): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#22 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Routing\Middleware\SubstituteBindings-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#23 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\VerifyCsrfToken.php(87): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#24 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\VerifyCsrfToken-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#25 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\Middleware\ShareErrorsFromSession.php(48): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#26 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\View\Middleware\ShareErrorsFromSession-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#27 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(120): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#28 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(63): Illuminate\Session\Middleware\StartSession-&gt;handleStatefulRequest(Object(Illuminate\Http\Request), Object(Illuminate\Session\Store), Object(Closure))
+#29 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Session\Middleware\StartSession-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#30 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse.php(36): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#31 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#32 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\EncryptCookies.php(74): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#33 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Cookie\Middleware\EncryptCookies-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#34 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#35 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(821): Illuminate\Pipeline\Pipeline-&gt;then(Object(Closure))
+#36 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(800): Illuminate\Routing\Router-&gt;runRouteWithinStack(Object(Illuminate\Routing\Route), Object(Illuminate\Http\Request))
+#37 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(764): Illuminate\Routing\Router-&gt;runRoute(Object(Illuminate\Http\Request), Object(Illuminate\Routing\Route))
+#38 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(753): Illuminate\Routing\Router-&gt;dispatchToRoute(Object(Illuminate\Http\Request))
+#39 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(200): Illuminate\Routing\Router-&gt;dispatch(Object(Illuminate\Http\Request))
+#40 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Foundation\Http\Kernel-&gt;Illuminate\Foundation\Http\{closure}(Object(Illuminate\Http\Request))
+#41 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(21): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#42 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull.php(31): Illuminate\Foundation\Http\Middleware\TransformsRequest-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#43 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#44 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(21): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#45 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TrimStrings.php(51): Illuminate\Foundation\Http\Middleware\TransformsRequest-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#46 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\TrimStrings-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#47 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePostSize.php(27): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#48 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\ValidatePostSize-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#49 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance.php(109): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#50 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#51 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Http\Middleware\HandleCors.php(61): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#52 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\HandleCors-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#53 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Http\Middleware\TrustProxies.php(58): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#54 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\TrustProxies-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#55 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks.php(22): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#56 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#57 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePathEncoding.php(26): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#58 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\ValidatePathEncoding-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#59 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#60 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(175): Illuminate\Pipeline\Pipeline-&gt;then(Object(Closure))
+#61 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(144): Illuminate\Foundation\Http\Kernel-&gt;sendRequestThroughRouter(Object(Illuminate\Http\Request))
+#62 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(607): Illuminate\Foundation\Http\Kernel-&gt;handle(Object(Illuminate\Http\Request))
+#63 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(368): Illuminate\Foundation\Testing\TestCase-&gt;call('GET', '/register', Array, Array, Array, Array)
+#64 D:\ASE\IslandLink\tests\Feature\Auth\RegistrationTest.php(14): Illuminate\Foundation\Testing\TestCase-&gt;get('/register')
+#65 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\Framework\TestCase.php(1667): Tests\Feature\Auth\RegistrationTest-&gt;test_registration_screen_can_be_rendered()
+#66 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\Framework\TestCase.php(519): PHPUnit\Framework\TestCase-&gt;runTest()
+#67 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\Framework\TestRunner\TestRunner.php(87): PHPUnit\Framework\TestCase-&gt;runBare()
+#68 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\Framework\TestCase.php(365): PHPUnit\Framework\TestRunner-&gt;run(Object(Tests\Feature\Auth\RegistrationTest))
+#69 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\Framework\TestSuite.php(369): PHPUnit\Framework\TestCase-&gt;run()
+#70 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\Framework\TestSuite.php(369): PHPUnit\Framework\TestSuite-&gt;run()
+#71 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite-&gt;run()
+#72 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\TextUI\Application.php(211): PHPUnit\TextUI\TestRunner-&gt;run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+#73 D:\ASE\IslandLink\vendor\pestphp\pest\src\Kernel.php(103): PHPUnit\TextUI\Application-&gt;run(Array)
+#74 D:\ASE\IslandLink\vendor\pestphp\pest\bin\pest(184): Pest\Kernel-&gt;handle(Array, Array)
+#75 D:\ASE\IslandLink\vendor\pestphp\pest\bin\pest(192): {closure}()
+#76 D:\ASE\IslandLink\vendor\bin\pest(119): include('D:\\ASE\\IslandLi...')
+#77 {main}
+
+Next Illuminate\View\ViewException: Route [dashboard] not defined. (View: D:\ASE\IslandLink\resources\views\layouts\isdn.blade.php) (View: D:\ASE\IslandLink\resources\views\layouts\isdn.blade.php) in D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\UrlGenerator.php:528
+Stack trace:
+#0 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php(59): Illuminate\View\Engines\CompilerEngine-&gt;handleViewException(Object(Illuminate\View\ViewException), 2)
+#1 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php(76): Illuminate\View\Engines\PhpEngine-&gt;evaluatePath('D:\\ASE\\IslandLi...', Array)
+#2 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\View.php(208): Illuminate\View\Engines\CompilerEngine-&gt;get('D:\\ASE\\IslandLi...', Array)
+#3 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\View.php(191): Illuminate\View\View-&gt;getContents()
+#4 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\View.php(160): Illuminate\View\View-&gt;renderContents()
+#5 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Http\Response.php(78): Illuminate\View\View-&gt;render()
+#6 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Http\Response.php(34): Illuminate\Http\Response-&gt;setContent(Object(Illuminate\View\View))
+#7 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(939): Illuminate\Http\Response-&gt;__construct(Object(Illuminate\View\View), 200, Array)
+#8 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(906): Illuminate\Routing\Router::toResponse(Object(Illuminate\Http\Request), Object(Illuminate\View\View))
+#9 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(821): Illuminate\Routing\Router-&gt;prepareResponse(Object(Illuminate\Http\Request), Object(Illuminate\View\View))
+#10 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Routing\Router-&gt;Illuminate\Routing\{closure}(Object(Illuminate\Http\Request))
+#11 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Auth\Middleware\RedirectIfAuthenticated.php(47): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#12 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Auth\Middleware\RedirectIfAuthenticated-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#13 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Middleware\SubstituteBindings.php(50): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#14 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Routing\Middleware\SubstituteBindings-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#15 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\VerifyCsrfToken.php(87): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#16 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\VerifyCsrfToken-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#17 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\View\Middleware\ShareErrorsFromSession.php(48): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#18 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\View\Middleware\ShareErrorsFromSession-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#19 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(120): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#20 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(63): Illuminate\Session\Middleware\StartSession-&gt;handleStatefulRequest(Object(Illuminate\Http\Request), Object(Illuminate\Session\Store), Object(Closure))
+#21 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Session\Middleware\StartSession-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#22 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse.php(36): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#23 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#24 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\EncryptCookies.php(74): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#25 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Cookie\Middleware\EncryptCookies-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#26 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#27 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(821): Illuminate\Pipeline\Pipeline-&gt;then(Object(Closure))
+#28 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(800): Illuminate\Routing\Router-&gt;runRouteWithinStack(Object(Illuminate\Routing\Route), Object(Illuminate\Http\Request))
+#29 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(764): Illuminate\Routing\Router-&gt;runRoute(Object(Illuminate\Http\Request), Object(Illuminate\Routing\Route))
+#30 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Routing\Router.php(753): Illuminate\Routing\Router-&gt;dispatchToRoute(Object(Illuminate\Http\Request))
+#31 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(200): Illuminate\Routing\Router-&gt;dispatch(Object(Illuminate\Http\Request))
+#32 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Foundation\Http\Kernel-&gt;Illuminate\Foundation\Http\{closure}(Object(Illuminate\Http\Request))
+#33 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(21): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#34 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull.php(31): Illuminate\Foundation\Http\Middleware\TransformsRequest-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#35 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#36 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(21): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#37 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TrimStrings.php(51): Illuminate\Foundation\Http\Middleware\TransformsRequest-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#38 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\TrimStrings-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#39 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePostSize.php(27): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#40 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\ValidatePostSize-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#41 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance.php(109): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#42 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#43 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Http\Middleware\HandleCors.php(61): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#44 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\HandleCors-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#45 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Http\Middleware\TrustProxies.php(58): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#46 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\TrustProxies-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#47 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks.php(22): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#48 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#49 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePathEncoding.php(26): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#50 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\ValidatePathEncoding-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#51 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline-&gt;Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#52 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(175): Illuminate\Pipeline\Pipeline-&gt;then(Object(Closure))
+#53 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(144): Illuminate\Foundation\Http\Kernel-&gt;sendRequestThroughRouter(Object(Illuminate\Http\Request))
+#54 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(607): Illuminate\Foundation\Http\Kernel-&gt;handle(Object(Illuminate\Http\Request))
+#55 D:\ASE\IslandLink\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(368): Illuminate\Foundation\Testing\TestCase-&gt;call('GET', '/register', Array, Array, Array, Array)
+#56 D:\ASE\IslandLink\tests\Feature\Auth\RegistrationTest.php(14): Illuminate\Foundation\Testing\TestCase-&gt;get('/register')
+#57 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\Framework\TestCase.php(1667): Tests\Feature\Auth\RegistrationTest-&gt;test_registration_screen_can_be_rendered()
+#58 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\Framework\TestCase.php(519): PHPUnit\Framework\TestCase-&gt;runTest()
+#59 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\Framework\TestRunner\TestRunner.php(87): PHPUnit\Framework\TestCase-&gt;runBare()
+#60 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\Framework\TestCase.php(365): PHPUnit\Framework\TestRunner-&gt;run(Object(Tests\Feature\Auth\RegistrationTest))
+#61 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\Framework\TestSuite.php(369): PHPUnit\Framework\TestCase-&gt;run()
+#62 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\Framework\TestSuite.php(369): PHPUnit\Framework\TestSuite-&gt;run()
+#63 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite-&gt;run()
+#64 D:\ASE\IslandLink\vendor\phpunit\phpunit\src\TextUI\Application.php(211): PHPUnit\TextUI\TestRunner-&gt;run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+#65 D:\ASE\IslandLink\vendor\pestphp\pest\src\Kernel.php(103): PHPUnit\TextUI\Application-&gt;run(Array)
+#66 D:\ASE\IslandLink\vendor\pestphp\pest\bin\pest(184): Pest\Kernel-&gt;handle(Array, Array)
+#67 D:\ASE\IslandLink\vendor\pestphp\pest\bin\pest(192): {closure}()
+#68 D:\ASE\IslandLink\vendor\bin\pest(119): include('D:\\ASE\\IslandLi...')
+#69 {main}
+
+----------------------------------------------------------------------------------
+
+Route [dashboard] not defined. (View: D:\ASE\IslandLink\resources\views\layouts\isdn.blade.php) (View: D:\ASE\IslandLink\resources\views\layouts\isdn.blade.php)&#13;
+&#13;
+at vendor\laravel\framework\src\Illuminate\Testing\TestResponseAssert.php:45
+at vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:175
+at tests\Feature\Auth\RegistrationTest.php:16</failure>
+      </testcase>
+      <testcase name="New users can register" file="Registration (Tests\Feature\Auth\Registration)::New users can register" class="Tests\Feature\Auth\RegistrationTest" classname="Tests.Feature.Auth.RegistrationTest" assertions="1" time="0.412371">
+        <error type="Symfony\Component\Routing\Exception\RouteNotFoundException">New users can registerSymfony\Component\Routing\Exception\RouteNotFoundException: Route [dashboard] not defined.&#13;
+at vendor\laravel\framework\src\Illuminate\Routing\UrlGenerator.php:528
+at vendor\laravel\framework\src\Illuminate\Foundation\helpers.php:870
+at tests\Feature\Auth\RegistrationTest.php:29</error>
+      </testcase>
+    </testsuite>
+    <testsuite name="Tests\Feature\Auth\StaffAuthTest" file="tests\Feature\Auth\StaffAuthTest.php" tests="6" assertions="20" errors="0" failures="0" skipped="0" time="0.432748">
+      <testcase name="it shows the staff login page" file="tests\Feature\Auth\StaffAuthTest.php::it shows the staff login page" class="Tests\Feature\Auth\StaffAuthTest" classname="Tests.Feature.Auth.StaffAuthTest" assertions="1" time="0.034931"/>
+      <testcase name="it logs in a valid rdc_clerk and redirects to orders" file="tests\Feature\Auth\StaffAuthTest.php::it logs in a valid rdc_clerk and redirects to orders" class="Tests\Feature\Auth\StaffAuthTest" classname="Tests.Feature.Auth.StaffAuthTest" assertions="5" time="0.033640"/>
+      <testcase name="it logs in a valid hq_admin and redirects to admin dashboard" file="tests\Feature\Auth\StaffAuthTest.php::it logs in a valid hq_admin and redirects to admin dashboard" class="Tests\Feature\Auth\StaffAuthTest" classname="Tests.Feature.Auth.StaffAuthTest" assertions="5" time="0.030190"/>
+      <testcase name="it rejects invalid credentials" file="tests\Feature\Auth\StaffAuthTest.php::it rejects invalid credentials" class="Tests\Feature\Auth\StaffAuthTest" classname="Tests.Feature.Auth.StaffAuthTest" assertions="3" time="0.232120"/>
+      <testcase name="it blocks a retail_customer from staff login" file="tests\Feature\Auth\StaffAuthTest.php::it blocks a retail_customer from staff login" class="Tests\Feature\Auth\StaffAuthTest" classname="Tests.Feature.Auth.StaffAuthTest" assertions="3" time="0.066229"/>
+      <testcase name="it logs out successfully" file="tests\Feature\Auth\StaffAuthTest.php::it logs out successfully" class="Tests\Feature\Auth\StaffAuthTest" classname="Tests.Feature.Auth.StaffAuthTest" assertions="3" time="0.035638"/>
+    </testsuite>
+    <testsuite name="Tests\Feature\Commands\CancelAbandonedOrdersTest" file="Cancel Abandoned Orders (Tests\Feature\Commands\CancelAbandonedOrders)" tests="4" assertions="7" errors="0" failures="0" skipped="0" time="0.164767">
+      <testcase name="It cancels orders pending longer than threshold" file="Cancel Abandoned Orders (Tests\Feature\Commands\CancelAbandonedOrders)::It cancels orders pending longer than threshold" class="Tests\Feature\Commands\CancelAbandonedOrdersTest" classname="Tests.Feature.Commands.CancelAbandonedOrdersTest" assertions="3" time="0.066857"/>
+      <testcase name="Dry run shows orders without cancelling them" file="Cancel Abandoned Orders (Tests\Feature\Commands\CancelAbandonedOrders)::Dry run shows orders without cancelling them" class="Tests\Feature\Commands\CancelAbandonedOrdersTest" classname="Tests.Feature.Commands.CancelAbandonedOrdersTest" assertions="1" time="0.031682"/>
+      <testcase name="Respects custom hours option" file="Cancel Abandoned Orders (Tests\Feature\Commands\CancelAbandonedOrders)::Respects custom hours option" class="Tests\Feature\Commands\CancelAbandonedOrdersTest" classname="Tests.Feature.Commands.CancelAbandonedOrdersTest" assertions="2" time="0.038948"/>
+      <testcase name="Does not cancel confirmed orders" file="Cancel Abandoned Orders (Tests\Feature\Commands\CancelAbandonedOrders)::Does not cancel confirmed orders" class="Tests\Feature\Commands\CancelAbandonedOrdersTest" classname="Tests.Feature.Commands.CancelAbandonedOrdersTest" assertions="1" time="0.027280"/>
+    </testsuite>
+    <testsuite name="Tests\Feature\Commands\CheckLowStockTest" file="Check Low Stock (Tests\Feature\Commands\CheckLowStock)" tests="3" assertions="4" errors="0" failures="0" skipped="0" time="0.092331">
+      <testcase name="It detects products below reorder level" file="Check Low Stock (Tests\Feature\Commands\CheckLowStock)::It detects products below reorder level" class="Tests\Feature\Commands\CheckLowStockTest" classname="Tests.Feature.Commands.CheckLowStockTest" assertions="2" time="0.034967"/>
+      <testcase name="It fires low stock event with notify flag" file="Check Low Stock (Tests\Feature\Commands\CheckLowStock)::It fires low stock event with notify flag" class="Tests\Feature\Commands\CheckLowStockTest" classname="Tests.Feature.Commands.CheckLowStockTest" assertions="1" time="0.028216"/>
+      <testcase name="It reports clean bill of health when stock is healthy" file="Check Low Stock (Tests\Feature\Commands\CheckLowStock)::It reports clean bill of health when stock is healthy" class="Tests\Feature\Commands\CheckLowStockTest" classname="Tests.Feature.Commands.CheckLowStockTest" assertions="1" time="0.029148"/>
+    </testsuite>
+    <testsuite name="Tests\Feature\Commands\CommandIntegrationTest" file="tests\Feature\Commands\CommandIntegrationTest.php" tests="5" assertions="13" errors="0" failures="0" skipped="0" time="0.235121">
+      <testcase name="it full abandoned order flow: create then age then cancel then inventory restored" file="tests\Feature\Commands\CommandIntegrationTest.php::it full abandoned order flow: create then age then cancel then inventory restored" class="Tests\Feature\Commands\CommandIntegrationTest" classname="Tests.Feature.Commands.CommandIntegrationTest" assertions="3" time="0.077230"/>
+      <testcase name="it inventory sync detects and fixes real discrepancy" file="tests\Feature\Commands\CommandIntegrationTest.php::it inventory sync detects and fixes real discrepancy" class="Tests\Feature\Commands\CommandIntegrationTest" classname="Tests.Feature.Commands.CommandIntegrationTest" assertions="3" time="0.037970"/>
+      <testcase name="it delivery timeout command marks stale deliveries failed" file="tests\Feature\Commands\CommandIntegrationTest.php::it delivery timeout command marks stale deliveries failed" class="Tests\Feature\Commands\CommandIntegrationTest" classname="Tests.Feature.Commands.CommandIntegrationTest" assertions="2" time="0.045161"/>
+      <testcase name="it daily sales report command outputs correct revenue" file="tests\Feature\Commands\CommandIntegrationTest.php::it daily sales report command outputs correct revenue" class="Tests\Feature\Commands\CommandIntegrationTest" classname="Tests.Feature.Commands.CommandIntegrationTest" assertions="1" time="0.038857"/>
+      <testcase name="it audit prune removes old records and logs the action" file="tests\Feature\Commands\CommandIntegrationTest.php::it audit prune removes old records and logs the action" class="Tests\Feature\Commands\CommandIntegrationTest" classname="Tests.Feature.Commands.CommandIntegrationTest" assertions="4" time="0.035903"/>
+    </testsuite>
+    <testsuite name="Tests\Feature\Commands\GenerateDailySalesReportTest" file="Generate Daily Sales Report (Tests\Feature\Commands\GenerateDailySalesReport)" tests="3" assertions="5" errors="0" failures="1" skipped="0" time="0.091373">
+      <testcase name="It generates the daily sales report summary" file="Generate Daily Sales Report (Tests\Feature\Commands\GenerateDailySalesReport)::It generates the daily sales report summary" class="Tests\Feature\Commands\GenerateDailySalesReportTest" classname="Tests.Feature.Commands.GenerateDailySalesReportTest" assertions="2" time="0.034618">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">It generates the daily sales report summaryFailed asserting that 'Fetching data for: 22 Mar 2026...\r\n
+=== Daily Sales Report: 22 Mar 2026 ===\r\n
++-----------------+----------+\r\n
+| Metric          | Value    |\r\n
++-----------------+----------+\r\n
+| Total Revenue   | LKR 0.00 |\r\n
+| Total Orders    | 0        |\r\n
+| Avg Order Value | LKR 0.00 |\r\n
++-----------------+----------+\r\n
+Top Products:\r\n
++---------+---------+--------+\r\n
+| Product | Revenue | Orders |\r\n
++---------+---------+--------+\r\n
+Revenue by RDC:\r\n
++-----+---------+\r\n
+| RDC | Revenue |\r\n
++-----+---------+\r\n
+Report generation complete.\r\n
+' [ASCII](length: 514) contains "LKR 1,000" [ASCII](length: 9).&#13;
+at tests\Feature\Commands\GenerateDailySalesReportTest.php:26</failure>
+      </testcase>
+      <testcase name="It sends the report via email with email flag" file="Generate Daily Sales Report (Tests\Feature\Commands\GenerateDailySalesReport)::It sends the report via email with email flag" class="Tests\Feature\Commands\GenerateDailySalesReportTest" classname="Tests.Feature.Commands.GenerateDailySalesReportTest" assertions="1" time="0.029097"/>
+      <testcase name="It respects the custom date option" file="Generate Daily Sales Report (Tests\Feature\Commands\GenerateDailySalesReport)::It respects the custom date option" class="Tests\Feature\Commands\GenerateDailySalesReportTest" classname="Tests.Feature.Commands.GenerateDailySalesReportTest" assertions="2" time="0.027658"/>
+    </testsuite>
+    <testsuite name="Tests\Feature\Commands\ProcessDeliveryTimeoutsTest" file="Process Delivery Timeouts (Tests\Feature\Commands\ProcessDeliveryTimeouts)" tests="3" assertions="6" errors="0" failures="0" skipped="0" time="0.126609">
+      <testcase name="It marks stale in transit deliveries as failed" file="Process Delivery Timeouts (Tests\Feature\Commands\ProcessDeliveryTimeouts)::It marks stale in transit deliveries as failed" class="Tests\Feature\Commands\ProcessDeliveryTimeoutsTest" classname="Tests.Feature.Commands.ProcessDeliveryTimeoutsTest" assertions="3" time="0.051726"/>
+      <testcase name="It respects custom hours option" file="Process Delivery Timeouts (Tests\Feature\Commands\ProcessDeliveryTimeouts)::It respects custom hours option" class="Tests\Feature\Commands\ProcessDeliveryTimeoutsTest" classname="Tests.Feature.Commands.ProcessDeliveryTimeoutsTest" assertions="2" time="0.041481"/>
+      <testcase name="Dry run shows timed out deliveries without changes" file="Process Delivery Timeouts (Tests\Feature\Commands\ProcessDeliveryTimeouts)::Dry run shows timed out deliveries without changes" class="Tests\Feature\Commands\ProcessDeliveryTimeoutsTest" classname="Tests.Feature.Commands.ProcessDeliveryTimeoutsTest" assertions="1" time="0.033402"/>
+    </testsuite>
+    <testsuite name="Tests\Feature\Commands\PruneAuditLogsTest" file="Prune Audit Logs (Tests\Feature\Commands\PruneAuditLogs)" tests="3" assertions="6" errors="0" failures="0" skipped="0" time="0.077669">
+      <testcase name="It deletes audit logs older than threshold" file="Prune Audit Logs (Tests\Feature\Commands\PruneAuditLogs)::It deletes audit logs older than threshold" class="Tests\Feature\Commands\PruneAuditLogsTest" classname="Tests.Feature.Commands.PruneAuditLogsTest" assertions="3" time="0.027827"/>
+      <testcase name="Dry run counts without deleting" file="Prune Audit Logs (Tests\Feature\Commands\PruneAuditLogs)::Dry run counts without deleting" class="Tests\Feature\Commands\PruneAuditLogsTest" classname="Tests.Feature.Commands.PruneAuditLogsTest" assertions="2" time="0.023891"/>
+      <testcase name="It records the prune action in audit log" file="Prune Audit Logs (Tests\Feature\Commands\PruneAuditLogs)::It records the prune action in audit log" class="Tests\Feature\Commands\PruneAuditLogsTest" classname="Tests.Feature.Commands.PruneAuditLogsTest" assertions="1" time="0.025951"/>
+    </testsuite>
+    <testsuite name="Tests\Feature\Commands\SendOverdueInvoiceRemindersTest" file="Send Overdue Invoice Reminders (Tests\Feature\Commands\SendOverdueInvoiceReminders)" tests="3" assertions="6" errors="0" failures="0" skipped="0" time="0.098948">
+      <testcase name="It sends reminders for overdue invoices" file="Send Overdue Invoice Reminders (Tests\Feature\Commands\SendOverdueInvoiceReminders)::It sends reminders for overdue invoices" class="Tests\Feature\Commands\SendOverdueInvoiceRemindersTest" classname="Tests.Feature.Commands.SendOverdueInvoiceRemindersTest" assertions="2" time="0.041567"/>
+      <testcase name="Dry run shows invoices without sending reminders" file="Send Overdue Invoice Reminders (Tests\Feature\Commands\SendOverdueInvoiceReminders)::Dry run shows invoices without sending reminders" class="Tests\Feature\Commands\SendOverdueInvoiceRemindersTest" classname="Tests.Feature.Commands.SendOverdueInvoiceRemindersTest" assertions="2" time="0.031646"/>
+      <testcase name="Skips paid invoices" file="Send Overdue Invoice Reminders (Tests\Feature\Commands\SendOverdueInvoiceReminders)::Skips paid invoices" class="Tests\Feature\Commands\SendOverdueInvoiceRemindersTest" classname="Tests.Feature.Commands.SendOverdueInvoiceRemindersTest" assertions="2" time="0.025735"/>
+    </testsuite>
+    <testsuite name="Tests\Feature\Commands\SyncInventoryAvailabilityTest" file="Sync Inventory Availability (Tests\Feature\Commands\SyncInventoryAvailability)" tests="3" assertions="6" errors="0" failures="0" skipped="0" time="0.093244">
+      <testcase name="It detects quantity available discrepancies" file="Sync Inventory Availability (Tests\Feature\Commands\SyncInventoryAvailability)::It detects quantity available discrepancies" class="Tests\Feature\Commands\SyncInventoryAvailabilityTest" classname="Tests.Feature.Commands.SyncInventoryAvailabilityTest" assertions="2" time="0.035247"/>
+      <testcase name="It fixes discrepancies with fix flag" file="Sync Inventory Availability (Tests\Feature\Commands\SyncInventoryAvailability)::It fixes discrepancies with fix flag" class="Tests\Feature\Commands\SyncInventoryAvailabilityTest" classname="Tests.Feature.Commands.SyncInventoryAvailabilityTest" assertions="3" time="0.029749"/>
+      <testcase name="It reports no issues when inventory is consistent" file="Sync Inventory Availability (Tests\Feature\Commands\SyncInventoryAvailability)::It reports no issues when inventory is consistent" class="Tests\Feature\Commands\SyncInventoryAvailabilityTest" classname="Tests.Feature.Commands.SyncInventoryAvailabilityTest" assertions="1" time="0.028249"/>
+    </testsuite>
+    <testsuite name="Tests\Feature\Database\DatabaseIntegrityTest" file="tests\Feature\Database\DatabaseIntegrityTest.php" tests="8" assertions="30" errors="0" failures="0" skipped="0" time="0.440287">
+      <testcase name="it placing an order creates correct inventory_movement records after dispatch" file="tests\Feature\Database\DatabaseIntegrityTest.php::it placing an order creates correct inventory_movement records after dispatch" class="Tests\Feature\Database\DatabaseIntegrityTest" classname="Tests.Feature.Database.DatabaseIntegrityTest" assertions="1" time="0.054004"/>
+      <testcase name="it stock transfer creates movement records for both RDCs" file="tests\Feature\Database\DatabaseIntegrityTest.php::it stock transfer creates movement records for both RDCs" class="Tests\Feature\Database\DatabaseIntegrityTest" classname="Tests.Feature.Database.DatabaseIntegrityTest" assertions="2" time="0.065568"/>
+      <testcase name="it inventory quantities stay consistent after concurrent reservations" file="tests\Feature\Database\DatabaseIntegrityTest.php::it inventory quantities stay consistent after concurrent reservations" class="Tests\Feature\Database\DatabaseIntegrityTest" classname="Tests.Feature.Database.DatabaseIntegrityTest" assertions="5" time="0.047985"/>
+      <testcase name="it order_items line_total matches quantity times unit_price" file="tests\Feature\Database\DatabaseIntegrityTest.php::it order_items line_total matches quantity times unit_price" class="Tests\Feature\Database\DatabaseIntegrityTest" classname="Tests.Feature.Database.DatabaseIntegrityTest" assertions="4" time="0.048023"/>
+      <testcase name="it invoice total_amount matches order total_amount" file="tests\Feature\Database\DatabaseIntegrityTest.php::it invoice total_amount matches order total_amount" class="Tests\Feature\Database\DatabaseIntegrityTest" classname="Tests.Feature.Database.DatabaseIntegrityTest" assertions="4" time="0.078505"/>
+      <testcase name="it payment amount_paid updates correctly on partial payments" file="tests\Feature\Database\DatabaseIntegrityTest.php::it payment amount_paid updates correctly on partial payments" class="Tests\Feature\Database\DatabaseIntegrityTest" classname="Tests.Feature.Database.DatabaseIntegrityTest" assertions="10" time="0.048362"/>
+      <testcase name="it soft deleted products do not appear in active product listings" file="tests\Feature\Database\DatabaseIntegrityTest.php::it soft deleted products do not appear in active product listings" class="Tests\Feature\Database\DatabaseIntegrityTest" classname="Tests.Feature.Database.DatabaseIntegrityTest" assertions="2" time="0.040829"/>
+      <testcase name="it cancelled order order_items remain in database for records" file="tests\Feature\Database\DatabaseIntegrityTest.php::it cancelled order order_items remain in database for records" class="Tests\Feature\Database\DatabaseIntegrityTest" classname="Tests.Feature.Database.DatabaseIntegrityTest" assertions="2" time="0.057011"/>
+    </testsuite>
+    <testsuite name="Tests\Feature\ExampleTest" file="Example (Tests\Feature\Example)" tests="1" assertions="1" errors="0" failures="1" skipped="0" time="0.034161">
+      <testcase name="The application returns a successful response" file="Example (Tests\Feature\Example)::The application returns a successful response" class="Tests\Feature\ExampleTest" classname="Tests.Feature.ExampleTest" assertions="1" time="0.034161">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">The application returns a successful responseExpected response status code [200] but received 302.
+Failed asserting that 302 is identical to 200.&#13;
+at vendor\laravel\framework\src\Illuminate\Testing\TestResponseAssert.php:45
+at vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:175
+at tests\Feature\ExampleTest.php:17</failure>
+      </testcase>
+    </testsuite>
+    <testsuite name="Tests\Feature\Flows\DebugOrderTest" file="Debug Order (Tests\Feature\Flows\DebugOrder)" tests="1" assertions="2" errors="0" failures="0" skipped="0" time="0.083349">
+      <testcase name="Confirm order directly" file="Debug Order (Tests\Feature\Flows\DebugOrder)::Confirm order directly" class="Tests\Feature\Flows\DebugOrderTest" classname="Tests.Feature.Flows.DebugOrderTest" assertions="2" time="0.083349"/>
+    </testsuite>
+    <testsuite name="Tests\Feature\Flows\OrderLifecycleTest" file="tests\Feature\Flows\OrderLifecycleTest.php" tests="3" assertions="22" errors="0" failures="0" skipped="0" time="0.557627">
+      <testcase name="it completes full order lifecycle from placement to delivery" file="tests\Feature\Flows\OrderLifecycleTest.php::it completes full order lifecycle from placement to delivery" class="Tests\Feature\Flows\OrderLifecycleTest" classname="Tests.Feature.Flows.OrderLifecycleTest" assertions="13" time="0.424167"/>
+      <testcase name="it order placement fails gracefully when stock is insufficient" file="tests\Feature\Flows\OrderLifecycleTest.php::it order placement fails gracefully when stock is insufficient" class="Tests\Feature\Flows\OrderLifecycleTest" classname="Tests.Feature.Flows.OrderLifecycleTest" assertions="4" time="0.045931"/>
+      <testcase name="it cancelling order releases reserved stock correctly" file="tests\Feature\Flows\OrderLifecycleTest.php::it cancelling order releases reserved stock correctly" class="Tests\Feature\Flows\OrderLifecycleTest" classname="Tests.Feature.Flows.OrderLifecycleTest" assertions="5" time="0.087529"/>
+    </testsuite>
+    <testsuite name="Tests\Feature\Flows\ReturnLifecycleTest" file="tests\Feature\Flows\ReturnLifecycleTest.php" tests="3" assertions="10" errors="0" failures="0" skipped="0" time="0.147797">
+      <testcase name="it completes full return from submission to stock restoration" file="tests\Feature\Flows\ReturnLifecycleTest.php::it completes full return from submission to stock restoration" class="Tests\Feature\Flows\ReturnLifecycleTest" classname="Tests.Feature.Flows.ReturnLifecycleTest" assertions="5" time="0.056607"/>
+      <testcase name="it damaged return items are NOT restored to inventory" file="tests\Feature\Flows\ReturnLifecycleTest.php::it damaged return items are NOT restored to inventory" class="Tests\Feature\Flows\ReturnLifecycleTest" classname="Tests.Feature.Flows.ReturnLifecycleTest" assertions="3" time="0.052542"/>
+      <testcase name="it return is rejected when outside 7-day window" file="tests\Feature\Flows\ReturnLifecycleTest.php::it return is rejected when outside 7-day window" class="Tests\Feature\Flows\ReturnLifecycleTest" classname="Tests.Feature.Flows.ReturnLifecycleTest" assertions="2" time="0.038649"/>
+    </testsuite>
+    <testsuite name="Tests\Feature\Flows\StockTransferLifecycleTest" file="tests\Feature\Flows\StockTransferLifecycleTest.php" tests="2" assertions="14" errors="0" failures="0" skipped="0" time="0.116681">
+      <testcase name="it completes full stock transfer from request to receipt" file="tests\Feature\Flows\StockTransferLifecycleTest.php::it completes full stock transfer from request to receipt" class="Tests\Feature\Flows\StockTransferLifecycleTest" classname="Tests.Feature.Flows.StockTransferLifecycleTest" assertions="11" time="0.066266"/>
+      <testcase name="it transfer approval fails when source RDC has insufficient stock" file="tests\Feature\Flows\StockTransferLifecycleTest.php::it transfer approval fails when source RDC has insufficient stock" class="Tests\Feature\Flows\StockTransferLifecycleTest" classname="Tests.Feature.Flows.StockTransferLifecycleTest" assertions="3" time="0.050415"/>
+    </testsuite>
+    <testsuite name="Tests\Feature\Mail\MailablesTest" file="tests\Feature\Mail\MailablesTest.php" tests="10" assertions="9" errors="2" failures="0" skipped="0" time="0.500218">
+      <testcase name="it queues OrderConfirmationMail when OrderPlaced is dispatched" file="tests\Feature\Mail\MailablesTest.php::it queues OrderConfirmationMail when OrderPlaced is dispatched" class="Tests\Feature\Mail\MailablesTest" classname="Tests.Feature.Mail.MailablesTest" assertions="0" time="0.032192">
+        <error type="Spatie\Permission\Exceptions\RoleDoesNotExist">it queues OrderConfirmationMail when OrderPlaced is dispatchedSpatie\Permission\Exceptions\RoleDoesNotExist: There is no role named `rdc_clerk` for guard `web`.&#13;
+at vendor\spatie\laravel-permission\src\Exceptions\RoleDoesNotExist.php:11
+at vendor\spatie\laravel-permission\src\Models\Role.php:117
+at vendor\spatie\laravel-permission\src\Traits\HasRoles.php:96
+at vendor\spatie\laravel-permission\src\Traits\HasRoles.php:87
+at vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:1757
+at vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1623
+at vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1604
+at vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1622
+at vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:2233
+at app\Services\NotificationService.php:29
+at app\Listeners\SendOrderConfirmationNotification.php:33
+at vendor\laravel\framework\src\Illuminate\Events\CallQueuedListener.php:134
+at vendor\laravel\framework\src\Illuminate\Container\BoundMethod.php:36
+at vendor\laravel\framework\src\Illuminate\Container\Util.php:43
+at vendor\laravel\framework\src\Illuminate\Container\BoundMethod.php:96
+at vendor\laravel\framework\src\Illuminate\Container\BoundMethod.php:35
+at vendor\laravel\framework\src\Illuminate\Container\Container.php:799
+at vendor\laravel\framework\src\Illuminate\Bus\Dispatcher.php:129
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:180
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:137
+at vendor\laravel\framework\src\Illuminate\Bus\Dispatcher.php:133
+at vendor\laravel\framework\src\Illuminate\Queue\CallQueuedHandler.php:136
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:180
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:137
+at vendor\laravel\framework\src\Illuminate\Queue\CallQueuedHandler.php:129
+at vendor\laravel\framework\src\Illuminate\Queue\CallQueuedHandler.php:70
+at vendor\laravel\framework\src\Illuminate\Queue\Jobs\Job.php:102
+at vendor\laravel\framework\src\Illuminate\Queue\SyncQueue.php:131
+at vendor\laravel\framework\src\Illuminate\Queue\SyncQueue.php:111
+at vendor\laravel\framework\src\Illuminate\Queue\Queue.php:72
+at vendor\laravel\framework\src\Illuminate\Events\Dispatcher.php:675
+at vendor\laravel\framework\src\Illuminate\Events\Dispatcher.php:589
+at vendor\laravel\framework\src\Illuminate\Events\Dispatcher.php:512
+at vendor\laravel\framework\src\Illuminate\Events\Dispatcher.php:319
+at vendor\laravel\framework\src\Illuminate\Events\Dispatcher.php:299
+at vendor\laravel\framework\src\Illuminate\Foundation\helpers.php:505
+at vendor\laravel\framework\src\Illuminate\Foundation\Events\Dispatchable.php:15
+at tests\Feature\Mail\MailablesTest.php:35</error>
+      </testcase>
+      <testcase name="it OrderConfirmationMail has correct subject" file="tests\Feature\Mail\MailablesTest.php::it OrderConfirmationMail has correct subject" class="Tests\Feature\Mail\MailablesTest" classname="Tests.Feature.Mail.MailablesTest" assertions="1" time="0.027336"/>
+      <testcase name="it queues InvoiceMail when InvoiceGenerated is dispatched" file="tests\Feature\Mail\MailablesTest.php::it queues InvoiceMail when InvoiceGenerated is dispatched" class="Tests\Feature\Mail\MailablesTest" classname="Tests.Feature.Mail.MailablesTest" assertions="1" time="0.030863"/>
+      <testcase name="it InvoiceMail has correct subject" file="tests\Feature\Mail\MailablesTest.php::it InvoiceMail has correct subject" class="Tests\Feature\Mail\MailablesTest" classname="Tests.Feature.Mail.MailablesTest" assertions="1" time="0.040804"/>
+      <testcase name="it queues LowStockAlertMail when LowStockDetected is dispatched" file="tests\Feature\Mail\MailablesTest.php::it queues LowStockAlertMail when LowStockDetected is dispatched" class="Tests\Feature\Mail\MailablesTest" classname="Tests.Feature.Mail.MailablesTest" assertions="0" time="0.029942">
+        <error type="Spatie\Permission\Exceptions\RoleDoesNotExist">it queues LowStockAlertMail when LowStockDetected is dispatchedSpatie\Permission\Exceptions\RoleDoesNotExist: There is no role named `rdc_clerk` for guard `web`.&#13;
+at vendor\spatie\laravel-permission\src\Exceptions\RoleDoesNotExist.php:11
+at vendor\spatie\laravel-permission\src\Models\Role.php:117
+at vendor\spatie\laravel-permission\src\Traits\HasRoles.php:96
+at vendor\spatie\laravel-permission\src\Traits\HasRoles.php:87
+at vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:1757
+at vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1623
+at vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1604
+at vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:1622
+at vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:2233
+at app\Services\NotificationService.php:29
+at app\Services\NotificationService.php:39
+at app\Listeners\GenerateRestockNotice.php:30
+at vendor\laravel\framework\src\Illuminate\Events\CallQueuedListener.php:134
+at vendor\laravel\framework\src\Illuminate\Container\BoundMethod.php:36
+at vendor\laravel\framework\src\Illuminate\Container\Util.php:43
+at vendor\laravel\framework\src\Illuminate\Container\BoundMethod.php:96
+at vendor\laravel\framework\src\Illuminate\Container\BoundMethod.php:35
+at vendor\laravel\framework\src\Illuminate\Container\Container.php:799
+at vendor\laravel\framework\src\Illuminate\Bus\Dispatcher.php:129
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:180
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:137
+at vendor\laravel\framework\src\Illuminate\Bus\Dispatcher.php:133
+at vendor\laravel\framework\src\Illuminate\Queue\CallQueuedHandler.php:136
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:180
+at vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php:137
+at vendor\laravel\framework\src\Illuminate\Queue\CallQueuedHandler.php:129
+at vendor\laravel\framework\src\Illuminate\Queue\CallQueuedHandler.php:70
+at vendor\laravel\framework\src\Illuminate\Queue\Jobs\Job.php:102
+at vendor\laravel\framework\src\Illuminate\Queue\SyncQueue.php:131
+at vendor\laravel\framework\src\Illuminate\Queue\SyncQueue.php:111
+at vendor\laravel\framework\src\Illuminate\Queue\Queue.php:72
+at vendor\laravel\framework\src\Illuminate\Events\Dispatcher.php:675
+at vendor\laravel\framework\src\Illuminate\Events\Dispatcher.php:589
+at vendor\laravel\framework\src\Illuminate\Events\Dispatcher.php:512
+at vendor\laravel\framework\src\Illuminate\Events\Dispatcher.php:319
+at vendor\laravel\framework\src\Illuminate\Events\Dispatcher.php:299
+at vendor\laravel\framework\src\Illuminate\Foundation\helpers.php:505
+at vendor\laravel\framework\src\Illuminate\Foundation\Events\Dispatchable.php:15
+at tests\Feature\Mail\MailablesTest.php:73</error>
+      </testcase>
+      <testcase name="it LowStockAlertMail subject includes product name and RDC name" file="tests\Feature\Mail\MailablesTest.php::it LowStockAlertMail subject includes product name and RDC name" class="Tests\Feature\Mail\MailablesTest" classname="Tests.Feature.Mail.MailablesTest" assertions="1" time="0.213278"/>
+      <testcase name="it queues RouteAssignedMail when DeliveryRouteCreated is dispatched" file="tests\Feature\Mail\MailablesTest.php::it queues RouteAssignedMail when DeliveryRouteCreated is dispatched" class="Tests\Feature\Mail\MailablesTest" classname="Tests.Feature.Mail.MailablesTest" assertions="1" time="0.041884"/>
+      <testcase name="it queues ReturnStatusMail with approved decision" file="tests\Feature\Mail\MailablesTest.php::it queues ReturnStatusMail with approved decision" class="Tests\Feature\Mail\MailablesTest" classname="Tests.Feature.Mail.MailablesTest" assertions="1" time="0.030870"/>
+      <testcase name="it PaymentReceiptMail shows PAID IN FULL when invoice is settled" file="tests\Feature\Mail\MailablesTest.php::it PaymentReceiptMail shows PAID IN FULL when invoice is settled" class="Tests\Feature\Mail\MailablesTest" classname="Tests.Feature.Mail.MailablesTest" assertions="1" time="0.026315"/>
+      <testcase name="it PaymentReceiptMail shows outstanding balance on partial payment" file="tests\Feature\Mail\MailablesTest.php::it PaymentReceiptMail shows outstanding balance on partial payment" class="Tests\Feature\Mail\MailablesTest" classname="Tests.Feature.Mail.MailablesTest" assertions="2" time="0.026735"/>
+    </testsuite>
+    <testsuite name="Tests\Feature\ProfileTest" file="Profile (Tests\Feature\Profile)" tests="5" assertions="21" errors="0" failures="1" skipped="0" time="8.694913">
+      <testcase name="Profile page is displayed" file="Profile (Tests\Feature\Profile)::Profile page is displayed" class="Tests\Feature\ProfileTest" classname="Tests.Feature.ProfileTest" assertions="1" time="8.520423"/>
+      <testcase name="Profile information can be updated" file="Profile (Tests\Feature\Profile)::Profile information can be updated" class="Tests\Feature\ProfileTest" classname="Tests.Feature.ProfileTest" assertions="6" time="0.068103"/>
+      <testcase name="Email verification status is unchanged when the email address is unchanged" file="Profile (Tests\Feature\Profile)::Email verification status is unchanged when the email address is unchanged" class="Tests\Feature\ProfileTest" classname="Tests.Feature.ProfileTest" assertions="4" time="0.035861"/>
+      <testcase name="User can delete their account" file="Profile (Tests\Feature\Profile)::User can delete their account" class="Tests\Feature\ProfileTest" classname="Tests.Feature.ProfileTest" assertions="5" time="0.026583">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">User can delete their accountFailed asserting that App\Models\User Object #6074 (
+    'connection' =&gt; 'sqlite',
+    'table' =&gt; 'users',
+    'primaryKey' =&gt; 'id',
+    'keyType' =&gt; 'int',
+    'incrementing' =&gt; true,
+    'with' =&gt; Array &amp;0 [],
+    'withCount' =&gt; Array &amp;1 [],
+    'preventsLazyLoading' =&gt; false,
+    'perPage' =&gt; 15,
+    'exists' =&gt; true,
+    'wasRecentlyCreated' =&gt; false,
+    'escapeWhenCastingToString' =&gt; false,
+    'attributes' =&gt; Array &amp;2 [
+        'id' =&gt; 1,
+        'name' =&gt; 'Margaretta Stehr',
+        'email' =&gt; 'jett94@example.org',
+        'email_verified_at' =&gt; '2026-03-23 02:58:17',
+        'password' =&gt; '$2y$04$yZBlWBm8WGq5GCq0pAu2DevNoGWv6.OIgm17McmkTj1zjzzJgjoNC',
+        'remember_token' =&gt; 'ejG79AGIpBPOleJhH2VK2x1YbEurrnwTMZ9L5tGyWjiOv9usQLxA20Roa2oR',
+        'created_at' =&gt; '2026-03-23 02:58:17',
+        'updated_at' =&gt; '2026-03-23 02:58:17',
+        'role_id' =&gt; null,
+        'rdc_center_id' =&gt; null,
+        'phone' =&gt; null,
+        'deleted_at' =&gt; '2026-03-23 02:58:17',
+        'is_active' =&gt; 1,
+    ],
+    'original' =&gt; Array &amp;3 [
+        'id' =&gt; 1,
+        'name' =&gt; 'Margaretta Stehr',
+        'email' =&gt; 'jett94@example.org',
+        'email_verified_at' =&gt; '2026-03-23 02:58:17',
+        'password' =&gt; '$2y$04$yZBlWBm8WGq5GCq0pAu2DevNoGWv6.OIgm17McmkTj1zjzzJgjoNC',
+        'remember_token' =&gt; 'ejG79AGIpBPOleJhH2VK2x1YbEurrnwTMZ9L5tGyWjiOv9usQLxA20Roa2oR',
+        'created_at' =&gt; '2026-03-23 02:58:17',
+        'updated_at' =&gt; '2026-03-23 02:58:17',
+        'role_id' =&gt; null,
+        'rdc_center_id' =&gt; null,
+        'phone' =&gt; null,
+        'deleted_at' =&gt; '2026-03-23 02:58:17',
+        'is_active' =&gt; 1,
+    ],
+    'changes' =&gt; Array &amp;4 [],
+    'previous' =&gt; Array &amp;5 [],
+    'casts' =&gt; Array &amp;6 [
+        'email_verified_at' =&gt; 'datetime',
+        'password' =&gt; 'hashed',
+        'is_active' =&gt; 'boolean',
+        'deleted_at' =&gt; 'datetime',
+    ],
+    'classCastCache' =&gt; Array &amp;7 [],
+    'attributeCastCache' =&gt; Array &amp;8 [],
+    'dateFormat' =&gt; null,
+    'appends' =&gt; Array &amp;9 [],
+    'dispatchesEvents' =&gt; Array &amp;10 [],
+    'observables' =&gt; Array &amp;11 [],
+    'relations' =&gt; Array &amp;12 [],
+    'touches' =&gt; Array &amp;13 [],
+    'relationAutoloadCallback' =&gt; null,
+    'relationAutoloadContext' =&gt; null,
+    'timestamps' =&gt; true,
+    'usesUniqueIds' =&gt; false,
+    'hidden' =&gt; Array &amp;14 [
+        0 =&gt; 'password',
+        1 =&gt; 'remember_token',
+    ],
+    'visible' =&gt; Array &amp;15 [],
+    'fillable' =&gt; Array &amp;16 [
+        0 =&gt; 'name',
+        1 =&gt; 'email',
+        2 =&gt; 'password',
+        3 =&gt; 'is_active',
+        4 =&gt; 'rdc_center_id',
+        5 =&gt; 'role_id',
+    ],
+    'guarded' =&gt; Array &amp;17 [
+        0 =&gt; '*',
+    ],
+    'authPasswordName' =&gt; 'password',
+    'rememberTokenName' =&gt; 'remember_token',
+    'guard_name' =&gt; Array &amp;18 [
+        0 =&gt; 'web',
+        1 =&gt; 'sanctum',
+    ],
+    'accessToken' =&gt; null,
+    'forceDeleting' =&gt; false,
+    'roleClass' =&gt; null,
+    'permissionClass' =&gt; null,
+    'wildcardClass' =&gt; null,
+    'excludedAttributes' =&gt; Array &amp;19 [],
+    'auditEvent' =&gt; null,
+    'auditCustomOld' =&gt; null,
+    'auditCustomNew' =&gt; null,
+    'isCustomEvent' =&gt; false,
+    'preloadedResolverData' =&gt; Array &amp;20 [],
+) is null.&#13;
+at tests\Feature\ProfileTest.php:79</failure>
+      </testcase>
+      <testcase name="Correct password must be provided to delete account" file="Profile (Tests\Feature\Profile)::Correct password must be provided to delete account" class="Tests\Feature\ProfileTest" classname="Tests.Feature.ProfileTest" assertions="5" time="0.043943"/>
+    </testsuite>
+    <testsuite name="Tests\Feature\Queue\QueuedJobsTest" file="tests\Feature\Queue\QueuedJobsTest.php" tests="7" assertions="7" errors="0" failures="0" skipped="0" time="0.335543">
+      <testcase name="it placing an order queues order confirmation notification listener" file="tests\Feature\Queue\QueuedJobsTest.php::it placing an order queues order confirmation notification listener" class="Tests\Feature\Queue\QueuedJobsTest" classname="Tests.Feature.Queue.QueuedJobsTest" assertions="1" time="0.039777"/>
+      <testcase name="it placing an order queues RDC staff notification listener" file="tests\Feature\Queue\QueuedJobsTest.php::it placing an order queues RDC staff notification listener" class="Tests\Feature\Queue\QueuedJobsTest" classname="Tests.Feature.Queue.QueuedJobsTest" assertions="1" time="0.033623"/>
+      <testcase name="it confirming order queues invoice email" file="tests\Feature\Queue\QueuedJobsTest.php::it confirming order queues invoice email" class="Tests\Feature\Queue\QueuedJobsTest" classname="Tests.Feature.Queue.QueuedJobsTest" assertions="1" time="0.064418"/>
+      <testcase name="it delivery completion queues confirmation email to customer" file="tests\Feature\Queue\QueuedJobsTest.php::it delivery completion queues confirmation email to customer" class="Tests\Feature\Queue\QueuedJobsTest" classname="Tests.Feature.Queue.QueuedJobsTest" assertions="1" time="0.041542"/>
+      <testcase name="it low stock detection queues manager notification email" file="tests\Feature\Queue\QueuedJobsTest.php::it low stock detection queues manager notification email" class="Tests\Feature\Queue\QueuedJobsTest" classname="Tests.Feature.Queue.QueuedJobsTest" assertions="1" time="0.040201"/>
+      <testcase name="it overdue invoice reminder queues email correctly" file="tests\Feature\Queue\QueuedJobsTest.php::it overdue invoice reminder queues email correctly" class="Tests\Feature\Queue\QueuedJobsTest" classname="Tests.Feature.Queue.QueuedJobsTest" assertions="1" time="0.055803"/>
+      <testcase name="it stock transfer request queues manager notification listener" file="tests\Feature\Queue\QueuedJobsTest.php::it stock transfer request queues manager notification listener" class="Tests\Feature\Queue\QueuedJobsTest" classname="Tests.Feature.Queue.QueuedJobsTest" assertions="1" time="0.060179"/>
+    </testsuite>
+    <testsuite name="Tests\Feature\Security\IdorTest" file="tests\Feature\Security\IdorTest.php" tests="8" assertions="9" errors="0" failures="0" skipped="0" time="0.316471">
+      <testcase name="it customer cannot view another customers order via API" file="tests\Feature\Security\IdorTest.php::it customer cannot view another customers order via API" class="Tests\Feature\Security\IdorTest" classname="Tests.Feature.Security.IdorTest" assertions="1" time="0.046385"/>
+      <testcase name="it customer cannot cancel another customers order" file="tests\Feature\Security\IdorTest.php::it customer cannot cancel another customers order" class="Tests\Feature\Security\IdorTest" classname="Tests.Feature.Security.IdorTest" assertions="1" time="0.038244"/>
+      <testcase name="it customer cannot view another customers invoice" file="tests\Feature\Security\IdorTest.php::it customer cannot view another customers invoice" class="Tests\Feature\Security\IdorTest" classname="Tests.Feature.Security.IdorTest" assertions="1" time="0.051245"/>
+      <testcase name="it customer cannot view another customers notifications via listing" file="tests\Feature\Security\IdorTest.php::it customer cannot view another customers notifications via listing" class="Tests\Feature\Security\IdorTest" classname="Tests.Feature.Security.IdorTest" assertions="2" time="0.034381"/>
+      <testcase name="it rdc_clerk cannot view orders from a different RDC" file="tests\Feature\Security\IdorTest.php::it rdc_clerk cannot view orders from a different RDC" class="Tests\Feature\Security\IdorTest" classname="Tests.Feature.Security.IdorTest" assertions="1" time="0.034753"/>
+      <testcase name="it rdc_clerk cannot adjust inventory at a different RDC" file="tests\Feature\Security\IdorTest.php::it rdc_clerk cannot adjust inventory at a different RDC" class="Tests\Feature\Security\IdorTest" classname="Tests.Feature.Security.IdorTest" assertions="1" time="0.034425"/>
+      <testcase name="it driver cannot update another drivers delivery" file="tests\Feature\Security\IdorTest.php::it driver cannot update another drivers delivery" class="Tests\Feature\Security\IdorTest" classname="Tests.Feature.Security.IdorTest" assertions="1" time="0.039770"/>
+      <testcase name="it rdc_manager cannot approve transfer from another RDC" file="tests\Feature\Security\IdorTest.php::it rdc_manager cannot approve transfer from another RDC" class="Tests\Feature\Security\IdorTest" classname="Tests.Feature.Security.IdorTest" assertions="1" time="0.037268"/>
+    </testsuite>
+    <testsuite name="Tests\Feature\Security\RoleEscalationTest" file="tests\Feature\Security\RoleEscalationTest.php" tests="9" assertions="11" errors="0" failures="0" skipped="0" time="0.338731">
+      <testcase name="it retail_customer cannot access staff portal" file="tests\Feature\Security\RoleEscalationTest.php::it retail_customer cannot access staff portal" class="Tests\Feature\Security\RoleEscalationTest" classname="Tests.Feature.Security.RoleEscalationTest" assertions="1" time="0.042853"/>
+      <testcase name="it retail_customer cannot access admin portal" file="tests\Feature\Security\RoleEscalationTest.php::it retail_customer cannot access admin portal" class="Tests\Feature\Security\RoleEscalationTest" classname="Tests.Feature.Security.RoleEscalationTest" assertions="1" time="0.032980"/>
+      <testcase name="it driver cannot access web staff portal" file="tests\Feature\Security\RoleEscalationTest.php::it driver cannot access web staff portal" class="Tests\Feature\Security\RoleEscalationTest" classname="Tests.Feature.Security.RoleEscalationTest" assertions="1" time="0.037460"/>
+      <testcase name="it rdc_clerk cannot access admin portal" file="tests\Feature\Security\RoleEscalationTest.php::it rdc_clerk cannot access admin portal" class="Tests\Feature\Security\RoleEscalationTest" classname="Tests.Feature.Security.RoleEscalationTest" assertions="1" time="0.031173"/>
+      <testcase name="it rdc_clerk cannot create or delete products" file="tests\Feature\Security\RoleEscalationTest.php::it rdc_clerk cannot create or delete products" class="Tests\Feature\Security\RoleEscalationTest" classname="Tests.Feature.Security.RoleEscalationTest" assertions="2" time="0.035239"/>
+      <testcase name="it logistics_officer cannot confirm or cancel orders" file="tests\Feature\Security\RoleEscalationTest.php::it logistics_officer cannot confirm or cancel orders" class="Tests\Feature\Security\RoleEscalationTest" classname="Tests.Feature.Security.RoleEscalationTest" assertions="1" time="0.040398"/>
+      <testcase name="it hq_manager cannot access user management" file="tests\Feature\Security\RoleEscalationTest.php::it hq_manager cannot access user management" class="Tests\Feature\Security\RoleEscalationTest" classname="Tests.Feature.Security.RoleEscalationTest" assertions="1" time="0.049354"/>
+      <testcase name="it unauthenticated request to API returns 401" file="tests\Feature\Security\RoleEscalationTest.php::it unauthenticated request to API returns 401" class="Tests\Feature\Security\RoleEscalationTest" classname="Tests.Feature.Security.RoleEscalationTest" assertions="1" time="0.031219"/>
+      <testcase name="it unauthenticated request to web portal redirects to login" file="tests\Feature\Security\RoleEscalationTest.php::it unauthenticated request to web portal redirects to login" class="Tests\Feature\Security\RoleEscalationTest" classname="Tests.Feature.Security.RoleEscalationTest" assertions="2" time="0.038055"/>
+    </testsuite>
+  </testsuite>
+</testsuites>

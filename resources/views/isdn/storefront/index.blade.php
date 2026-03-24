@@ -72,7 +72,7 @@
                             </div>
                             
                             @auth
-                                @if(auth()->user()->role?->slug === 'customer')
+                                @if(auth()->user()->hasRole('retail_customer'))
                                     <button onclick="addToCart({{ $product->id }})" class="btn btn-theme px-3 rounded-pill shadow-sm">
                                         <i class="fa-solid fa-cart-plus me-1"></i> Add
                                     </button>

@@ -17,7 +17,7 @@ class ProfileController extends Controller
     public function edit(Request $request): View
     {
         $view = 'profile.edit';
-        if ($request->user()?->role?->slug === 'customer') {
+        if ($request->user()?->hasRole('retail_customer')) {
             $view = 'isdn.customer.profile';
         }
 
@@ -25,6 +25,7 @@ class ProfileController extends Controller
             'user' => $request->user(),
         ]);
     }
+
 
     /**
      * Update the user's profile information.

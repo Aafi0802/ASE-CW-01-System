@@ -43,7 +43,7 @@
             </div>
             <div class="card-body p-0">
                 <ul class="list-group list-group-flush">
-                    @foreach($order->items as $item)
+                    @foreach($order->orderItems as $item)
                         <li class="list-group-item p-4">
                             <div class="d-flex">
                                 <div class="bg-light rounded p-2 me-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
@@ -189,63 +189,100 @@
 
 @push('styles')
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.css" />
     <style>
         .breadcrumb-item + .breadcrumb-item::before { content: "\f105"; font-family: "Font Awesome 6 Free"; font-weight: 900; font-size: 0.6rem; color: #94a3b8; padding: 0 10px; }
+        #tracking-map { width: 100%; height: 500px; background-color: #f1f5f9; z-index: 10; border-bottom: 3px solid #4f46e5; border-radius: 0 0 20px 20px; }
+        .marker-pulse { background: #4f46e5; width: 15px; height: 15px; border-radius: 50%; box-shadow: 0 0 0 rgba(79, 70, 229, 0.4); animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(79, 70, 229, 0); } 100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); } }
+        .leaflet-routing-container { display: none !important; }
     </style>
 @endpush
 
 @push('scripts')
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.js"></script>
 <script>
     document.addEventListener('DOMContentLoaded', () => {
-        const map = L.map('tracking-map').setView([0, 0], 13);
+        const map = L.map('tracking-map', { scrollWheelZoom: false }).setView([7.4048, 81.8322], 10);
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
 
-        let driverMarker = null;
-        let customerMarker = null;
-        let routeLine = null;
+        let driverMarker = null, customerMarker = null, rdcMarker = null, routingControl = null;
 
         const customerIcon = L.divIcon({
-            html: '<div style="background-color:#4f46e5; width:30px; height:30px; border-radius:50%; border:3px solid white; box-shadow:0 0 10px rgba(0,0,0,0.2); display:flex; align-items:center; justify-content:center;"><i class="fa-solid fa-house text-white" style="font-size:12px;"></i></div>',
-            iconSize: [30, 30], className: ''
+            html: '<div style="background-color:#4f46e5; width:34px; height:34px; border-radius:50%; border:3px solid white; box-shadow:0 0 10px rgba(0,0,0,0.2); display:flex; align-items:center; justify-content:center;"><i class="fa-solid fa-store text-white" style="font-size:14px;"></i></div>',
+            iconSize: [34, 34], className: ''
+        });
+        const rdcIcon = L.divIcon({
+            html: '<div style="background-color:#1e293b; width:40px; height:40px; border-radius:10%; border:3px solid white; box-shadow:0 0 10px rgba(0,0,0,0.2); display:flex; align-items:center; justify-content:center;"><i class="fa-solid fa-warehouse text-white" style="font-size:18px;"></i></div>',
+            iconSize: [40, 40], className: ''
         });
         const driverIcon = L.divIcon({
-            html: '<div style="background-color:#ef4444; width:36px; height:36px; border-radius:50%; border:3px solid white; box-shadow:0 0 15px rgba(239, 68, 68, 0.4); display:flex; align-items:center; justify-content:center;"><i class="fa-solid fa-motorcycle text-white" style="font-size:16px;"></i></div>',
-            iconSize: [36, 36], className: ''
+            html: '<div style="display:flex; flex-direction:column; align-items:center;"><div style="background-color:#ef4444; width:40px; height:40px; border-radius:50%; border:4px solid white; box-shadow:0 0 15px rgba(239, 68, 68, 0.4); display:flex; align-items:center; justify-content:center;"><i class="fa-solid fa-motorcycle text-white" style="font-size:18px;"></i></div><div class="marker-pulse" style="margin-top:-8px;"></div></div>',
+            iconSize: [40, 50], className: ''
         });
 
         function fetchTracking() {
-            fetch(`/deliveries/{{ $order->id }}/tracking-data`, {
-                headers: { 'ngrok-skip-browser-warning': 'true' }
-            })
+            fetch(`/deliveries/{{ $order->id }}/tracking-data`)
             .then(res => res.json())
             .then(data => {
-                if (!data.customer || !data.driver) return;
+                const cPos = L.latLng(parseFloat(data.customer.lat), parseFloat(data.customer.lng));
+                const dPos = L.latLng(parseFloat(data.driver.lat), parseFloat(data.driver.lng));
+                const rPos = L.latLng(parseFloat(data.rdc.lat), parseFloat(data.rdc.lng));
 
-                const cPos = [parseFloat(data.customer.lat), parseFloat(data.customer.lng)];
-                const dPos = [parseFloat(data.driver.lat), parseFloat(data.driver.lng)];
+                if (!customerMarker) {
+                    customerMarker = L.marker(cPos, {icon: customerIcon}).addTo(map).bindPopup("<b>" + data.customer.label + "</b>");
+                }
+                if (!rdcMarker) {
+                    rdcMarker = L.marker(rPos, {icon: rdcIcon}).addTo(map).bindPopup("<b>Origin Warehouse: " + data.rdc.name + "</b>");
+                }
 
-                if (!customerMarker) customerMarker = L.marker(cPos, {icon: customerIcon}).addTo(map);
-                if (!driverMarker) driverMarker = L.marker(dPos, {icon: driverIcon}).addTo(map);
-                else driverMarker.setLatLng(dPos);
+                // Initial Routing (RDC to Customer) - "The Plan"
+                if (!routingControl) {
+                    routingControl = L.Routing.control({
+                        waypoints: [rPos, cPos],
+                        routeWhileDragging: false,
+                        addWaypoints: false,
+                        draggableWaypoints: false,
+                        fitSelectedRoutes: true,
+                        show: false,
+                        lineOptions: {
+                            styles: [{color: '#6366f1', opacity: 0.6, weight: 6}]
+                        }
+                    }).addTo(map);
+                }
 
-                if (routeLine) map.removeLayer(routeLine);
-                routeLine = L.polyline([cPos, dPos], {color: '#4f46e5', dashArray: '5, 10', weight: 4, opacity: 0.6}).addTo(map);
+                if (data.is_in_transit) {
+                    // Update Courier Position
+                    if (!driverMarker) {
+                        driverMarker = L.marker(dPos, {icon: driverIcon}).addTo(map).bindPopup("<b>Courier in Transit</b>").openPopup();
+                    } else {
+                        driverMarker.setLatLng(dPos);
+                    }
+                    
+                    // Update routing to be from Driver to Customer if in transit? 
+                    // No, usually best to show the whole planned route and the driver on top of it.
+                }
 
-                const bounds = L.latLngBounds([cPos, dPos]);
-                map.fitBounds(bounds, {padding: [50, 50]});
-
-                const distKm = map.distance(cPos, dPos) / 1000;
+                // Update distance calculation based on Driver to Customer
+                const rad = Math.PI / 180;
+                const dist = 6371 * Math.acos(Math.sin(dPos.lat*rad) * Math.sin(cPos.lat*rad) + Math.cos(dPos.lat*rad) * Math.cos(cPos.lat*rad) * Math.cos((cPos.lng-dPos.lng)*rad));
+                
                 const distDisp = document.getElementById('distance-display');
                 if (distDisp) {
-                    distDisp.innerHTML = `<i class="fa-solid fa-route me-1"></i> ${distKm.toFixed(1)} km away from you`;
-                    distDisp.className = "badge rounded-pill bg-success px-3 py-2 fw-bold shadow-sm";
+                    if (data.is_in_transit) {
+                        distDisp.innerHTML = `<i class="fa-solid fa-truck-fast me-1"></i> ${dist.toFixed(1)} km to your store`;
+                        distDisp.className = "badge rounded-pill bg-success px-3 py-2 fw-bold shadow-sm";
+                    } else {
+                        distDisp.innerHTML = `<i class="fa-solid fa-info-circle me-1"></i> Order is ${data.order_status}. Route mapped.`;
+                        distDisp.className = "badge rounded-pill bg-primary px-3 py-2 fw-bold shadow-sm";
+                    }
                 }
             });
         }
 
         fetchTracking();
-        setInterval(fetchTracking, 5000);
+        setInterval(fetchTracking, 7000);
     });
 </script>
 @endpush

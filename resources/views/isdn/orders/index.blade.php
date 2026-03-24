@@ -6,7 +6,7 @@
         <h2 class="fw-bold mb-1 text-dark">Administrative: Sales Orders</h2>
         <p class="text-muted small mb-0">Monitor and fulfill all system-wide sales transactions</p>
     </div>
-    @if(auth()->user()?->role?->slug === 'customer')
+    @if(auth()->user()?->primaryRole?->slug === 'customer')
         <a class="btn btn-primary rounded-pill px-4 shadow-sm" href="{{ route('orders.create') }}">
             <i class="fa-solid fa-plus me-2"></i> Place New Order
         </a>

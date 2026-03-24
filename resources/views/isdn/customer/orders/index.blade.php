@@ -44,7 +44,7 @@
                                         </span>
                                     </td>
                                     <td class="small text-muted">
-                                        {{ $order->items->count() }} items
+                                        {{ $order->orderItems->count() }} items
                                     </td>
                                     <td class="text-end fw-bold text-dark">
                                         ${{ number_format($order->total_amount, 2) }}

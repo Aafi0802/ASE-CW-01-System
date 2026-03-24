@@ -110,14 +110,18 @@
                 <li class="nav-item"><a class="nav-link mx-2 {{ request()->routeIs('storefront.index') ? 'text-primary fw-bold border-bottom border-primary border-2' : '' }}" href="{{ route('storefront.index') }}">Home</a></li>
                 <li class="nav-item"><a class="nav-link mx-2 {{ request()->is('storefront/cart*') ? 'text-primary fw-bold' : '' }}" href="{{ route('storefront.cart') }}">Cart</a></li>
                 @auth
-                    <li class="nav-item"><a class="nav-link mx-2 {{ request()->routeIs('dashboard') ? 'text-primary fw-bold border-bottom border-primary border-2' : '' }}" href="{{ route('dashboard') }}">My Dashboard</a></li>
-                    <li class="nav-item"><a class="nav-link mx-2 {{ request()->routeIs('orders.*') ? 'text-primary fw-bold border-bottom border-primary border-2' : '' }}" href="{{ route('orders.index') }}">My Orders</a></li>
+                    @if(auth()->user()->hasRole('driver'))
+                        <li class="nav-item"><a class="nav-link mx-2 {{ request()->routeIs('driver.dashboard') ? 'text-primary fw-bold border-bottom border-primary border-2' : '' }}" href="{{ route('driver.dashboard') }}">Field Manifest</a></li>
+                    @else
+                        <li class="nav-item"><a class="nav-link mx-2 {{ request()->routeIs('dashboard') ? 'text-primary fw-bold border-bottom border-primary border-2' : '' }}" href="{{ route('dashboard') }}">My Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link mx-2 {{ request()->routeIs('orders.*') ? 'text-primary fw-bold border-bottom border-primary border-2' : '' }}" href="{{ route('orders.index') }}">My Orders</a></li>
+                    @endif
                 @endauth
             </ul>
 
             <div class="d-flex align-items-center">
                 @auth
-                    @if(auth()->user()->role?->slug === 'customer')
+                    @if(auth()->user()->primaryRole?->name === 'Retail Customer')
                         <a href="{{ route('storefront.cart') }}" class="btn btn-light position-relative me-3 rounded-circle p-2 shadow-sm border" style="width:45px; height:45px; display:flex; align-items:center; justify-content:center;">
                             <i class="fa-solid fa-shopping-cart text-dark fs-5"></i>
                             @php $cartCount = collect(session()->get('cart', []))->sum('quantity'); @endphp
@@ -147,15 +151,11 @@
                         <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-3 p-2" style="border-radius: 12px; min-width: 200px;">
                             <li class="p-2 border-bottom mb-2 text-center">
                                 <span class="fw-bold d-block">{{ auth()->user()->name }}</span>
-                                <span class="text-muted small">{{ auth()->user()->role?->name }}</span>
+                                <span class="text-muted small">{{ auth()->user()->primaryRole?->name }}</span>
                             </li>
                             <li><a class="dropdown-item py-2 px-3 rounded-3" href="{{ route('dashboard') }}"><i class="fa-solid fa-gauge me-2 text-muted"></i> Dashboard</a></li>
                             <li><a class="dropdown-item py-2 px-3 rounded-3" href="{{ route('orders.index') }}"><i class="fa-solid fa-receipt me-2 text-muted"></i> My Orders</a></li>
                             <li><a class="dropdown-item py-2 px-3 rounded-3 {{ request()->routeIs('profile.edit') ? 'active bg-primary text-white' : '' }}" href="{{ route('profile.edit') }}"><i class="fa-solid fa-gear me-2 text-muted"></i> Account Settings</a></li>
-                            @if(in_array(auth()->user()->role?->slug, ['admin', 'rdc_staff', 'logistics_staff']))
-                                <li><hr class="dropdown-divider"></li>
-                                <li><a class="dropdown-item py-2 px-3 rounded-3 text-primary fw-bold" href="{{ route('dashboard') }}"><i class="fa-solid fa-shield-halved me-2"></i> Admin Panel</a></li>
-                            @endif
                             <li><hr class="dropdown-divider"></li>
                             <li>
                                 <form method="POST" action="{{ route('logout') }}">
@@ -209,7 +209,7 @@
             qty = document.getElementById(qtyBtnId).value;
         }
         
-        fetch('/storefront/add-to-cart/' + productId, {
+        fetch('/storefront/cart/add/' + productId, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

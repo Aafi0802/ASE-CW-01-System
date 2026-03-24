@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="D:\ASE\IslandLink\phpunit.xml" tests="38" assertions="20" errors="33" failures="0" skipped="0" time="1.012251">
+    <testsuite name="Unit" tests="38" assertions="20" errors="21" failures="0" skipped="0" time="1.012251">
+      <testsuite name="Tests\Unit\Events\BillingEventsTest" file="tests\Unit\Events\BillingEventsTest.php" tests="4" assertions="4" errors="0" failures="0" skipped="0" time="0.632609">
+        <testcase name="it InvoiceGenerated queues SendInvoiceToCustomer" file="tests\Unit\Events\BillingEventsTest.php::it InvoiceGenerated queues SendInvoiceToCustomer" class="Tests\Unit\Events\BillingEventsTest" classname="Tests.Unit.Events.BillingEventsTest" assertions="1" time="0.492496"/>
+        <testcase name="it PaymentRecorded queues SendPaymentReceivedNotification" file="tests\Unit\Events\BillingEventsTest.php::it PaymentRecorded queues SendPaymentReceivedNotification" class="Tests\Unit\Events\BillingEventsTest" classname="Tests.Unit.Events.BillingEventsTest" assertions="1" time="0.027097"/>
+        <testcase name="it SendPaymentReceivedNotification shows remaining balance on partial payment" file="tests\Unit\Events\BillingEventsTest.php::it SendPaymentReceivedNotification shows remaining balance on partial payment" class="Tests\Unit\Events\BillingEventsTest" classname="Tests.Unit.Events.BillingEventsTest" assertions="1" time="0.079978"/>
+        <testcase name="it SendPaymentReceivedNotification shows fully settled on complete payment" file="tests\Unit\Events\BillingEventsTest.php::it SendPaymentReceivedNotification shows fully settled on complete payment" class="Tests\Unit\Events\BillingEventsTest" classname="Tests.Unit.Events.BillingEventsTest" assertions="1" time="0.033039"/>
+      </testsuite>
+      <testsuite name="Tests\Unit\Events\InventoryEventsTest" file="tests\Unit\Events\InventoryEventsTest.php" tests="2" assertions="3" errors="0" failures="0" skipped="0" time="0.077490">
+        <testcase name="it LowStockDetected queues GenerateRestockNotice" file="tests\Unit\Events\InventoryEventsTest.php::it LowStockDetected queues GenerateRestockNotice" class="Tests\Unit\Events\InventoryEventsTest" classname="Tests.Unit.Events.InventoryEventsTest" assertions="1" time="0.041751"/>
+        <testcase name="it GenerateRestockNotice calls NotificationService::notifyLowStock" file="tests\Unit\Events\InventoryEventsTest.php::it GenerateRestockNotice calls NotificationService::notifyLowStock" class="Tests\Unit\Events\InventoryEventsTest" classname="Tests.Unit.Events.InventoryEventsTest" assertions="2" time="0.035739"/>
+      </testsuite>
+      <testsuite name="Tests\Unit\Events\OrderEventsTest" file="tests\Unit\Events\OrderEventsTest.php" tests="5" assertions="5" errors="0" failures="0" skipped="0" time="0.142656">
+        <testcase name="it OrderPlaced event carries the correct order" file="tests\Unit\Events\OrderEventsTest.php::it OrderPlaced event carries the correct order" class="Tests\Unit\Events\OrderEventsTest" classname="Tests.Unit.Events.OrderEventsTest" assertions="1" time="0.029676"/>
+        <testcase name="it dispatching OrderPlaced queues SendOrderConfirmationNotification" file="tests\Unit\Events\OrderEventsTest.php::it dispatching OrderPlaced queues SendOrderConfirmationNotification" class="Tests\Unit\Events\OrderEventsTest" classname="Tests.Unit.Events.OrderEventsTest" assertions="1" time="0.027593"/>
+        <testcase name="it dispatching OrderPlaced queues NotifyRdcStaffOfNewOrder" file="tests\Unit\Events\OrderEventsTest.php::it dispatching OrderPlaced queues NotifyRdcStaffOfNewOrder" class="Tests\Unit\Events\OrderEventsTest" classname="Tests.Unit.Events.OrderEventsTest" assertions="1" time="0.026520"/>
+        <testcase name="it dispatching OrderDelivered queues SendDeliveryConfirmationNotification" file="tests\Unit\Events\OrderEventsTest.php::it dispatching OrderDelivered queues SendDeliveryConfirmationNotification" class="Tests\Unit\Events\OrderEventsTest" classname="Tests.Unit.Events.OrderEventsTest" assertions="1" time="0.031376"/>
+        <testcase name="it dispatching OrderCancelled queues SendOrderCancelledNotification" file="tests\Unit\Events\OrderEventsTest.php::it dispatching OrderCancelled queues SendOrderCancelledNotification" class="Tests\Unit\Events\OrderEventsTest" classname="Tests.Unit.Events.OrderEventsTest" assertions="1" time="0.027491"/>
+      </testsuite>
+      <testsuite name="Tests\Unit\Events\StockTransferEventsTest" file="tests\Unit\Events\StockTransferEventsTest.php" tests="3" assertions="5" errors="0" failures="0" skipped="0" time="0.088731">
+        <testcase name="it StockTransferRequested queues NotifyRdcManagerOfTransferRequest" file="tests\Unit\Events\StockTransferEventsTest.php::it StockTransferRequested queues NotifyRdcManagerOfTransferRequest" class="Tests\Unit\Events\StockTransferEventsTest" classname="Tests.Unit.Events.StockTransferEventsTest" assertions="1" time="0.032907"/>
+        <testcase name="it StockTransferApproved queues NotifyTransferApprovedParties and UpdateTransitLog" file="tests\Unit\Events\StockTransferEventsTest.php::it StockTransferApproved queues NotifyTransferApprovedParties and UpdateTransitLog" class="Tests\Unit\Events\StockTransferEventsTest" classname="Tests.Unit.Events.StockTransferEventsTest" assertions="2" time="0.028079"/>
+        <testcase name="it StockTransferCompleted queues UpdateTransitLog and NotifyTransferCompleted" file="tests\Unit\Events\StockTransferEventsTest.php::it StockTransferCompleted queues UpdateTransitLog and NotifyTransferCompleted" class="Tests\Unit\Events\StockTransferEventsTest" classname="Tests.Unit.Events.StockTransferEventsTest" assertions="2" time="0.027744"/>
+      </testsuite>
+      <testsuite name="Tests\Unit\ExampleTest" file="Example (Tests\Unit\Example)" tests="1" assertions="1" errors="0" failures="0" skipped="0" time="0.003925">
+        <testcase name="That true is true" file="Example (Tests\Unit\Example)::That true is true" class="Tests\Unit\ExampleTest" classname="Tests.Unit.ExampleTest" assertions="1" time="0.003925"/>
+      </testsuite>
+      <testsuite name="Tests\Unit\Policies\DeliveryPolicyTest" file="Delivery Policy (Tests\Unit\Policies\DeliveryPolicy)" tests="2" assertions="2" errors="0" failures="0" skipped="0" time="0.066840">
+        <testcase name="Driver can update status of assigned delivery" file="Delivery Policy (Tests\Unit\Policies\DeliveryPolicy)::Driver can update status of assigned delivery" class="Tests\Unit\Policies\DeliveryPolicyTest" classname="Tests.Unit.Policies.DeliveryPolicyTest" assertions="1" time="0.034715"/>
+        <testcase name="Driver cannot update unassigned delivery" file="Delivery Policy (Tests\Unit\Policies\DeliveryPolicy)::Driver cannot update unassigned delivery" class="Tests\Unit\Policies\DeliveryPolicyTest" classname="Tests.Unit.Policies.DeliveryPolicyTest" assertions="1" time="0.032126"/>
+      </testsuite>
+      <testsuite name="Tests\Unit\Policies\InventoryPolicyTest" file="Inventory Policy (Tests\Unit\Policies\InventoryPolicy)" tests="2" assertions="0" errors="2" failures="0" skipped="0" time="0.000000">
+        <testcase name="Rdc clerk can adjust inventory in their rdc" file="Inventory Policy (Tests\Unit\Policies\InventoryPolicy)::Rdc clerk can adjust inventory in their rdc" class="Tests\Unit\Policies\InventoryPolicyTest" classname="Tests.Unit.Policies.InventoryPolicyTest" assertions="0" time="0.000000">
+          <error type="Spatie\Permission\Exceptions\RoleAlreadyExists">Rdc clerk can adjust inventory in their rdcSpatie\Permission\Exceptions\RoleAlreadyExists: A role `rdc_clerk` already exists for guard `web`.&#13;
+at vendor\spatie\laravel-permission\src\Exceptions\RoleAlreadyExists.php:11
+at vendor\spatie\laravel-permission\src\Models\Role.php:68
+at tests\Unit\Policies\InventoryPolicyTest.php:19</error>
+        </testcase>
+        <testcase name="Logistics officer cannot adjust inventory" file="Inventory Policy (Tests\Unit\Policies\InventoryPolicy)::Logistics officer cannot adjust inventory" class="Tests\Unit\Policies\InventoryPolicyTest" classname="Tests.Unit.Policies.InventoryPolicyTest" assertions="0" time="0.000000">
+          <error type="Spatie\Permission\Exceptions\RoleAlreadyExists">Logistics officer cannot adjust inventorySpatie\Permission\Exceptions\RoleAlreadyExists: A role `rdc_clerk` already exists for guard `web`.&#13;
+at vendor\spatie\laravel-permission\src\Exceptions\RoleAlreadyExists.php:11
+at vendor\spatie\laravel-permission\src\Models\Role.php:68
+at tests\Unit\Policies\InventoryPolicyTest.php:19</error>
+        </testcase>
+      </testsuite>
+      <testsuite name="Tests\Unit\Policies\InvoicePolicyTest" file="Invoice Policy (Tests\Unit\Policies\InvoicePolicy)" tests="2" assertions="0" errors="2" failures="0" skipped="0" time="0.000000">
+        <testcase name="Customer can view own invoice" file="Invoice Policy (Tests\Unit\Policies\InvoicePolicy)::Customer can view own invoice" class="Tests\Unit\Policies\InvoicePolicyTest" classname="Tests.Unit.Policies.InvoicePolicyTest" assertions="0" time="0.000000">
+          <error type="Spatie\Permission\Exceptions\RoleAlreadyExists">Customer can view own invoiceSpatie\Permission\Exceptions\RoleAlreadyExists: A role `retail_customer` already exists for guard `web`.&#13;
+at vendor\spatie\laravel-permission\src\Exceptions\RoleAlreadyExists.php:11
+at vendor\spatie\laravel-permission\src\Models\Role.php:68
+at tests\Unit\Policies\InvoicePolicyTest.php:19</error>
+        </testcase>
+        <testcase name="Customer cannot view others invoice" file="Invoice Policy (Tests\Unit\Policies\InvoicePolicy)::Customer cannot view others invoice" class="Tests\Unit\Policies\InvoicePolicyTest" classname="Tests.Unit.Policies.InvoicePolicyTest" assertions="0" time="0.000000">
+          <error type="Spatie\Permission\Exceptions\RoleAlreadyExists">Customer cannot view others invoiceSpatie\Permission\Exceptions\RoleAlreadyExists: A role `retail_customer` already exists for guard `web`.&#13;
+at vendor\spatie\laravel-permission\src\Exceptions\RoleAlreadyExists.php:11
+at vendor\spatie\laravel-permission\src\Models\Role.php:68
+at tests\Unit\Policies\InvoicePolicyTest.php:19</error>
+        </testcase>
+      </testsuite>
+      <testsuite name="Tests\Unit\Policies\OrderPolicyTest" file="Order Policy (Tests\Unit\Policies\OrderPolicy)" tests="4" assertions="0" errors="4" failures="0" skipped="0" time="0.000000">
+        <testcase name="Customer can view own order" file="Order Policy (Tests\Unit\Policies\OrderPolicy)::Customer can view own order" class="Tests\Unit\Policies\OrderPolicyTest" classname="Tests.Unit.Policies.OrderPolicyTest" assertions="0" time="0.000000">
+          <error type="Spatie\Permission\Exceptions\RoleAlreadyExists">Customer can view own orderSpatie\Permission\Exceptions\RoleAlreadyExists: A role `hq_admin` already exists for guard `web`.&#13;
+at vendor\spatie\laravel-permission\src\Exceptions\RoleAlreadyExists.php:11
+at vendor\spatie\laravel-permission\src\Models\Role.php:68
+at tests\Unit\Policies\OrderPolicyTest.php:19</error>
+        </testcase>
+        <testcase name="Customer cannot view others order" file="Order Policy (Tests\Unit\Policies\OrderPolicy)::Customer cannot view others order" class="Tests\Unit\Policies\OrderPolicyTest" classname="Tests.Unit.Policies.OrderPolicyTest" assertions="0" time="0.000000">
+          <error type="Spatie\Permission\Exceptions\RoleAlreadyExists">Customer cannot view others orderSpatie\Permission\Exceptions\RoleAlreadyExists: A role `hq_admin` already exists for guard `web`.&#13;
+at vendor\spatie\laravel-permission\src\Exceptions\RoleAlreadyExists.php:11
+at vendor\spatie\laravel-permission\src\Models\Role.php:68
+at tests\Unit\Policies\OrderPolicyTest.php:19</error>
+        </testcase>
+        <testcase name="Rdc staff can view order in their rdc" file="Order Policy (Tests\Unit\Policies\OrderPolicy)::Rdc staff can view order in their rdc" class="Tests\Unit\Policies\OrderPolicyTest" classname="Tests.Unit.Policies.OrderPolicyTest" assertions="0" time="0.000000">
+          <error type="Spatie\Permission\Exceptions\RoleAlreadyExists">Rdc staff can view order in their rdcSpatie\Permission\Exceptions\RoleAlreadyExists: A role `hq_admin` already exists for guard `web`.&#13;
+at vendor\spatie\laravel-permission\src\Exceptions\RoleAlreadyExists.php:11
+at vendor\spatie\laravel-permission\src\Models\Role.php:68
+at tests\Unit\Policies\OrderPolicyTest.php:19</error>
+        </testcase>
+        <testcase name="Rdc staff cannot view order in different rdc" file="Order Policy (Tests\Unit\Policies\OrderPolicy)::Rdc staff cannot view order in different rdc" class="Tests\Unit\Policies\OrderPolicyTest" classname="Tests.Unit.Policies.OrderPolicyTest" assertions="0" time="0.000000">
+          <error type="Spatie\Permission\Exceptions\RoleAlreadyExists">Rdc staff cannot view order in different rdcSpatie\Permission\Exceptions\RoleAlreadyExists: A role `hq_admin` already exists for guard `web`.&#13;
+at vendor\spatie\laravel-permission\src\Exceptions\RoleAlreadyExists.php:11
+at vendor\spatie\laravel-permission\src\Models\Role.php:68
+at tests\Unit\Policies\OrderPolicyTest.php:19</error>
+        </testcase>
+      </testsuite>
+      <testsuite name="Tests\Unit\Policies\ProductPolicyTest" file="Product Policy (Tests\Unit\Policies\ProductPolicy)" tests="3" assertions="0" errors="3" failures="0" skipped="0" time="0.000000">
+        <testcase name="Hq admin can delete product" file="Product Policy (Tests\Unit\Policies\ProductPolicy)::Hq admin can delete product" class="Tests\Unit\Policies\ProductPolicyTest" classname="Tests.Unit.Policies.ProductPolicyTest" assertions="0" time="0.000000">
+          <error type="Spatie\Permission\Exceptions\RoleAlreadyExists">Hq admin can delete productSpatie\Permission\Exceptions\RoleAlreadyExists: A role `hq_admin` already exists for guard `web`.&#13;
+at vendor\spatie\laravel-permission\src\Exceptions\RoleAlreadyExists.php:11
+at vendor\spatie\laravel-permission\src\Models\Role.php:68
+at tests\Unit\Policies\ProductPolicyTest.php:18</error>
+        </testcase>
+        <testcase name="Hq manager cannot delete product" file="Product Policy (Tests\Unit\Policies\ProductPolicy)::Hq manager cannot delete product" class="Tests\Unit\Policies\ProductPolicyTest" classname="Tests.Unit.Policies.ProductPolicyTest" assertions="0" time="0.000000">
+          <error type="Spatie\Permission\Exceptions\RoleAlreadyExists">Hq manager cannot delete productSpatie\Permission\Exceptions\RoleAlreadyExists: A role `hq_admin` already exists for guard `web`.&#13;
+at vendor\spatie\laravel-permission\src\Exceptions\RoleAlreadyExists.php:11
+at vendor\spatie\laravel-permission\src\Models\Role.php:68
+at tests\Unit\Policies\ProductPolicyTest.php:18</error>
+        </testcase>
+        <testcase name="Rdc clerk cannot create product" file="Product Policy (Tests\Unit\Policies\ProductPolicy)::Rdc clerk cannot create product" class="Tests\Unit\Policies\ProductPolicyTest" classname="Tests.Unit.Policies.ProductPolicyTest" assertions="0" time="0.000000">
+          <error type="Spatie\Permission\Exceptions\RoleAlreadyExists">Rdc clerk cannot create productSpatie\Permission\Exceptions\RoleAlreadyExists: A role `hq_admin` already exists for guard `web`.&#13;
+at vendor\spatie\laravel-permission\src\Exceptions\RoleAlreadyExists.php:11
+at vendor\spatie\laravel-permission\src\Models\Role.php:68
+at tests\Unit\Policies\ProductPolicyTest.php:18</error>
+        </testcase>
+      </testsuite>
+      <testsuite name="Tests\Unit\Policies\ReturnRequestPolicyTest" file="Return Request Policy (Tests\Unit\Policies\ReturnRequestPolicy)" tests="3" assertions="0" errors="3" failures="0" skipped="0" time="0.000000">
+        <testcase name="Customer can view own return request" file="Return Request Policy (Tests\Unit\Policies\ReturnRequestPolicy)::Customer can view own return request" class="Tests\Unit\Policies\ReturnRequestPolicyTest" classname="Tests.Unit.Policies.ReturnRequestPolicyTest" assertions="0" time="0.000000">
+          <error type="Spatie\Permission\Exceptions\RoleAlreadyExists">Customer can view own return requestSpatie\Permission\Exceptions\RoleAlreadyExists: A role `retail_customer` already exists for guard `web`.&#13;
+at vendor\spatie\laravel-permission\src\Exceptions\RoleAlreadyExists.php:11
+at vendor\spatie\laravel-permission\src\Models\Role.php:68
+at tests\Unit\Policies\ReturnRequestPolicyTest.php:20</error>
+        </testcase>
+        <testcase name="Customer cannot view others return request" file="Return Request Policy (Tests\Unit\Policies\ReturnRequestPolicy)::Customer cannot view others return request" class="Tests\Unit\Policies\ReturnRequestPolicyTest" classname="Tests.Unit.Policies.ReturnRequestPolicyTest" assertions="0" time="0.000000">
+          <error type="Spatie\Permission\Exceptions\RoleAlreadyExists">Customer cannot view others return requestSpatie\Permission\Exceptions\RoleAlreadyExists: A role `retail_customer` already exists for guard `web`.&#13;
+at vendor\spatie\laravel-permission\src\Exceptions\RoleAlreadyExists.php:11
+at vendor\spatie\laravel-permission\src\Models\Role.php:68
+at tests\Unit\Policies\ReturnRequestPolicyTest.php:20</error>
+        </testcase>
+        <testcase name="Rdc manager can review return for order in their rdc" file="Return Request Policy (Tests\Unit\Policies\ReturnRequestPolicy)::Rdc manager can review return for order in their rdc" class="Tests\Unit\Policies\ReturnRequestPolicyTest" classname="Tests.Unit.Policies.ReturnRequestPolicyTest" assertions="0" time="0.000000">
+          <error type="Spatie\Permission\Exceptions\RoleAlreadyExists">Rdc manager can review return for order in their rdcSpatie\Permission\Exceptions\RoleAlreadyExists: A role `retail_customer` already exists for guard `web`.&#13;
+at vendor\spatie\laravel-permission\src\Exceptions\RoleAlreadyExists.php:11
+at vendor\spatie\laravel-permission\src\Models\Role.php:68
+at tests\Unit\Policies\ReturnRequestPolicyTest.php:20</error>
+        </testcase>
+      </testsuite>
+      <testsuite name="Tests\Unit\Policies\StockTransferPolicyTest" file="Stock Transfer Policy (Tests\Unit\Policies\StockTransferPolicy)" tests="5" assertions="0" errors="5" failures="0" skipped="0" time="0.000000">
+        <testcase name="Rdc manager can approve outbound transfer" file="Stock Transfer Policy (Tests\Unit\Policies\StockTransferPolicy)::Rdc manager can approve outbound transfer" class="Tests\Unit\Policies\StockTransferPolicyTest" classname="Tests.Unit.Policies.StockTransferPolicyTest" assertions="0" time="0.000000">
+          <error type="Spatie\Permission\Exceptions\RoleAlreadyExists">Rdc manager can approve outbound transferSpatie\Permission\Exceptions\RoleAlreadyExists: A role `rdc_manager` already exists for guard `web`.&#13;
+at vendor\spatie\laravel-permission\src\Exceptions\RoleAlreadyExists.php:11
+at vendor\spatie\laravel-permission\src\Models\Role.php:68
+at tests\Unit\Policies\StockTransferPolicyTest.php:19</error>
+        </testcase>
+        <testcase name="Rdc manager cannot approve inbound transfer" file="Stock Transfer Policy (Tests\Unit\Policies\StockTransferPolicy)::Rdc manager cannot approve inbound transfer" class="Tests\Unit\Policies\StockTransferPolicyTest" classname="Tests.Unit.Policies.StockTransferPolicyTest" assertions="0" time="0.000000">
+          <error type="Spatie\Permission\Exceptions\RoleAlreadyExists">Rdc manager cannot approve inbound transferSpatie\Permission\Exceptions\RoleAlreadyExists: A role `rdc_manager` already exists for guard `web`.&#13;
+at vendor\spatie\laravel-permission\src\Exceptions\RoleAlreadyExists.php:11
+at vendor\spatie\laravel-permission\src\Models\Role.php:68
+at tests\Unit\Policies\StockTransferPolicyTest.php:19</error>
+        </testcase>
+        <testcase name="Logistics officer can create transfer" file="Stock Transfer Policy (Tests\Unit\Policies\StockTransferPolicy)::Logistics officer can create transfer" class="Tests\Unit\Policies\StockTransferPolicyTest" classname="Tests.Unit.Policies.StockTransferPolicyTest" assertions="0" time="0.000000">
+          <error type="Spatie\Permission\Exceptions\RoleAlreadyExists">Logistics officer can create transferSpatie\Permission\Exceptions\RoleAlreadyExists: A role `rdc_manager` already exists for guard `web`.&#13;
+at vendor\spatie\laravel-permission\src\Exceptions\RoleAlreadyExists.php:11
+at vendor\spatie\laravel-permission\src\Models\Role.php:68
+at tests\Unit\Policies\StockTransferPolicyTest.php:19</error>
+        </testcase>
+        <testcase name="Rdc clerk cannot create transfer" file="Stock Transfer Policy (Tests\Unit\Policies\StockTransferPolicy)::Rdc clerk cannot create transfer" class="Tests\Unit\Policies\StockTransferPolicyTest" classname="Tests.Unit.Policies.StockTransferPolicyTest" assertions="0" time="0.000000">
+          <error type="Spatie\Permission\Exceptions\RoleAlreadyExists">Rdc clerk cannot create transferSpatie\Permission\Exceptions\RoleAlreadyExists: A role `rdc_manager` already exists for guard `web`.&#13;
+at vendor\spatie\laravel-permission\src\Exceptions\RoleAlreadyExists.php:11
+at vendor\spatie\laravel-permission\src\Models\Role.php:68
+at tests\Unit\Policies\StockTransferPolicyTest.php:19</error>
+        </testcase>
+        <testcase name="Rdc clerk can receive inbound transfer" file="Stock Transfer Policy (Tests\Unit\Policies\StockTransferPolicy)::Rdc clerk can receive inbound transfer" class="Tests\Unit\Policies\StockTransferPolicyTest" classname="Tests.Unit.Policies.StockTransferPolicyTest" assertions="0" time="0.000000">
+          <error type="Spatie\Permission\Exceptions\RoleAlreadyExists">Rdc clerk can receive inbound transferSpatie\Permission\Exceptions\RoleAlreadyExists: A role `rdc_manager` already exists for guard `web`.&#13;
+at vendor\spatie\laravel-permission\src\Exceptions\RoleAlreadyExists.php:11
+at vendor\spatie\laravel-permission\src\Models\Role.php:68
+at tests\Unit\Policies\StockTransferPolicyTest.php:19</error>
+        </testcase>
+      </testsuite>
+      <testsuite name="Tests\Unit\Policies\UserPolicyTest" file="User Policy (Tests\Unit\Policies\UserPolicy)" tests="2" assertions="0" errors="2" failures="0" skipped="0" time="0.000000">
+        <testcase name="Hq admin can delete other user" file="User Policy (Tests\Unit\Policies\UserPolicy)::Hq admin can delete other user" class="Tests\Unit\Policies\UserPolicyTest" classname="Tests.Unit.Policies.UserPolicyTest" assertions="0" time="0.000000">
+          <error type="Spatie\Permission\Exceptions\RoleAlreadyExists">Hq admin can delete other userSpatie\Permission\Exceptions\RoleAlreadyExists: A role `hq_admin` already exists for guard `web`.&#13;
+at vendor\spatie\laravel-permission\src\Exceptions\RoleAlreadyExists.php:11
+at vendor\spatie\laravel-permission\src\Models\Role.php:68
+at tests\Unit\Policies\UserPolicyTest.php:17</error>
+        </testcase>
+        <testcase name="Hq admin cannot delete self" file="User Policy (Tests\Unit\Policies\UserPolicy)::Hq admin cannot delete self" class="Tests\Unit\Policies\UserPolicyTest" classname="Tests.Unit.Policies.UserPolicyTest" assertions="0" time="0.000000">
+          <error type="Spatie\Permission\Exceptions\RoleAlreadyExists">Hq admin cannot delete selfSpatie\Permission\Exceptions\RoleAlreadyExists: A role `hq_admin` already exists for guard `web`.&#13;
+at vendor\spatie\laravel-permission\src\Exceptions\RoleAlreadyExists.php:11
+at vendor\spatie\laravel-permission\src\Models\Role.php:68
+at tests\Unit\Policies\UserPolicyTest.php:17</error>
+        </testcase>
+      </testsuite>
+      <testsuite name="Tests\Unit\Services\DeliveryServiceTest" file="tests\Unit\Services\DeliveryServiceTest.php" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Unit\Services\InventoryServiceTest" file="tests\Unit\Services\InventoryServiceTest.php" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Unit\Services\InvoiceServiceTest" file="tests\Unit\Services\InvoiceServiceTest.php" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Unit\Services\NotificationServiceTest" file="tests\Unit\Services\NotificationServiceTest.php" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Unit\Services\OrderServiceTest" file="tests\Unit\Services\OrderServiceTest.php" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Unit\Services\PaymentServiceTest" file="tests\Unit\Services\PaymentServiceTest.php" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Unit\Services\ReportServiceTest" file="tests\Unit\Services\ReportServiceTest.php" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Unit\Services\ReturnServiceTest" file="tests\Unit\Services\ReturnServiceTest.php" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Unit\Services\StockTransferServiceTest" file="tests\Unit\Services\StockTransferServiceTest.php" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+    </testsuite>
+    <testsuite name="Feature" tests="0" assertions="0" errors="12" failures="0" skipped="0" time="0.000000">
+      <testsuite name="Tests\Feature\Api\ApiContractTest" file="tests\Feature\Api\ApiContractTest.php" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Feature\Api\DriverApiTest" file="tests\Feature\Api\DriverApiTest.php" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Feature\Api\InvoiceApiTest" file="tests\Feature\Api\InvoiceApiTest.php" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Feature\Api\NotificationApiTest" file="tests\Feature\Api\NotificationApiTest.php" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Feature\Api\OrderApiTest" file="tests\Feature\Api\OrderApiTest.php" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Feature\Api\ProductApiTest" file="tests\Feature\Api\ProductApiTest.php" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Feature\Api\ReturnApiTest" file="tests\Feature\Api\ReturnApiTest.php" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Feature\Auth\ApiAuthTest" file="tests\Feature\Auth\ApiAuthTest.php" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Feature\Auth\AuthenticationTest" file="Authentication (Tests\Feature\Auth\Authentication)" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Feature\Auth\EmailVerificationTest" file="Email Verification (Tests\Feature\Auth\EmailVerification)" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Feature\Auth\PasswordConfirmationTest" file="Password Confirmation (Tests\Feature\Auth\PasswordConfirmation)" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Feature\Auth\PasswordResetTest" file="Password Reset (Tests\Feature\Auth\PasswordReset)" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Feature\Auth\PasswordUpdateTest" file="Password Update (Tests\Feature\Auth\PasswordUpdate)" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Feature\Auth\RegistrationTest" file="Registration (Tests\Feature\Auth\Registration)" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Feature\Auth\StaffAuthTest" file="tests\Feature\Auth\StaffAuthTest.php" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Feature\Commands\CancelAbandonedOrdersTest" file="Cancel Abandoned Orders (Tests\Feature\Commands\CancelAbandonedOrders)" tests="0" assertions="0" errors="4" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Feature\Commands\CheckLowStockTest" file="Check Low Stock (Tests\Feature\Commands\CheckLowStock)" tests="0" assertions="0" errors="3" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Feature\Commands\CommandIntegrationTest" file="tests\Feature\Commands\CommandIntegrationTest.php" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Feature\Commands\GenerateDailySalesReportTest" file="Generate Daily Sales Report (Tests\Feature\Commands\GenerateDailySalesReport)" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Feature\Commands\ProcessDeliveryTimeoutsTest" file="Process Delivery Timeouts (Tests\Feature\Commands\ProcessDeliveryTimeouts)" tests="0" assertions="0" errors="3" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Feature\Commands\PruneAuditLogsTest" file="Prune Audit Logs (Tests\Feature\Commands\PruneAuditLogs)" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Feature\Commands\SendOverdueInvoiceRemindersTest" file="Send Overdue Invoice Reminders (Tests\Feature\Commands\SendOverdueInvoiceReminders)" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Feature\Commands\SyncInventoryAvailabilityTest" file="Sync Inventory Availability (Tests\Feature\Commands\SyncInventoryAvailability)" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Feature\Database\DatabaseIntegrityTest" file="tests\Feature\Database\DatabaseIntegrityTest.php" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Feature\ExampleTest" file="Example (Tests\Feature\Example)" tests="0" assertions="0" errors="1" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Feature\Flows\DebugOrderTest" file="Debug Order (Tests\Feature\Flows\DebugOrder)" tests="0" assertions="0" errors="1" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Feature\Flows\OrderLifecycleTest" file="tests\Feature\Flows\OrderLifecycleTest.php" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Feature\Flows\ReturnLifecycleTest" file="tests\Feature\Flows\ReturnLifecycleTest.php" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Feature\Flows\StockTransferLifecycleTest" file="tests\Feature\Flows\StockTransferLifecycleTest.php" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Feature\Mail\MailablesTest" file="tests\Feature\Mail\MailablesTest.php" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Feature\ProfileTest" file="Profile (Tests\Feature\Profile)" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Feature\Queue\QueuedJobsTest" file="tests\Feature\Queue\QueuedJobsTest.php" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Feature\Security\IdorTest" file="tests\Feature\Security\IdorTest.php" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Feature\Security\RoleEscalationTest" file="tests\Feature\Security\RoleEscalationTest.php" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+    </testsuite>
+  </testsuite>
+</testsuites>

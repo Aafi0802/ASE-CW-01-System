@@ -11,7 +11,7 @@ use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
 
-class OrderPlacedMail extends Mailable
+class OrderPlacedMail extends Mailable implements ShouldQueue
 {
     use Queueable, SerializesModels;
 
@@ -37,7 +37,7 @@ class OrderPlacedMail extends Mailable
         return new Content(
             markdown: 'emails.orders.placed',
             with: [
-                'order' => $this->order->load('items.product', 'rdcCenter'),
+                'order' => $this->order->load('orderItems.product', 'rdcCenter'),
             ],
         );
     }

@@ -9,7 +9,7 @@ Thank you for your order. Here is a summary of your purchase.
 
 ## Items
 
-@foreach($order->items as $item)
+@foreach($order->orderItems as $item)
 - {{ $item->product->name }} &times; {{ $item->quantity }} @ {{ number_format($item->unit_price, 2) }} = {{ number_format($item->line_total, 2) }}
 @endforeach
 

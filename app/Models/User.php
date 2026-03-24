@@ -1,74 +1,36 @@
 <?php
-
 namespace App\Models;
-
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
+use Laravel\Sanctum\HasApiTokens;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Spatie\Permission\Traits\HasRoles;
+use OwenIt\Auditing\Contracts\Auditable;
 
-class User extends Authenticatable
+class User extends Authenticatable implements Auditable
 {
-    /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
+    use HasFactory;
+    use HasApiTokens, HasFactory, Notifiable, SoftDeletes, HasRoles, \OwenIt\Auditing\Auditable;
 
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var list<string>
-     */
     protected $fillable = [
-        'name',
-        'email',
-        'phone',
-        'password',
-        'role_id',
-        'rdc_center_id',
+        'name', 'email', 'password', 'is_active', 'rdc_center_id', 'role_id'
     ];
-
-    /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var list<string>
-     */
-    protected $hidden = [
-        'password',
-        'remember_token',
+    protected $hidden = ['password', 'remember_token'];
+    protected $casts = [
+        'email_verified_at' => 'datetime',
+        'password' => 'hashed',
+        'is_active' => 'boolean',
     ];
+    
+    // Support web guard for Spatie
+    protected $guard_name = 'web';
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
-    protected function casts(): array
-    {
-        return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
-        ];
-    }
+    public function primaryRole() { return $this->belongsTo(\Spatie\Permission\Models\Role::class, 'role_id'); }
+    public function rdcCenter() { return $this->belongsTo(RdcCenter::class); }
+    public function orders() { return $this->hasMany(Order::class); }
+    public function deliveries() { return $this->hasMany(Delivery::class, 'driver_id'); }
+    public function collectedPayments() { return $this->hasMany(Payment::class, 'collected_by'); }
 
-    public function role(): BelongsTo
-    {
-        return $this->belongsTo(Role::class);
-    }
-
-    public function rdcCenter(): BelongsTo
-    {
-        return $this->belongsTo(RdcCenter::class);
-    }
-
-    public function orders(): HasMany
-    {
-        return $this->hasMany(Order::class);
-    }
-
-    public function deliveriesAsDriver(): HasMany
-    {
-        return $this->hasMany(Delivery::class, 'driver_id');
-    }
+    public function scopeActive($query) { return $query->where('is_active', true); }
 }

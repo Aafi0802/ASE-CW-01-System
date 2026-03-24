@@ -9,20 +9,20 @@ class AdminRdcController extends Controller
 {
     public function index()
     {
-        if (auth()->user()?->role?->slug !== 'admin') abort(403);
+        if (auth()->user()?->primaryRole?->slug !== 'admin') abort(403);
         $centers = RdcCenter::withCount(['staff', 'orders', 'inventories'])->get();
         return view('isdn.admin.rdcs.index', compact('centers'));
     }
 
     public function create()
     {
-        if (auth()->user()?->role?->slug !== 'admin') abort(403);
+        if (auth()->user()?->primaryRole?->slug !== 'admin') abort(403);
         return view('isdn.admin.rdcs.form');
     }
 
     public function store(Request $request)
     {
-        if (auth()->user()?->role?->slug !== 'admin') abort(403);
+        if (auth()->user()?->primaryRole?->slug !== 'admin') abort(403);
         
         $request->validate([
             'name' => 'required|string|max:255',
@@ -39,13 +39,13 @@ class AdminRdcController extends Controller
 
     public function edit(RdcCenter $rdc)
     {
-        if (auth()->user()?->role?->slug !== 'admin') abort(403);
+        if (auth()->user()?->primaryRole?->slug !== 'admin') abort(403);
         return view('isdn.admin.rdcs.form', ['center' => $rdc]);
     }
 
     public function update(Request $request, RdcCenter $rdc)
     {
-        if (auth()->user()?->role?->slug !== 'admin') abort(403);
+        if (auth()->user()?->primaryRole?->slug !== 'admin') abort(403);
         
         $request->validate([
             'name' => 'required|string|max:255',
@@ -62,7 +62,7 @@ class AdminRdcController extends Controller
 
     public function destroy(RdcCenter $rdc)
     {
-        if (auth()->user()?->role?->slug !== 'admin') abort(403);
+        if (auth()->user()?->primaryRole?->slug !== 'admin') abort(403);
         if ($rdc->orders()->exists() || $rdc->inventories()->exists()) {
              return back()->with('error', 'Cannot delete center with active data.');
         }

@@ -43,7 +43,7 @@ class DashboardController extends Controller
         ];
 
         $view = 'isdn.dashboard';
-        if (auth()->user()?->role?->slug === 'customer') {
+        if (auth()->user()?->primaryRole?->slug === 'customer') {
             $view = 'isdn.customer.dashboard';
             $recentOrders = Order::where('user_id', auth()->id())->latest()->take(5)->get();
         }

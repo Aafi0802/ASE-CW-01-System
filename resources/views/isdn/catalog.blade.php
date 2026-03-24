@@ -7,7 +7,7 @@
             <div class="text-muted">Browse available products and promotions.</div>
         </div>
         @auth
-            @if(auth()->user()->role?->slug === 'customer')
+            @if(auth()->user()->primaryRole?->slug === 'customer')
                 <a class="btn btn-primary btn-sm" href="{{ route('orders.create') }}">Place an order</a>
             @endif
         @endauth

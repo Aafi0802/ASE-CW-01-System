@@ -12,7 +12,7 @@ class DeliveryController extends Controller
     public function index(Request $request): View
     {
         $user = $request->user();
-        $role = $user?->role?->slug;
+        $role = $user?->primaryRole?->slug;
 
         $query = Delivery::query()
             ->with(['order.user', 'driver'])
@@ -37,8 +37,8 @@ class DeliveryController extends Controller
     {
         $deliveries = Delivery::with(['order.user'])
             ->where('driver_id', $request->user()->id)
-            ->whereIn('status', ['Scheduled', 'In Transit'])
-            ->orderBy('scheduled_at')
+            ->whereIn('status', ['scheduled', 'in_transit', 'In Transit', 'Scheduled'])
+            ->orderBy('created_at', 'desc')
             ->get();
 
         return view('isdn.deliveries.driver', compact('deliveries'));
@@ -47,7 +47,7 @@ class DeliveryController extends Controller
     public function show(Delivery $delivery): View
     {
         $user = auth()->user();
-        $role = $user?->role?->slug;
+        $role = $user?->primaryRole?->slug;
 
         if ($role === 'customer' && $delivery->order->user_id !== $user->id) {
             abort(403);
@@ -57,25 +57,58 @@ class DeliveryController extends Controller
         return view('isdn.deliveries.show', compact('delivery'));
     }
 
-    public function trackingData(Delivery $delivery)
+    public function trackingData(\App\Models\Order $order)
     {
         $user = auth()->user();
-        $role = $user?->role?->slug;
+        $role = $user?->primaryRole?->slug;
 
-        if ($role === 'customer' && $delivery->order->user_id !== $user->id) {
+        if ($user->hasRole('retail_customer') && $order->user_id !== $user->id) {
             abort(403);
         }
 
+        $delivery = $order->delivery;
+
+        // Smart Geolocation Resolver (Real data -> Regional Defaults -> Global Defaults)
+        // If order is at RDC (Pending/Confirmed), courier effectively starts at RDC
+        $customerLat = (float)($order->delivery_lat ?? 7.4048); // Sainthamaruthu approx
+        $customerLng = (float)($order->delivery_lng ?? 81.8322);
+
+        $rdc = $order->rdcCenter;
+        $rdcLat = (float)($rdc?->latitude ?? 7.2917); // Ampara approx
+        $rdcLng = (float)($rdc?->longitude ?? 81.6722);
+
+        $driverLat = $delivery?->last_lat ? (float)$delivery->last_lat : $rdcLat;
+        $driverLng = $delivery?->last_lng ? (float)$delivery->last_lng : $rdcLng;
+
         return response()->json([
-            'last_lat' => $delivery->last_lat,
-            'last_lng' => $delivery->last_lng,
-            'last_position_at_human' => $delivery->last_position_at ? $delivery->last_position_at->diffForHumans() : '-',
+            'order_status' => $order->status,
+            'is_in_transit' => in_array($order->status, ['dispatched', 'shipped', 'in_transit']),
+            'customer' => [
+                'lat' => $customerLat,
+                'lng' => $customerLng,
+                'label' => 'Recipient Store',
+            ],
+            'driver' => [
+                'lat' => $driverLat,
+                'lng' => $driverLng,
+                'label' => 'Current Courier Position',
+            ],
+            'rdc' => [
+                'lat' => $rdcLat,
+                'lng' => $rdcLng,
+                'name' => $rdc?->name ?? 'Origin Hub',
+            ],
+            'last_position_at_human' => $delivery?->last_position_at ? $delivery->last_position_at->diffForHumans() : 'Ready for Dispatch',
         ]);
     }
 
+
+
+
+
     public function update(Request $request, Delivery $delivery): RedirectResponse
     {
-        $role = $request->user()?->role?->slug;
+        $role = $request->user()?->primaryRole?->slug;
         if (! in_array($role, ['admin', 'logistics_staff'], true)) {
             abort(403);
         }
@@ -95,7 +128,7 @@ class DeliveryController extends Controller
 
     public function updateLocation(Request $request, Delivery $delivery)
     {
-        if ($delivery->driver_id !== $request->user()->id && !in_array($request->user()->role->slug ?? '', ['admin', 'logistics_staff'])) {
+        if ($delivery->driver_id !== $request->user()->id && !in_array($request->user()->primaryRole->slug ?? '', ['admin', 'logistics_staff'])) {
             abort(403);
         }
 

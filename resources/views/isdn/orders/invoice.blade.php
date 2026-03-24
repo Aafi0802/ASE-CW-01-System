@@ -37,7 +37,7 @@
                     </tr>
                     </thead>
                     <tbody>
-                    @foreach($order->items as $item)
+                    @foreach($order->orderItems as $item)
                         <tr>
                             <td>{{ $item->product->name }}</td>
                             <td class="text-end">Rs. {{ number_format($item->unit_price, 2) }}</td>
@@ -61,7 +61,7 @@
                 </table>
             </div>
 
-            @if($order->payment && $order->payment->status !== 'Paid' && auth()->user()?->role?->slug === 'customer' && auth()->id() === $order->user_id)
+            @if($order->payment && $order->payment->status !== 'Paid' && auth()->user()?->primaryRole?->slug === 'customer' && auth()->id() === $order->user_id)
                 <form method="POST" action="{{ route('orders.pay.stripe', $order) }}" class="mt-3">
                     @csrf
                     <button class="btn btn-success">Pay with Stripe</button>

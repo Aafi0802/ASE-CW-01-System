@@ -1,54 +1,27 @@
 <?php
-
 namespace App\Models;
-
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Order extends Model
 {
     use HasFactory;
+    protected $fillable = ['order_number', 'user_id', 'rdc_center_id', 'status', 'subtotal', 'discount_amount', 'total_amount', 'delivery_address', 'delivery_lat', 'delivery_lng'];
+    protected $casts = ['total_amount' => 'decimal:2', 'subtotal' => 'decimal:2', 'discount_amount' => 'decimal:2'];
 
-    protected $fillable = [
-        'user_id',
-        'rdc_center_id',
-        'order_number',
-        'status',
-        'total_amount',
-        'notes',
-        'delivery_lat',
-        'delivery_lng',
-    ];
+    public function user() { return $this->belongsTo(User::class); }
+    public function rdcCenter() { return $this->belongsTo(RdcCenter::class); }
+    public function orderItems() { return $this->hasMany(OrderItem::class); }
+    public function delivery() { return $this->hasOne(Delivery::class); }
+    public function invoice() { return $this->hasOne(Invoice::class); }
+    public function payments() { return $this->hasMany(Payment::class); }
+    public function payment() { return $this->hasOne(Payment::class)->latestOfMany(); }
+    public function returnRequests() { return $this->hasMany(ReturnRequest::class); }
 
-    protected $casts = [
-        'total_amount' => 'decimal:2',
-    ];
-
-    public function user(): BelongsTo
-    {
-        return $this->belongsTo(User::class);
-    }
-
-    public function rdcCenter(): BelongsTo
-    {
-        return $this->belongsTo(RdcCenter::class);
-    }
-
-    public function items(): HasMany
-    {
-        return $this->hasMany(OrderItem::class);
-    }
-
-    public function delivery(): HasOne
-    {
-        return $this->hasOne(Delivery::class);
-    }
-
-    public function payment(): HasOne
-    {
-        return $this->hasOne(Payment::class);
+    public function scopeForCurrentRdc($query) {
+        if (auth()->check() && auth()->user()->rdc_center_id) {
+            return $query->where('rdc_center_id', auth()->user()->rdc_center_id);
+        }
+        return $query;
     }
 }

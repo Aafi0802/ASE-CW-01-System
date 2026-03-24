@@ -10,7 +10,7 @@ class InventoryController extends Controller
     public function index(): View
     {
         $user = auth()->user();
-        $role = $user?->role?->slug;
+        $role = $user?->primaryRole?->slug;
 
         $query = Inventory::query()->with(['product', 'rdcCenter'])->orderByDesc('updated_at');
 

@@ -1,30 +1,23 @@
-<?php
-
+<?php // app/Http/Middleware/RoleMiddleware.php
 namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
-use Symfony\Component\HttpFoundation\Response;
+use Illuminate\Support\Facades\Auth;
 
 class RoleMiddleware
 {
-    /**
-     * Handle an incoming request.
-     *
-     * @param  Closure(Request): (Response)  $next
-     */
-    public function handle(Request $request, Closure $next, string ...$roles): Response
+    public function handle(Request $request, Closure $next, ...$roles)
     {
-        $user = $request->user();
-
-        if (! $user) {
-            abort(401);
+        if (!Auth::check()) {
+            if ($request->expectsJson()) {
+                return response()->json(['message' => 'Unauthenticated.'], 401);
+            }
+            return redirect('/staff/login');
         }
 
-        $userRoleSlug = $user->role?->slug;
-
-        if (! $userRoleSlug || (count($roles) > 0 && ! in_array($userRoleSlug, $roles, true))) {
-            abort(403);
+        if (!Auth::user()->hasAnyRole($roles)) {
+            abort(403, 'Unauthorised');
         }
 
         return $next($request);

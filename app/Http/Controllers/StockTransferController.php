@@ -66,7 +66,7 @@ class StockTransferController extends Controller
 
     public function update(Request $request, StockTransfer $stockTransfer): RedirectResponse
     {
-        $role = $request->user()->role?->slug;
+        $role = $request->user()->primaryRole?->slug;
         if (! in_array($role, ['admin', 'rdc_staff'], true)) {
             abort(403);
         }

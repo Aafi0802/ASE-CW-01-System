@@ -131,7 +131,7 @@ class ProductController extends Controller
 
     private function authorizeAdmin(): void
     {
-        $slug = auth()->user()?->role?->slug;
+        $slug = auth()->user()?->primaryRole?->slug;
         if ($slug !== 'admin') {
             abort(403);
         }

@@ -13,7 +13,7 @@ class StripeCheckoutController extends Controller
     public function checkout(Request $request, Order $order): RedirectResponse
     {
         $user = $request->user();
-        if ($user?->role?->slug !== 'customer' || $order->user_id !== $user->id) {
+        if (! $user?->hasRole('retail_customer') || $order->user_id !== $user->id) {
             abort(403);
         }
 
@@ -71,7 +71,7 @@ class StripeCheckoutController extends Controller
     public function success(Request $request, Order $order): RedirectResponse
     {
         $user = $request->user();
-        if ($user?->role?->slug !== 'customer' || $order->user_id !== $user->id) {
+        if (! $user?->hasRole('retail_customer') || $order->user_id !== $user->id) {
             abort(403);
         }
 
@@ -103,7 +103,7 @@ class StripeCheckoutController extends Controller
     public function cancel(Request $request, Order $order): RedirectResponse
     {
         $user = $request->user();
-        if ($user?->role?->slug !== 'customer' || $order->user_id !== $user->id) {
+        if (! $user?->hasRole('retail_customer') || $order->user_id !== $user->id) {
             abort(403);
         }
 

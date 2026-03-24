@@ -13,13 +13,13 @@ class AdminUserController extends Controller
 {
     public function index(Request $request)
     {
-        if (auth()->user()?->role?->slug !== 'admin') abort(403);
+        if (auth()->user()?->primaryRole?->slug !== 'admin') abort(403);
 
         $query = User::with(['role', 'rdcCenter']);
         
-        if ($request->role) {
+        if ($request->primaryRole) {
             $query->whereHas('role', function($q) use ($request) {
-                $q->where('slug', $request->role);
+                $q->where('slug', $request->primaryRole);
             });
         }
 
@@ -38,7 +38,7 @@ class AdminUserController extends Controller
 
     public function create()
     {
-        if (auth()->user()?->role?->slug !== 'admin') abort(403);
+        if (auth()->user()?->primaryRole?->slug !== 'admin') abort(403);
         $roles = Role::all();
         $rdcCenters = RdcCenter::all();
         return view('isdn.admin.users.form', compact('roles', 'rdcCenters'));
@@ -46,7 +46,7 @@ class AdminUserController extends Controller
 
     public function store(Request $request)
     {
-        if (auth()->user()?->role?->slug !== 'admin') abort(403);
+        if (auth()->user()?->primaryRole?->slug !== 'admin') abort(403);
         
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
@@ -69,7 +69,7 @@ class AdminUserController extends Controller
 
     public function edit(User $user)
     {
-        if (auth()->user()?->role?->slug !== 'admin') abort(403);
+        if (auth()->user()?->primaryRole?->slug !== 'admin') abort(403);
         $roles = Role::all();
         $rdcCenters = RdcCenter::all();
         return view('isdn.admin.users.form', compact('user', 'roles', 'rdcCenters'));
@@ -77,7 +77,7 @@ class AdminUserController extends Controller
 
     public function update(Request $request, User $user)
     {
-        if (auth()->user()?->role?->slug !== 'admin') abort(403);
+        if (auth()->user()?->primaryRole?->slug !== 'admin') abort(403);
         
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
@@ -103,7 +103,7 @@ class AdminUserController extends Controller
 
     public function destroy(User $user)
     {
-        if (auth()->user()?->role?->slug !== 'admin') abort(403);
+        if (auth()->user()?->primaryRole?->slug !== 'admin') abort(403);
         if ($user->id === auth()->id()) return back()->with('error', 'You cannot delete yourself.');
         $user->delete();
         return back()->with('status', 'User removed.');

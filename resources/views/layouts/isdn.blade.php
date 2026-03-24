@@ -157,7 +157,7 @@
                 <i class="fa-solid fa-shop"></i> View Storefront
             </a>
 
-            @if(in_array(auth()->user()->role?->slug, ['admin', 'rdc_staff']))
+            @if(in_array(auth()->user()->primaryRole?->slug, ['admin', 'rdc_staff']))
                 <div class="mt-4 mb-2 small text-uppercase text-muted fw-bold ps-3" style="letter-spacing: 1px; font-size: 0.7rem;">Inventory</div>
                 <a class="nav-link {{ request()->routeIs('products.*') ? 'active' : '' }}" href="{{ route('products.index') }}">
                     <i class="fa-solid fa-box-archive"></i> Master Catalog
@@ -175,36 +175,28 @@
             <a class="nav-link {{ request()->routeIs('orders.*') ? 'active' : '' }}" href="{{ route('orders.index') }}">
                 <i class="fa-solid fa-file-invoice-dollar"></i> Sales Orders
             </a>
-            <a class="nav-link {{ request()->routeIs('deliveries.*') ? 'active' : '' }}" href="{{ route('deliveries.index') }}">
-                <i class="fa-solid fa-route"></i> Deliveries
+            
+            <a class="nav-link {{ request()->routeIs('profile.edit') ? 'active' : '' }}" href="{{ route('profile.edit') }}">
+                <i class="fa-solid fa-circle-user"></i> My Profile
             </a>
-
-            @if(in_array(auth()->user()->role?->slug, ['admin', 'logistics_staff']))
-                <a class="nav-link {{ request()->routeIs('driver.routes') ? 'active' : '' }}" href="{{ route('driver.routes') }}">
-                    <i class="fa-solid fa-map-location-dot"></i> Live Routes
+            @if(optional(auth()->user()->primaryRole)->slug === 'admin' || auth()->user()->hasRole('logistics_officer'))
+                <a class="nav-link {{ request()->routeIs('logistics.routes.*') ? 'active' : '' }}" href="{{ Route::has('logistics.routes.index') ? route('logistics.routes.index') : '#' }}">
+                    <i class="fa-solid fa-map-location-dot"></i> Fleet Routes
                 </a>
             @endif
 
-            @if(auth()->user()->role?->slug === 'admin')
+            @if(optional(auth()->user()->primaryRole)->slug === 'admin' || auth()->user()->hasRole('hq_admin'))
                 <div class="mt-4 mb-2 small text-uppercase text-muted fw-bold ps-3" style="letter-spacing: 1px; font-size: 0.7rem;">Administration</div>
-                <a class="nav-link {{ request()->routeIs('reports.*') ? 'active' : '' }}" href="{{ route('reports.index') }}">
+                <a class="nav-link {{ request()->routeIs('admin.reports.*') ? 'active' : '' }}" href="{{ route('admin.reports.index') }}">
                     <i class="fa-solid fa-chart-line"></i> Analytics Reports
                 </a>
-                <a class="nav-link {{ request()->routeIs('returns.index') ? 'active' : '' }}" href="{{ route('returns.index') }}">
-                    <i class="fa-solid fa-rotate-left"></i> Returns & Damaged
-                </a>
+                
                 <a class="nav-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }}" href="{{ route('admin.users.index') }}">
                     <i class="fa-solid fa-users-gear"></i> Users & Staff
                 </a>
-                <a class="nav-link {{ request()->routeIs('admin.rdcs.*') ? 'active' : '' }}" href="{{ route('admin.rdcs.index') }}">
-                    <i class="fa-solid fa-industry"></i> Regional RDC Hubs
-                </a>
-              
-                <a class="nav-link {{ request()->routeIs('categories.*') ? 'active' : '' }}" href="{{ route('categories.index') }}">
-                    <i class="fa-solid fa-tags"></i> Categories
-                </a>
-                <a class="nav-link {{ request()->routeIs('admin.permissions') ? 'active' : '' }}" href="{{ route('admin.permissions') }}">
-                    <i class="fa-solid fa-shield-halved"></i> Permissions
+
+                <a class="nav-link {{ request()->routeIs('admin.audit.*') ? 'active' : '' }}" href="{{ route('admin.audit.index') }}">
+                    <i class="fa-solid fa-shield-halved"></i> Audit Trails
                 </a>
             @endif
         @endauth
@@ -222,7 +214,7 @@
             <div class="dropdown me-3">
                 <button class="btn btn-outline-light text-dark rounded-pill shadow-none fw-bold" data-bs-toggle="dropdown">
                     <i class="fa-solid fa-circle-user me-2 text-primary"></i> {{ auth()->user()->name }}
-                    <span class="badge bg-primary bg-opacity-10 text-primary ms-2">{{ auth()->user()->role?->name }}</span>
+                    <span class="badge bg-primary bg-opacity-10 text-primary ms-2">{{ optional(auth()->user()->primaryRole)->name ?? auth()->user()->roles->first()?->name ?? 'Staff' }}</span>
                 </button>
                 <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 mt-2 p-2" style="border-radius: 12px;">
                     <li><a class="dropdown-item py-2 px-3 rounded-3" href="{{ route('profile.edit') }}"><i class="fa-solid fa-gear me-2"></i> Profile</a></li>

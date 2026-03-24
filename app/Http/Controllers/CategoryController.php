@@ -68,7 +68,7 @@ class CategoryController extends Controller
 
     private function authorizeAdmin()
     {
-        if (auth()->user()?->role?->slug !== 'admin') {
+        if (auth()->user()?->primaryRole?->slug !== 'admin') {
             abort(403);
         }
     }

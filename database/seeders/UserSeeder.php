@@ -1,70 +1,78 @@
 <?php
-
 namespace Database\Seeders;
-
-use App\Models\RdcCenter;
-use App\Models\Role;
-use App\Models\User;
 use Illuminate\Database\Seeder;
+use App\Models\User;
+use App\Models\RdcCenter;
+use Faker\Factory as Faker;
 use Illuminate\Support\Facades\Hash;
 
 class UserSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        $adminRole = Role::query()->where('slug', 'admin')->firstOrFail();
-        $rdcRole = Role::query()->where('slug', 'rdc_staff')->firstOrFail();
-        $logRole = Role::query()->where('slug', 'logistics_staff')->firstOrFail();
-        $custRole = Role::query()->where('slug', 'customer')->firstOrFail();
+        $password = Hash::make('Password@123');
+        
+        // HQ Admin
+        $this->createUser('Admin User', 'admin@isdn.lk', $password, 'hq_admin', null);
+        $this->createUser('System Admin', 'sysadmin@isdn.lk', $password, 'hq_admin', null);
 
-        $rdcNorth = RdcCenter::query()->where('code', 'RDC-NORTH')->firstOrFail();
-        $rdcSouth = RdcCenter::query()->where('code', 'RDC-SOUTH')->firstOrFail();
+        // HQ Manager
+        for ($i = 1; $i <= 3; $i++) {
+            $this->createUser("HQ Manager {$i}", "hqmanager{$i}@isdn.lk", $password, 'hq_manager', null);
+        }
 
-        $users = [
-            [
-                'name' => 'Head Office Admin',
-                'email' => 'admin@isdn.test',
-                'phone' => '555-1000',
-                'role_id' => $adminRole->id,
-                'password' => Hash::make('password'),
-            ],
-            [
-                'name' => 'RDC North Staff',
-                'email' => 'rdc.north@isdn.test',
-                'phone' => '555-1100',
-                'role_id' => $rdcRole->id,
-                'rdc_center_id' => $rdcNorth->id,
-                'password' => Hash::make('password'),
-            ],
-            [
-                'name' => 'RDC South Staff',
-                'email' => 'rdc.south@isdn.test',
-                'phone' => '555-1200',
-                'role_id' => $rdcRole->id,
-                'rdc_center_id' => $rdcSouth->id,
-                'password' => Hash::make('password'),
-            ],
-            [
-                'name' => 'Logistics Driver',
-                'email' => 'logistics@isdn.test',
-                'phone' => '555-1300',
-                'role_id' => $logRole->id,
-                'password' => Hash::make('password'),
-            ],
-            [
-                'name' => 'Retail Customer',
-                'email' => 'customer@isdn.test',
-                'phone' => '555-1400',
-                'role_id' => $custRole->id,
-                'password' => Hash::make('password'),
-            ],
+        $provinces = [
+            'north' => 'ISDN North RDC',
+            'south' => 'ISDN South RDC',
+            'east' => 'ISDN East RDC',
+            'west' => 'ISDN West RDC',
+            'central' => 'ISDN Central RDC'
         ];
 
-        foreach ($users as $u) {
-            User::query()->updateOrCreate(['email' => $u['email']], $u);
+        foreach ($provinces as $province => $rdcName) {
+            $rdc = RdcCenter::where('name', $rdcName)->first();
+            if (!$rdc) continue;
+
+            $manager = $this->createUser("Manager ".ucfirst($province), "manager.{$province}@isdn.lk", $password, 'rdc_manager', $rdc->id);
+            // Update RDC manager_id
+            $rdc->manager_id = $manager->id;
+            $rdc->save();
+
+            for ($i = 1; $i <= 3; $i++) {
+                $this->createUser("Clerk {$i} ".ucfirst($province), "clerk{$i}.{$province}@isdn.lk", $password, 'rdc_clerk', $rdc->id);
+            }
+
+            for ($i = 1; $i <= 2; $i++) {
+                $this->createUser("Logistics {$i} ".ucfirst($province), "logistics{$i}.{$province}@isdn.lk", $password, 'logistics_officer', $rdc->id);
+            }
+
+            for ($i = 1; $i <= 5; $i++) {
+                $this->createUser("Driver {$i} ".ucfirst($province), "driver{$i}.{$province}@isdn.lk", $password, 'driver', $rdc->id);
+            }
         }
+
+        $faker = Faker::create('en_US');
+        for ($i = 1; $i <= 20; $i++) {
+            $this->createUser($faker->company . " Store", "customer{$i}@example.lk", $password, 'retail_customer', null);
+        }
+    }
+
+    private function createUser($name, $email, $password, $roleName, $rdcId)
+    {
+        $role = \Spatie\Permission\Models\Role::where('name', $roleName)->first();
+        $user = User::firstOrCreate(
+            ['email' => $email],
+            [
+                'name' => $name,
+                'password' => $password,
+                'rdc_center_id' => $rdcId,
+                'role_id' => $role ? $role->id : null,
+                'is_active' => true,
+            ]
+        );
+        if ($role) {
+            $user->assignRole($role);
+        }
+        return $user;
     }
 }

@@ -1,86 +1,92 @@
 <?php
-
 namespace Database\Seeders;
-
-use App\Models\Delivery;
-use App\Models\Inventory;
+use Illuminate\Database\Seeder;
 use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Payment;
-use App\Models\Product;
-use App\Models\RdcCenter;
 use App\Models\User;
-use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
+use App\Models\RdcCenter;
+use App\Models\Product;
+use Carbon\Carbon;
+use Faker\Factory as Faker;
 
 class OrderSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        $customer = User::query()->where('email', 'customer@isdn.test')->first();
-        $rdc = RdcCenter::query()->first();
-        if (! $customer || ! $rdc) {
-            return;
-        }
+        $faker = Faker::create('en_US');
+        $customers = User::whereHas('role', function($q){ $q->where('name', 'retail_customer'); })->get();
+        if ($customers->isEmpty()) return;
 
-        $products = Product::query()->take(2)->get();
-        if ($products->isEmpty()) {
-            return;
-        }
+        $rdcs = RdcCenter::all();
+        if ($rdcs->isEmpty()) return;
 
-        DB::transaction(function () use ($customer, $rdc, $products) {
-            $order = Order::query()->create([
+        $products = Product::all();
+        if ($products->isEmpty()) return;
+
+        $statuses = array_merge(
+            array_fill(0, 10, 'delivered'),
+            array_fill(0, 10, 'dispatched'),
+            array_fill(0, 10, 'processing'),
+            array_fill(0, 10, 'confirmed'),
+            array_fill(0, 5, 'pending'),
+            array_fill(0, 5, 'cancelled')
+        );
+
+        shuffle($statuses);
+
+        for ($i = 0; $i < 50; $i++) {
+            $customer = $customers->random();
+            $rdc = $rdcs->random();
+            $status = $statuses[$i];
+            $createdAt = Carbon::now()->subDays(rand(1, 60));
+
+            $order = Order::create([
+                'order_number' => 'ORD-' . $createdAt->format('Ymd') . '-' . sprintf('%06d', $i + 1),
                 'user_id' => $customer->id,
                 'rdc_center_id' => $rdc->id,
-                'order_number' => 'ORD-SEED-'.Str::upper(Str::random(8)),
-                'status' => 'Confirmed',
+                'status' => $status,
                 'total_amount' => 0,
+                'delivery_lat' => $rdc->latitude + (rand(-100, 100) / 10000),
+                'delivery_lng' => $rdc->longitude + (rand(-100, 100) / 10000),
             ]);
 
-            $total = 0;
-            foreach ($products as $product) {
-                $qty = 2;
-                $unit = (float) $product->effective_price;
-                $line = $unit * $qty;
-                $total += $line;
+            \DB::table('orders')->where('id', $order->id)->update([
+                'delivery_address' => $faker->address,
+                'created_at' => $createdAt,
+            ]);
 
-                OrderItem::query()->create([
+            $subtotal = 0;
+            $itemsCount = rand(2, 5);
+            for ($j = 0; $j < $itemsCount; $j++) {
+                $product = $products->random();
+                $qty = rand(1, 10);
+                $price = $product->price;
+                $lineTotal = $qty * $price;
+                $subtotal += $lineTotal;
+
+                OrderItem::create([
                     'order_id' => $order->id,
                     'product_id' => $product->id,
                     'quantity' => $qty,
-                    'unit_price' => $unit,
-                    'line_total' => $line,
+                    'unit_price' => $price,
+                    'line_total' => $lineTotal,
                 ]);
-
-                $inv = Inventory::query()
-                    ->where('rdc_center_id', $rdc->id)
-                    ->where('product_id', $product->id)
-                    ->first();
-                if ($inv) {
-                    $inv->update(['quantity' => max(0, $inv->quantity - $qty)]);
-                }
             }
 
-            $order->update(['total_amount' => $total]);
+            $order->total_amount = $subtotal;
+            $order->save();
+            \DB::table('orders')->where('id', $order->id)->update(['subtotal' => $subtotal, 'discount_amount' => 0]);
 
-            Payment::query()->create([
-                'order_id' => $order->id,
-                'amount' => $total,
-                'method' => 'placeholder',
-                'status' => 'Unpaid',
-                'reference' => 'PAY-SEED-'.Str::upper(Str::random(8)),
-            ]);
-
-            Delivery::query()->create([
-                'order_id' => $order->id,
-                'tracking_code' => 'TRK-SEED-'.Str::upper(Str::random(8)),
-                'status' => 'Scheduled',
-                'scheduled_at' => now()->addHours(6),
-            ]);
-        });
+            if ($status === 'delivered') {
+                Payment::create([
+                    'order_id' => $order->id,
+                    'amount' => $order->total_amount,
+                    'method' => $faker->randomElement(['cash', 'card', 'online_gateway']),
+                    'status' => 'Paid',
+                ]);
+                \DB::table('payments')->where('order_id', $order->id)->update(['paid_at' => (clone $createdAt)->addDays(2)]);
+            }
+        }
     }
 }

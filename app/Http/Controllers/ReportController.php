@@ -11,7 +11,7 @@ class ReportController extends Controller
 {
     public function index(Request $request)
     {
-        $role = auth()->user()?->role?->slug;
+        $role = auth()->user()?->primaryRole?->slug;
         if ($role !== 'admin') {
             abort(403, 'Unauthorized action.');
         }

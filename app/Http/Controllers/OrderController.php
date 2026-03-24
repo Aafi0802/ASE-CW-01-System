@@ -25,25 +25,33 @@ class OrderController extends Controller
     public function index(): View
     {
         $user = auth()->user();
-        $role = $user?->role?->slug;
+        $role = $user?->primaryRole?->slug;
 
         $query = Order::query()->with(['user', 'rdcCenter'])->latest();
 
-        if ($role === 'customer') {
+        if ($user->hasRole('retail_customer')) {
             $query->where('user_id', $user->id);
-        } elseif ($role === 'rdc_staff' && $user->rdc_center_id) {
+        } elseif ($user->hasAnyRole(['rdc_manager', 'rdc_clerk']) && $user->rdc_center_id) {
             $query->where('rdc_center_id', $user->rdc_center_id);
         }
 
         $orders = $query->paginate(15);
         
         $view = 'isdn.orders.index';
-        if ($role === 'customer') {
+        if ($user->hasRole('retail_customer')) {
             $view = 'isdn.customer.orders.index';
         }
 
         return view($view, compact('orders'));
     }
+
+    public function dashboard(): View
+    {
+        $user = auth()->user();
+        $recentOrders = $user->orders()->latest()->take(5)->get();
+        return view('isdn.customer.dashboard', compact('recentOrders'));
+    }
+
 
     /**
      * Show the form for creating a new resource.
@@ -112,7 +120,7 @@ class OrderController extends Controller
                 'user_id' => auth()->id(),
                 'rdc_center_id' => $rdcCenterId,
                 'order_number' => 'ORD-'.now()->format('Ymd-His').'-'.Str::upper(Str::random(6)),
-                'status' => 'Pending',
+                'status' => 'pending',
                 'total_amount' => 0,
                 'delivery_lat' => $data['delivery_lat'] ?? null,
                 'delivery_lng' => $data['delivery_lng'] ?? null,
@@ -138,7 +146,7 @@ class OrderController extends Controller
                 ]);
 
                 $inv = $inventories->get($product->id);
-                $inv->update(['quantity' => $inv->quantity - (int) $qty]);
+                $inv->update(['quantity_available' => $inv->quantity_available - (int) $qty]);
             }
 
             $order->update(['total_amount' => $total]);
@@ -158,11 +166,11 @@ class OrderController extends Controller
             Delivery::create([
                 'order_id' => $order->id,
                 'tracking_code' => 'TRK-'.Str::upper(Str::random(10)),
-                'status' => 'Scheduled',
+                'status' => 'scheduled',
                 'scheduled_at' => now()->addDay(),
-                'last_lat' => $driverLat,
-                'last_lng' => $driverLng,
-                'last_position_at' => now(),
+                'gps_lat' => $driverLat,
+                'gps_lng' => $driverLng,
+                'updated_gps_at' => now(),
             ]);
 
             \Mail::to($order->user->email)->send(new OrderPlacedMail($order));
@@ -178,10 +186,10 @@ class OrderController extends Controller
     {
         $this->authorizeView($order);
 
-        $order->load(['user', 'rdcCenter', 'items.product', 'delivery.driver', 'payment']);
+        $order->load(['user', 'rdcCenter', 'orderItems.product', 'delivery.driver', 'payment']);
         
         $view = 'isdn.orders.show';
-        if (auth()->user()?->role?->slug === 'customer') {
+        if (auth()->user()?->hasRole('retail_customer')) {
             $view = 'isdn.customer.orders.show';
         }
 
@@ -201,13 +209,13 @@ class OrderController extends Controller
      */
     public function update(Request $request, Order $order): RedirectResponse
     {
-        $role = auth()->user()?->role?->slug;
-        if (! in_array($role, ['admin', 'rdc_staff', 'logistics_staff'], true)) {
+        $user = auth()->user();
+        if (! $user?->hasAnyRole(['hq_admin', 'hq_manager', 'rdc_manager', 'rdc_clerk', 'logistics_staff'])) {
             abort(403);
         }
 
         $data = $request->validate([
-            'status' => ['required', 'in:Pending,Confirmed,Shipped,Delivered,Cancelled'],
+            'status' => ['required', 'in:pending,confirmed,dispatched,delivered,cancelled'],
         ]);
 
         $order->update(['status' => $data['status']]);
@@ -227,14 +235,14 @@ class OrderController extends Controller
     {
         $this->authorizeView($order);
 
-        $order->load(['user', 'rdcCenter', 'items.product', 'payment']);
+        $order->load(['user', 'rdcCenter', 'orderItems.product', 'payment']);
 
         return view('isdn.orders.invoice', compact('order'));
     }
 
     private function authorizeCustomer(): void
     {
-        if (auth()->user()?->role?->slug !== 'customer') {
+        if (auth()->user()?->hasRole('retail_customer') === false) {
             abort(403);
         }
     }
@@ -242,12 +250,12 @@ class OrderController extends Controller
     private function authorizeView(Order $order): void
     {
         $user = auth()->user();
-        $role = $user?->role?->slug;
+        $role = $user?->primaryRole?->slug;
 
-        if ($role === 'customer' && $order->user_id !== $user->id) {
+        if ($user->hasRole('retail_customer') && $order->user_id !== $user->id) {
             abort(403);
         }
-        if ($role === 'rdc_staff' && $user->rdc_center_id && $order->rdc_center_id !== $user->rdc_center_id) {
+        if ($user->hasAnyRole(['rdc_manager', 'rdc_clerk']) && $user->rdc_center_id && $order->rdc_center_id !== $user->rdc_center_id) {
             abort(403);
         }
     }

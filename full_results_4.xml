@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="D:\ASE\IslandLink\phpunit.xml" tests="161" assertions="355" errors="3" failures="0" skipped="0" time="8.083452">
+    <testsuite name="Unit" tests="64" assertions="105" errors="2" failures="0" skipped="0" time="2.589820">
+      <testsuite name="Tests\Unit\Events\BillingEventsTest" file="tests\Unit\Events\BillingEventsTest.php" tests="4" assertions="4" errors="0" failures="0" skipped="0" time="0.605361">
+        <testcase name="it InvoiceGenerated queues SendInvoiceToCustomer" file="tests\Unit\Events\BillingEventsTest.php::it InvoiceGenerated queues SendInvoiceToCustomer" class="Tests\Unit\Events\BillingEventsTest" classname="Tests.Unit.Events.BillingEventsTest" assertions="1" time="0.474227"/>
+        <testcase name="it PaymentRecorded queues SendPaymentReceivedNotification" file="tests\Unit\Events\BillingEventsTest.php::it PaymentRecorded queues SendPaymentReceivedNotification" class="Tests\Unit\Events\BillingEventsTest" classname="Tests.Unit.Events.BillingEventsTest" assertions="1" time="0.027655"/>
+        <testcase name="it SendPaymentReceivedNotification shows remaining balance on partial payment" file="tests\Unit\Events\BillingEventsTest.php::it SendPaymentReceivedNotification shows remaining balance on partial payment" class="Tests\Unit\Events\BillingEventsTest" classname="Tests.Unit.Events.BillingEventsTest" assertions="1" time="0.071655"/>
+        <testcase name="it SendPaymentReceivedNotification shows fully settled on complete payment" file="tests\Unit\Events\BillingEventsTest.php::it SendPaymentReceivedNotification shows fully settled on complete payment" class="Tests\Unit\Events\BillingEventsTest" classname="Tests.Unit.Events.BillingEventsTest" assertions="1" time="0.031825"/>
+      </testsuite>
+      <testsuite name="Tests\Unit\Events\InventoryEventsTest" file="tests\Unit\Events\InventoryEventsTest.php" tests="2" assertions="3" errors="0" failures="0" skipped="0" time="0.071398">
+        <testcase name="it LowStockDetected queues GenerateRestockNotice" file="tests\Unit\Events\InventoryEventsTest.php::it LowStockDetected queues GenerateRestockNotice" class="Tests\Unit\Events\InventoryEventsTest" classname="Tests.Unit.Events.InventoryEventsTest" assertions="1" time="0.034871"/>
+        <testcase name="it GenerateRestockNotice calls NotificationService::notifyLowStock" file="tests\Unit\Events\InventoryEventsTest.php::it GenerateRestockNotice calls NotificationService::notifyLowStock" class="Tests\Unit\Events\InventoryEventsTest" classname="Tests.Unit.Events.InventoryEventsTest" assertions="2" time="0.036526"/>
+      </testsuite>
+      <testsuite name="Tests\Unit\Events\OrderEventsTest" file="tests\Unit\Events\OrderEventsTest.php" tests="5" assertions="5" errors="0" failures="0" skipped="0" time="0.147677">
+        <testcase name="it OrderPlaced event carries the correct order" file="tests\Unit\Events\OrderEventsTest.php::it OrderPlaced event carries the correct order" class="Tests\Unit\Events\OrderEventsTest" classname="Tests.Unit.Events.OrderEventsTest" assertions="1" time="0.034313"/>
+        <testcase name="it dispatching OrderPlaced queues SendOrderConfirmationNotification" file="tests\Unit\Events\OrderEventsTest.php::it dispatching OrderPlaced queues SendOrderConfirmationNotification" class="Tests\Unit\Events\OrderEventsTest" classname="Tests.Unit.Events.OrderEventsTest" assertions="1" time="0.027143"/>
+        <testcase name="it dispatching OrderPlaced queues NotifyRdcStaffOfNewOrder" file="tests\Unit\Events\OrderEventsTest.php::it dispatching OrderPlaced queues NotifyRdcStaffOfNewOrder" class="Tests\Unit\Events\OrderEventsTest" classname="Tests.Unit.Events.OrderEventsTest" assertions="1" time="0.026445"/>
+        <testcase name="it dispatching OrderDelivered queues SendDeliveryConfirmationNotification" file="tests\Unit\Events\OrderEventsTest.php::it dispatching OrderDelivered queues SendDeliveryConfirmationNotification" class="Tests\Unit\Events\OrderEventsTest" classname="Tests.Unit.Events.OrderEventsTest" assertions="1" time="0.032886"/>
+        <testcase name="it dispatching OrderCancelled queues SendOrderCancelledNotification" file="tests\Unit\Events\OrderEventsTest.php::it dispatching OrderCancelled queues SendOrderCancelledNotification" class="Tests\Unit\Events\OrderEventsTest" classname="Tests.Unit.Events.OrderEventsTest" assertions="1" time="0.026888"/>
+      </testsuite>
+      <testsuite name="Tests\Unit\Events\StockTransferEventsTest" file="tests\Unit\Events\StockTransferEventsTest.php" tests="3" assertions="5" errors="0" failures="0" skipped="0" time="0.094163">
+        <testcase name="it StockTransferRequested queues NotifyRdcManagerOfTransferRequest" file="tests\Unit\Events\StockTransferEventsTest.php::it StockTransferRequested queues NotifyRdcManagerOfTransferRequest" class="Tests\Unit\Events\StockTransferEventsTest" classname="Tests.Unit.Events.StockTransferEventsTest" assertions="1" time="0.034546"/>
+        <testcase name="it StockTransferApproved queues NotifyTransferApprovedParties and UpdateTransitLog" file="tests\Unit\Events\StockTransferEventsTest.php::it StockTransferApproved queues NotifyTransferApprovedParties and UpdateTransitLog" class="Tests\Unit\Events\StockTransferEventsTest" classname="Tests.Unit.Events.StockTransferEventsTest" assertions="2" time="0.031316"/>
+        <testcase name="it StockTransferCompleted queues UpdateTransitLog and NotifyTransferCompleted" file="tests\Unit\Events\StockTransferEventsTest.php::it StockTransferCompleted queues UpdateTransitLog and NotifyTransferCompleted" class="Tests\Unit\Events\StockTransferEventsTest" classname="Tests.Unit.Events.StockTransferEventsTest" assertions="2" time="0.028302"/>
+      </testsuite>
+      <testsuite name="Tests\Unit\ExampleTest" file="Example (Tests\Unit\Example)" tests="1" assertions="1" errors="0" failures="0" skipped="0" time="0.003263">
+        <testcase name="That true is true" file="Example (Tests\Unit\Example)::That true is true" class="Tests\Unit\ExampleTest" classname="Tests.Unit.ExampleTest" assertions="1" time="0.003263"/>
+      </testsuite>
+      <testsuite name="Tests\Unit\Policies\DeliveryPolicyTest" file="Delivery Policy (Tests\Unit\Policies\DeliveryPolicy)" tests="2" assertions="0" errors="2" failures="0" skipped="0" time="0.067940">
+        <testcase name="Driver can update status of assigned delivery" file="Delivery Policy (Tests\Unit\Policies\DeliveryPolicy)::Driver can update status of assigned delivery" class="Tests\Unit\Policies\DeliveryPolicyTest" classname="Tests.Unit.Policies.DeliveryPolicyTest" assertions="0" time="0.035508">
+          <error type="Spatie\Permission\Exceptions\RoleDoesNotExist">Driver can update status of assigned deliverySpatie\Permission\Exceptions\RoleDoesNotExist: There is no role named `driver` for guard `web`.&#13;
+at vendor\spatie\laravel-permission\src\Exceptions\RoleDoesNotExist.php:11
+at vendor\spatie\laravel-permission\src\Models\Role.php:117
+at vendor\spatie\laravel-permission\src\Traits\HasRoles.php:399
+at vendor\spatie\laravel-permission\src\Traits\HasRoles.php:130
+at vendor\laravel\framework\src\Illuminate\Collections\Traits\EnumeratesValues.php:850
+at vendor\spatie\laravel-permission\src\Traits\HasRoles.php:125
+at vendor\spatie\laravel-permission\src\Traits\HasRoles.php:149
+at tests\Unit\Policies\DeliveryPolicyTest.php:25</error>
+        </testcase>
+        <testcase name="Driver cannot update unassigned delivery" file="Delivery Policy (Tests\Unit\Policies\DeliveryPolicy)::Driver cannot update unassigned delivery" class="Tests\Unit\Policies\DeliveryPolicyTest" classname="Tests.Unit.Policies.DeliveryPolicyTest" assertions="0" time="0.032432">
+          <error type="Spatie\Permission\Exceptions\RoleDoesNotExist">Driver cannot update unassigned deliverySpatie\Permission\Exceptions\RoleDoesNotExist: There is no role named `driver` for guard `web`.&#13;
+at vendor\spatie\laravel-permission\src\Exceptions\RoleDoesNotExist.php:11
+at vendor\spatie\laravel-permission\src\Models\Role.php:117
+at vendor\spatie\laravel-permission\src\Traits\HasRoles.php:399
+at vendor\spatie\laravel-permission\src\Traits\HasRoles.php:130
+at vendor\laravel\framework\src\Illuminate\Collections\Traits\EnumeratesValues.php:850
+at vendor\spatie\laravel-permission\src\Traits\HasRoles.php:125
+at vendor\spatie\laravel-permission\src\Traits\HasRoles.php:149
+at tests\Unit\Policies\DeliveryPolicyTest.php:37</error>
+        </testcase>
+      </testsuite>
+      <testsuite name="Tests\Unit\Policies\InventoryPolicyTest" file="Inventory Policy (Tests\Unit\Policies\InventoryPolicy)" tests="2" assertions="2" errors="0" failures="0" skipped="0" time="0.080028">
+        <testcase name="Rdc clerk can adjust inventory in their rdc" file="Inventory Policy (Tests\Unit\Policies\InventoryPolicy)::Rdc clerk can adjust inventory in their rdc" class="Tests\Unit\Policies\InventoryPolicyTest" classname="Tests.Unit.Policies.InventoryPolicyTest" assertions="1" time="0.042432"/>
+        <testcase name="Logistics officer cannot adjust inventory" file="Inventory Policy (Tests\Unit\Policies\InventoryPolicy)::Logistics officer cannot adjust inventory" class="Tests\Unit\Policies\InventoryPolicyTest" classname="Tests.Unit.Policies.InventoryPolicyTest" assertions="1" time="0.037596"/>
+      </testsuite>
+      <testsuite name="Tests\Unit\Policies\InvoicePolicyTest" file="Invoice Policy (Tests\Unit\Policies\InvoicePolicy)" tests="2" assertions="2" errors="0" failures="0" skipped="0" time="0.059724">
+        <testcase name="Customer can view own invoice" file="Invoice Policy (Tests\Unit\Policies\InvoicePolicy)::Customer can view own invoice" class="Tests\Unit\Policies\InvoicePolicyTest" classname="Tests.Unit.Policies.InvoicePolicyTest" assertions="1" time="0.030949"/>
+        <testcase name="Customer cannot view others invoice" file="Invoice Policy (Tests\Unit\Policies\InvoicePolicy)::Customer cannot view others invoice" class="Tests\Unit\Policies\InvoicePolicyTest" classname="Tests.Unit.Policies.InvoicePolicyTest" assertions="1" time="0.028775"/>
+      </testsuite>
+      <testsuite name="Tests\Unit\Policies\OrderPolicyTest" file="Order Policy (Tests\Unit\Policies\OrderPolicy)" tests="4" assertions="4" errors="0" failures="0" skipped="0" time="0.125995">
+        <testcase name="Customer can view own order" file="Order Policy (Tests\Unit\Policies\OrderPolicy)::Customer can view own order" class="Tests\Unit\Policies\OrderPolicyTest" classname="Tests.Unit.Policies.OrderPolicyTest" assertions="1" time="0.031647"/>
+        <testcase name="Customer cannot view others order" file="Order Policy (Tests\Unit\Policies\OrderPolicy)::Customer cannot view others order" class="Tests\Unit\Policies\OrderPolicyTest" classname="Tests.Unit.Policies.OrderPolicyTest" assertions="1" time="0.029996"/>
+        <testcase name="Rdc staff can view order in their rdc" file="Order Policy (Tests\Unit\Policies\OrderPolicy)::Rdc staff can view order in their rdc" class="Tests\Unit\Policies\OrderPolicyTest" classname="Tests.Unit.Policies.OrderPolicyTest" assertions="1" time="0.037181"/>
+        <testcase name="Rdc staff cannot view order in different rdc" file="Order Policy (Tests\Unit\Policies\OrderPolicy)::Rdc staff cannot view order in different rdc" class="Tests\Unit\Policies\OrderPolicyTest" classname="Tests.Unit.Policies.OrderPolicyTest" assertions="1" time="0.027171"/>
+      </testsuite>
+      <testsuite name="Tests\Unit\Policies\ProductPolicyTest" file="Product Policy (Tests\Unit\Policies\ProductPolicy)" tests="3" assertions="3" errors="0" failures="0" skipped="0" time="0.085126">
+        <testcase name="Hq admin can delete product" file="Product Policy (Tests\Unit\Policies\ProductPolicy)::Hq admin can delete product" class="Tests\Unit\Policies\ProductPolicyTest" classname="Tests.Unit.Policies.ProductPolicyTest" assertions="1" time="0.030673"/>
+        <testcase name="Hq manager cannot delete product" file="Product Policy (Tests\Unit\Policies\ProductPolicy)::Hq manager cannot delete product" class="Tests\Unit\Policies\ProductPolicyTest" classname="Tests.Unit.Policies.ProductPolicyTest" assertions="1" time="0.027721"/>
+        <testcase name="Rdc clerk cannot create product" file="Product Policy (Tests\Unit\Policies\ProductPolicy)::Rdc clerk cannot create product" class="Tests\Unit\Policies\ProductPolicyTest" classname="Tests.Unit.Policies.ProductPolicyTest" assertions="1" time="0.026732"/>
+      </testsuite>
+      <testsuite name="Tests\Unit\Policies\ReturnRequestPolicyTest" file="Return Request Policy (Tests\Unit\Policies\ReturnRequestPolicy)" tests="3" assertions="3" errors="0" failures="0" skipped="0" time="0.097546">
+        <testcase name="Customer can view own return request" file="Return Request Policy (Tests\Unit\Policies\ReturnRequestPolicy)::Customer can view own return request" class="Tests\Unit\Policies\ReturnRequestPolicyTest" classname="Tests.Unit.Policies.ReturnRequestPolicyTest" assertions="1" time="0.037419"/>
+        <testcase name="Customer cannot view others return request" file="Return Request Policy (Tests\Unit\Policies\ReturnRequestPolicy)::Customer cannot view others return request" class="Tests\Unit\Policies\ReturnRequestPolicyTest" classname="Tests.Unit.Policies.ReturnRequestPolicyTest" assertions="1" time="0.030491"/>
+        <testcase name="Rdc manager can review return for order in their rdc" file="Return Request Policy (Tests\Unit\Policies\ReturnRequestPolicy)::Rdc manager can review return for order in their rdc" class="Tests\Unit\Policies\ReturnRequestPolicyTest" classname="Tests.Unit.Policies.ReturnRequestPolicyTest" assertions="1" time="0.029635"/>
+      </testsuite>
+      <testsuite name="Tests\Unit\Policies\StockTransferPolicyTest" file="Stock Transfer Policy (Tests\Unit\Policies\StockTransferPolicy)" tests="5" assertions="5" errors="0" failures="0" skipped="0" time="0.158568">
+        <testcase name="Rdc manager can approve outbound transfer" file="Stock Transfer Policy (Tests\Unit\Policies\StockTransferPolicy)::Rdc manager can approve outbound transfer" class="Tests\Unit\Policies\StockTransferPolicyTest" classname="Tests.Unit.Policies.StockTransferPolicyTest" assertions="1" time="0.033199"/>
+        <testcase name="Rdc manager cannot approve inbound transfer" file="Stock Transfer Policy (Tests\Unit\Policies\StockTransferPolicy)::Rdc manager cannot approve inbound transfer" class="Tests\Unit\Policies\StockTransferPolicyTest" classname="Tests.Unit.Policies.StockTransferPolicyTest" assertions="1" time="0.031543"/>
+        <testcase name="Logistics officer can create transfer" file="Stock Transfer Policy (Tests\Unit\Policies\StockTransferPolicy)::Logistics officer can create transfer" class="Tests\Unit\Policies\StockTransferPolicyTest" classname="Tests.Unit.Policies.StockTransferPolicyTest" assertions="1" time="0.028239"/>
+        <testcase name="Rdc clerk cannot create transfer" file="Stock Transfer Policy (Tests\Unit\Policies\StockTransferPolicy)::Rdc clerk cannot create transfer" class="Tests\Unit\Policies\StockTransferPolicyTest" classname="Tests.Unit.Policies.StockTransferPolicyTest" assertions="1" time="0.032822"/>
+        <testcase name="Rdc clerk can receive inbound transfer" file="Stock Transfer Policy (Tests\Unit\Policies\StockTransferPolicy)::Rdc clerk can receive inbound transfer" class="Tests\Unit\Policies\StockTransferPolicyTest" classname="Tests.Unit.Policies.StockTransferPolicyTest" assertions="1" time="0.032765"/>
+      </testsuite>
+      <testsuite name="Tests\Unit\Policies\UserPolicyTest" file="User Policy (Tests\Unit\Policies\UserPolicy)" tests="2" assertions="2" errors="0" failures="0" skipped="0" time="0.069092">
+        <testcase name="Hq admin can delete other user" file="User Policy (Tests\Unit\Policies\UserPolicy)::Hq admin can delete other user" class="Tests\Unit\Policies\UserPolicyTest" classname="Tests.Unit.Policies.UserPolicyTest" assertions="1" time="0.043344"/>
+        <testcase name="Hq admin cannot delete self" file="User Policy (Tests\Unit\Policies\UserPolicy)::Hq admin cannot delete self" class="Tests\Unit\Policies\UserPolicyTest" classname="Tests.Unit.Policies.UserPolicyTest" assertions="1" time="0.025749"/>
+      </testsuite>
+      <testsuite name="Tests\Unit\Services\DeliveryServiceTest" file="tests\Unit\Services\DeliveryServiceTest.php" tests="3" assertions="9" errors="0" failures="0" skipped="0" time="0.108788">
+        <testcase name="it creates a delivery route with stops" file="tests\Unit\Services\DeliveryServiceTest.php::it creates a delivery route with stops" class="Tests\Unit\Services\DeliveryServiceTest" classname="Tests.Unit.Services.DeliveryServiceTest" assertions="4" time="0.046948"/>
+        <testcase name="it updates delivery status to delivered and fires event" file="tests\Unit\Services\DeliveryServiceTest.php::it updates delivery status to delivered and fires event" class="Tests\Unit\Services\DeliveryServiceTest" classname="Tests.Unit.Services.DeliveryServiceTest" assertions="3" time="0.031831"/>
+        <testcase name="it updates GPS coordinates on a delivery" file="tests\Unit\Services\DeliveryServiceTest.php::it updates GPS coordinates on a delivery" class="Tests\Unit\Services\DeliveryServiceTest" classname="Tests.Unit.Services.DeliveryServiceTest" assertions="2" time="0.030009"/>
+      </testsuite>
+      <testsuite name="Tests\Unit\Services\InventoryServiceTest" file="tests\Unit\Services\InventoryServiceTest.php" tests="4" assertions="8" errors="0" failures="0" skipped="0" time="0.119407">
+        <testcase name="it reserves stock and decrements quantity_available" file="tests\Unit\Services\InventoryServiceTest.php::it reserves stock and decrements quantity_available" class="Tests\Unit\Services\InventoryServiceTest" classname="Tests.Unit.Services.InventoryServiceTest" assertions="2" time="0.033216"/>
+        <testcase name="it throws when reserving more than available" file="tests\Unit\Services\InventoryServiceTest.php::it throws when reserving more than available" class="Tests\Unit\Services\InventoryServiceTest" classname="Tests.Unit.Services.InventoryServiceTest" assertions="1" time="0.028793"/>
+        <testcase name="it commits stock and records inventory movement" file="tests\Unit\Services\InventoryServiceTest.php::it commits stock and records inventory movement" class="Tests\Unit\Services\InventoryServiceTest" classname="Tests.Unit.Services.InventoryServiceTest" assertions="3" time="0.029622"/>
+        <testcase name="it returns low stock alerts correctly" file="tests\Unit\Services\InventoryServiceTest.php::it returns low stock alerts correctly" class="Tests\Unit\Services\InventoryServiceTest" classname="Tests.Unit.Services.InventoryServiceTest" assertions="2" time="0.027775"/>
+      </testsuite>
+      <testsuite name="Tests\Unit\Services\InvoiceServiceTest" file="tests\Unit\Services\InvoiceServiceTest.php" tests="3" assertions="7" errors="0" failures="0" skipped="0" time="0.112019">
+        <testcase name="it generates an invoice for an order" file="tests\Unit\Services\InvoiceServiceTest.php::it generates an invoice for an order" class="Tests\Unit\Services\InvoiceServiceTest" classname="Tests.Unit.Services.InvoiceServiceTest" assertions="4" time="0.049269"/>
+        <testcase name="it marks an invoice as paid" file="tests\Unit\Services\InvoiceServiceTest.php::it marks an invoice as paid" class="Tests\Unit\Services\InvoiceServiceTest" classname="Tests.Unit.Services.InvoiceServiceTest" assertions="2" time="0.031769"/>
+        <testcase name="it returns overdue invoices" file="tests\Unit\Services\InvoiceServiceTest.php::it returns overdue invoices" class="Tests\Unit\Services\InvoiceServiceTest" classname="Tests.Unit.Services.InvoiceServiceTest" assertions="1" time="0.030981"/>
+      </testsuite>
+      <testsuite name="Tests\Unit\Services\NotificationServiceTest" file="tests\Unit\Services\NotificationServiceTest.php" tests="2" assertions="7" errors="0" failures="0" skipped="0" time="0.058259">
+        <testcase name="it sends a generic notification to a user" file="tests\Unit\Services\NotificationServiceTest.php::it sends a generic notification to a user" class="Tests\Unit\Services\NotificationServiceTest" classname="Tests.Unit.Services.NotificationServiceTest" assertions="4" time="0.028484"/>
+        <testcase name="it alerts RDC staff for low stock" file="tests\Unit\Services\NotificationServiceTest.php::it alerts RDC staff for low stock" class="Tests\Unit\Services\NotificationServiceTest" classname="Tests.Unit.Services.NotificationServiceTest" assertions="3" time="0.029774"/>
+      </testsuite>
+      <testsuite name="Tests\Unit\Services\OrderServiceTest" file="tests\Unit\Services\OrderServiceTest.php" tests="4" assertions="9" errors="0" failures="0" skipped="0" time="0.140811">
+        <testcase name="it places an order and reserves stock" file="tests\Unit\Services\OrderServiceTest.php::it places an order and reserves stock" class="Tests\Unit\Services\OrderServiceTest" classname="Tests.Unit.Services.OrderServiceTest" assertions="4" time="0.033902"/>
+        <testcase name="it throws InsufficientStockException when stock is unavailable" file="tests\Unit\Services\OrderServiceTest.php::it throws InsufficientStockException when stock is unavailable" class="Tests\Unit\Services\OrderServiceTest" classname="Tests.Unit.Services.OrderServiceTest" assertions="1" time="0.027236"/>
+        <testcase name="it cancels a pending order and releases reserved stock" file="tests\Unit\Services\OrderServiceTest.php::it cancels a pending order and releases reserved stock" class="Tests\Unit\Services\OrderServiceTest" classname="Tests.Unit.Services.OrderServiceTest" assertions="3" time="0.030415"/>
+        <testcase name="it generates correct order_number format" file="tests\Unit\Services\OrderServiceTest.php::it generates correct order_number format" class="Tests\Unit\Services\OrderServiceTest" classname="Tests.Unit.Services.OrderServiceTest" assertions="1" time="0.049258"/>
+      </testsuite>
+      <testsuite name="Tests\Unit\Services\PaymentServiceTest" file="tests\Unit\Services\PaymentServiceTest.php" tests="2" assertions="5" errors="0" failures="0" skipped="0" time="0.063831">
+        <testcase name="it records a payment and marks invoice as paid when fully settled" file="tests\Unit\Services\PaymentServiceTest.php::it records a payment and marks invoice as paid when fully settled" class="Tests\Unit\Services\PaymentServiceTest" classname="Tests.Unit.Services.PaymentServiceTest" assertions="3" time="0.035060"/>
+        <testcase name="it does not mark invoice paid on partial payment" file="tests\Unit\Services\PaymentServiceTest.php::it does not mark invoice paid on partial payment" class="Tests\Unit\Services\PaymentServiceTest" classname="Tests.Unit.Services.PaymentServiceTest" assertions="2" time="0.028771"/>
+      </testsuite>
+      <testsuite name="Tests\Unit\Services\ReportServiceTest" file="tests\Unit\Services\ReportServiceTest.php" tests="2" assertions="4" errors="0" failures="0" skipped="0" time="0.066822">
+        <testcase name="it calculates sales summary for an RDC" file="tests\Unit\Services\ReportServiceTest.php::it calculates sales summary for an RDC" class="Tests\Unit\Services\ReportServiceTest" classname="Tests.Unit.Services.ReportServiceTest" assertions="2" time="0.038270"/>
+        <testcase name="it returns inventory summary" file="tests\Unit\Services\ReportServiceTest.php::it returns inventory summary" class="Tests\Unit\Services\ReportServiceTest" classname="Tests.Unit.Services.ReportServiceTest" assertions="2" time="0.028552"/>
+      </testsuite>
+      <testsuite name="Tests\Unit\Services\ReturnServiceTest" file="tests\Unit\Services\ReturnServiceTest.php" tests="2" assertions="7" errors="0" failures="0" skipped="0" time="0.083684">
+        <testcase name="it submits a return request with multiple items" file="tests\Unit\Services\ReturnServiceTest.php::it submits a return request with multiple items" class="Tests\Unit\Services\ReturnServiceTest" classname="Tests.Unit.Services.ReturnServiceTest" assertions="3" time="0.042608"/>
+        <testcase name="it approves a return and restocks inventory if condition is good" file="tests\Unit\Services\ReturnServiceTest.php::it approves a return and restocks inventory if condition is good" class="Tests\Unit\Services\ReturnServiceTest" classname="Tests.Unit.Services.ReturnServiceTest" assertions="4" time="0.041075"/>
+      </testsuite>
+      <testsuite name="Tests\Unit\Services\StockTransferServiceTest" file="tests\Unit\Services\StockTransferServiceTest.php" tests="4" assertions="10" errors="0" failures="0" skipped="0" time="0.170319">
+        <testcase name="it creates a transfer request with items" file="tests\Unit\Services\StockTransferServiceTest.php::it creates a transfer request with items" class="Tests\Unit\Services\StockTransferServiceTest" classname="Tests.Unit.Services.StockTransferServiceTest" assertions="4" time="0.035175"/>
+        <testcase name="it approves a transfer and validates source stock" file="tests\Unit\Services\StockTransferServiceTest.php::it approves a transfer and validates source stock" class="Tests\Unit\Services\StockTransferServiceTest" classname="Tests.Unit.Services.StockTransferServiceTest" assertions="1" time="0.050175"/>
+        <testcase name="it dispatches transfer and commits stock from source RDC" file="tests\Unit\Services\StockTransferServiceTest.php::it dispatches transfer and commits stock from source RDC" class="Tests\Unit\Services\StockTransferServiceTest" classname="Tests.Unit.Services.StockTransferServiceTest" assertions="2" time="0.034357"/>
+        <testcase name="it receives transfer and adds stock to destination RDC" file="tests\Unit\Services\StockTransferServiceTest.php::it receives transfer and adds stock to destination RDC" class="Tests\Unit\Services\StockTransferServiceTest" classname="Tests.Unit.Services.StockTransferServiceTest" assertions="3" time="0.050612"/>
+      </testsuite>
+    </testsuite>
+    <testsuite name="Feature" tests="97" assertions="250" errors="1" failures="0" skipped="0" time="5.493632">
+      <testsuite name="Tests\Feature\Api\ApiContractTest" file="tests\Feature\Api\ApiContractTest.php" tests="6" assertions="43" errors="0" failures="0" skipped="0" time="0.520673">
+        <testcase name="it product index response has correct structure" file="tests\Feature\Api\ApiContractTest.php::it product index response has correct structure" class="Tests\Feature\Api\ApiContractTest" classname="Tests.Feature.Api.ApiContractTest" assertions="11" time="0.064206"/>
+        <testcase name="it order show response has correct structure" file="tests\Feature\Api\ApiContractTest.php::it order show response has correct structure" class="Tests\Feature\Api\ApiContractTest" classname="Tests.Feature.Api.ApiContractTest" assertions="9" time="0.043763"/>
+        <testcase name="it notification index response has correct structure" file="tests\Feature\Api\ApiContractTest.php::it notification index response has correct structure" class="Tests\Feature\Api\ApiContractTest" classname="Tests.Feature.Api.ApiContractTest" assertions="11" time="0.037490"/>
+        <testcase name="it unread notifications response includes unread_count meta" file="tests\Feature\Api\ApiContractTest.php::it unread notifications response includes unread_count meta" class="Tests\Feature\Api\ApiContractTest" classname="Tests.Feature.Api.ApiContractTest" assertions="4" time="0.036710"/>
+        <testcase name="it error responses have consistent structure" file="tests\Feature\Api\ApiContractTest.php::it error responses have consistent structure" class="Tests\Feature\Api\ApiContractTest" classname="Tests.Feature.Api.ApiContractTest" assertions="5" time="0.040668"/>
+        <testcase name="it invoice download returns PDF content type" file="tests\Feature\Api\ApiContractTest.php::it invoice download returns PDF content type" class="Tests\Feature\Api\ApiContractTest" classname="Tests.Feature.Api.ApiContractTest" assertions="3" time="0.297836"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\Api\DriverApiTest" file="tests\Feature\Api\DriverApiTest.php" tests="5" assertions="8" errors="0" failures="0" skipped="0" time="0.199455">
+        <testcase name="it driver can view their delivery schedule" file="tests\Feature\Api\DriverApiTest.php::it driver can view their delivery schedule" class="Tests\Feature\Api\DriverApiTest" classname="Tests.Feature.Api.DriverApiTest" assertions="2" time="0.051595"/>
+        <testcase name="it driver can update delivery status to delivered" file="tests\Feature\Api\DriverApiTest.php::it driver can update delivery status to delivered" class="Tests\Feature\Api\DriverApiTest" classname="Tests.Feature.Api.DriverApiTest" assertions="2" time="0.047265"/>
+        <testcase name="it driver can update GPS coordinates" file="tests\Feature\Api\DriverApiTest.php::it driver can update GPS coordinates" class="Tests\Feature\Api\DriverApiTest" classname="Tests.Feature.Api.DriverApiTest" assertions="2" time="0.034785"/>
+        <testcase name="it driver cannot access customer order routes" file="tests\Feature\Api\DriverApiTest.php::it driver cannot access customer order routes" class="Tests\Feature\Api\DriverApiTest" classname="Tests.Feature.Api.DriverApiTest" assertions="1" time="0.029525"/>
+        <testcase name="it customer cannot access driver routes" file="tests\Feature\Api\DriverApiTest.php::it customer cannot access driver routes" class="Tests\Feature\Api\DriverApiTest" classname="Tests.Feature.Api.DriverApiTest" assertions="1" time="0.036285"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\Api\InvoiceApiTest" file="tests\Feature\Api\InvoiceApiTest.php" tests="3" assertions="7" errors="0" failures="0" skipped="0" time="0.322197">
+        <testcase name="it customer can view their invoices" file="tests\Feature\Api\InvoiceApiTest.php::it customer can view their invoices" class="Tests\Feature\Api\InvoiceApiTest" classname="Tests.Feature.Api.InvoiceApiTest" assertions="2" time="0.037948"/>
+        <testcase name="it customer can download invoice as PDF" file="tests\Feature\Api\InvoiceApiTest.php::it customer can download invoice as PDF" class="Tests\Feature\Api\InvoiceApiTest" classname="Tests.Feature.Api.InvoiceApiTest" assertions="3" time="0.241352"/>
+        <testcase name="it customer can make a payment against an invoice" file="tests\Feature\Api\InvoiceApiTest.php::it customer can make a payment against an invoice" class="Tests\Feature\Api\InvoiceApiTest" classname="Tests.Feature.Api.InvoiceApiTest" assertions="2" time="0.042897"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\Api\NotificationApiTest" file="tests\Feature\Api\NotificationApiTest.php" tests="4" assertions="9" errors="0" failures="0" skipped="0" time="0.114748">
+        <testcase name="it returns all notifications for authenticated user" file="tests\Feature\Api\NotificationApiTest.php::it returns all notifications for authenticated user" class="Tests\Feature\Api\NotificationApiTest" classname="Tests.Feature.Api.NotificationApiTest" assertions="2" time="0.032325"/>
+        <testcase name="it returns only unread notifications with count" file="tests\Feature\Api\NotificationApiTest.php::it returns only unread notifications with count" class="Tests\Feature\Api\NotificationApiTest" classname="Tests.Feature.Api.NotificationApiTest" assertions="3" time="0.028104"/>
+        <testcase name="it marks a single notification as read" file="tests\Feature\Api\NotificationApiTest.php::it marks a single notification as read" class="Tests\Feature\Api\NotificationApiTest" classname="Tests.Feature.Api.NotificationApiTest" assertions="2" time="0.027766"/>
+        <testcase name="it marks all notifications as read" file="tests\Feature\Api\NotificationApiTest.php::it marks all notifications as read" class="Tests\Feature\Api\NotificationApiTest" classname="Tests.Feature.Api.NotificationApiTest" assertions="2" time="0.026553"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\Api\OrderApiTest" file="tests\Feature\Api\OrderApiTest.php" tests="6" assertions="10" errors="0" failures="0" skipped="0" time="0.253929">
+        <testcase name="it customer can place a valid order" file="tests\Feature\Api\OrderApiTest.php::it customer can place a valid order" class="Tests\Feature\Api\OrderApiTest" classname="Tests.Feature.Api.OrderApiTest" assertions="2" time="0.069447"/>
+        <testcase name="it returns 422 when stock is insufficient" file="tests\Feature\Api\OrderApiTest.php::it returns 422 when stock is insufficient" class="Tests\Feature\Api\OrderApiTest" classname="Tests.Feature.Api.OrderApiTest" assertions="2" time="0.034437"/>
+        <testcase name="it customer can view their own orders" file="tests\Feature\Api\OrderApiTest.php::it customer can view their own orders" class="Tests\Feature\Api\OrderApiTest" classname="Tests.Feature.Api.OrderApiTest" assertions="2" time="0.034466"/>
+        <testcase name="it customer cannot view another customers order" file="tests\Feature\Api\OrderApiTest.php::it customer cannot view another customers order" class="Tests\Feature\Api\OrderApiTest" classname="Tests.Feature.Api.OrderApiTest" assertions="1" time="0.038779"/>
+        <testcase name="it customer can cancel a pending order" file="tests\Feature\Api\OrderApiTest.php::it customer can cancel a pending order" class="Tests\Feature\Api\OrderApiTest" classname="Tests.Feature.Api.OrderApiTest" assertions="2" time="0.044415"/>
+        <testcase name="it returns 403 when cancelling a delivered order" file="tests\Feature\Api\OrderApiTest.php::it returns 403 when cancelling a delivered order" class="Tests\Feature\Api\OrderApiTest" classname="Tests.Feature.Api.OrderApiTest" assertions="1" time="0.032386"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\Api\ProductApiTest" file="tests\Feature\Api\ProductApiTest.php" tests="5" assertions="14" errors="0" failures="0" skipped="0" time="0.188762">
+        <testcase name="it returns paginated product list for authenticated customer" file="tests\Feature\Api\ProductApiTest.php::it returns paginated product list for authenticated customer" class="Tests\Feature\Api\ProductApiTest" classname="Tests.Feature.Api.ProductApiTest" assertions="5" time="0.053630"/>
+        <testcase name="it filters products by category" file="tests\Feature\Api\ProductApiTest.php::it filters products by category" class="Tests\Feature\Api\ProductApiTest" classname="Tests.Feature.Api.ProductApiTest" assertions="2" time="0.034403"/>
+        <testcase name="it filters products by search term" file="tests\Feature\Api\ProductApiTest.php::it filters products by search term" class="Tests\Feature\Api\ProductApiTest" classname="Tests.Feature.Api.ProductApiTest" assertions="3" time="0.032903"/>
+        <testcase name="it returns single product with stock level" file="tests\Feature\Api\ProductApiTest.php::it returns single product with stock level" class="Tests\Feature\Api\ProductApiTest" classname="Tests.Feature.Api.ProductApiTest" assertions="3" time="0.035938"/>
+        <testcase name="it returns 404 for non-existent product" file="tests\Feature\Api\ProductApiTest.php::it returns 404 for non-existent product" class="Tests\Feature\Api\ProductApiTest" classname="Tests.Feature.Api.ProductApiTest" assertions="1" time="0.031888"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\Api\ReturnApiTest" file="tests\Feature\Api\ReturnApiTest.php" tests="3" assertions="6" errors="0" failures="0" skipped="0" time="0.134660">
+        <testcase name="it customer can submit a return for a delivered order" file="tests\Feature\Api\ReturnApiTest.php::it customer can submit a return for a delivered order" class="Tests\Feature\Api\ReturnApiTest" classname="Tests.Feature.Api.ReturnApiTest" assertions="2" time="0.055766"/>
+        <testcase name="it returns 422 when return window has expired" file="tests\Feature\Api\ReturnApiTest.php::it returns 422 when return window has expired" class="Tests\Feature\Api\ReturnApiTest" classname="Tests.Feature.Api.ReturnApiTest" assertions="2" time="0.043388"/>
+        <testcase name="it customer can view their return requests" file="tests\Feature\Api\ReturnApiTest.php::it customer can view their return requests" class="Tests\Feature\Api\ReturnApiTest" classname="Tests.Feature.Api.ReturnApiTest" assertions="2" time="0.035506"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\Auth\ApiAuthTest" file="tests\Feature\Auth\ApiAuthTest.php" tests="5" assertions="12" errors="0" failures="0" skipped="0" time="0.180574">
+        <testcase name="it registers a new retail customer via API" file="tests\Feature\Auth\ApiAuthTest.php::it registers a new retail customer via API" class="Tests\Feature\Auth\ApiAuthTest" classname="Tests.Feature.Auth.ApiAuthTest" assertions="3" time="0.035842"/>
+        <testcase name="it logs in a retail customer via API" file="tests\Feature\Auth\ApiAuthTest.php::it logs in a retail customer via API" class="Tests\Feature\Auth\ApiAuthTest" classname="Tests.Feature.Auth.ApiAuthTest" assertions="3" time="0.031922"/>
+        <testcase name="it blocks a staff user from API login" file="tests\Feature\Auth\ApiAuthTest.php::it blocks a staff user from API login" class="Tests\Feature\Auth\ApiAuthTest" classname="Tests.Feature.Auth.ApiAuthTest" assertions="1" time="0.036045"/>
+        <testcase name="it returns authenticated user on /api/auth/me" file="tests\Feature\Auth\ApiAuthTest.php::it returns authenticated user on /api/auth/me" class="Tests\Feature\Auth\ApiAuthTest" classname="Tests.Feature.Auth.ApiAuthTest" assertions="3" time="0.041729"/>
+        <testcase name="it logs out via API and invalidates token" file="tests\Feature\Auth\ApiAuthTest.php::it logs out via API and invalidates token" class="Tests\Feature\Auth\ApiAuthTest" classname="Tests.Feature.Auth.ApiAuthTest" assertions="2" time="0.035036"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\Auth\AuthenticationTest" file="Authentication (Tests\Feature\Auth\Authentication)" tests="4" assertions="8" errors="0" failures="0" skipped="0" time="0.327577">
+        <testcase name="Login screen can be rendered" file="Authentication (Tests\Feature\Auth\Authentication)::Login screen can be rendered" class="Tests\Feature\Auth\AuthenticationTest" classname="Tests.Feature.Auth.AuthenticationTest" assertions="1" time="0.040445"/>
+        <testcase name="Users can authenticate using the login screen" file="Authentication (Tests\Feature\Auth\Authentication)::Users can authenticate using the login screen" class="Tests\Feature\Auth\AuthenticationTest" classname="Tests.Feature.Auth.AuthenticationTest" assertions="3" time="0.030674"/>
+        <testcase name="Users can not authenticate with invalid password" file="Authentication (Tests\Feature\Auth\Authentication)::Users can not authenticate with invalid password" class="Tests\Feature\Auth\AuthenticationTest" classname="Tests.Feature.Auth.AuthenticationTest" assertions="1" time="0.227385"/>
+        <testcase name="Users can logout" file="Authentication (Tests\Feature\Auth\Authentication)::Users can logout" class="Tests\Feature\Auth\AuthenticationTest" classname="Tests.Feature.Auth.AuthenticationTest" assertions="3" time="0.029074"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\Auth\EmailVerificationTest" file="Email Verification (Tests\Feature\Auth\EmailVerification)" tests="3" assertions="6" errors="0" failures="0" skipped="0" time="0.112671">
+        <testcase name="Email verification screen can be rendered" file="Email Verification (Tests\Feature\Auth\EmailVerification)::Email verification screen can be rendered" class="Tests\Feature\Auth\EmailVerificationTest" classname="Tests.Feature.Auth.EmailVerificationTest" assertions="1" time="0.041719"/>
+        <testcase name="Email can be verified" file="Email Verification (Tests\Feature\Auth\EmailVerification)::Email can be verified" class="Tests\Feature\Auth\EmailVerificationTest" classname="Tests.Feature.Auth.EmailVerificationTest" assertions="4" time="0.031617"/>
+        <testcase name="Email is not verified with invalid hash" file="Email Verification (Tests\Feature\Auth\EmailVerification)::Email is not verified with invalid hash" class="Tests\Feature\Auth\EmailVerificationTest" classname="Tests.Feature.Auth.EmailVerificationTest" assertions="1" time="0.039335"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\Auth\PasswordConfirmationTest" file="Password Confirmation (Tests\Feature\Auth\PasswordConfirmation)" tests="3" assertions="4" errors="0" failures="0" skipped="0" time="0.306830">
+        <testcase name="Confirm password screen can be rendered" file="Password Confirmation (Tests\Feature\Auth\PasswordConfirmation)::Confirm password screen can be rendered" class="Tests\Feature\Auth\PasswordConfirmationTest" classname="Tests.Feature.Auth.PasswordConfirmationTest" assertions="1" time="0.044762"/>
+        <testcase name="Password can be confirmed" file="Password Confirmation (Tests\Feature\Auth\PasswordConfirmation)::Password can be confirmed" class="Tests\Feature\Auth\PasswordConfirmationTest" classname="Tests.Feature.Auth.PasswordConfirmationTest" assertions="2" time="0.031575"/>
+        <testcase name="Password is not confirmed with invalid password" file="Password Confirmation (Tests\Feature\Auth\PasswordConfirmation)::Password is not confirmed with invalid password" class="Tests\Feature\Auth\PasswordConfirmationTest" classname="Tests.Feature.Auth.PasswordConfirmationTest" assertions="1" time="0.230493"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\Auth\PasswordResetTest" file="Password Reset (Tests\Feature\Auth\PasswordReset)" tests="4" assertions="8" errors="0" failures="0" skipped="0" time="0.764244">
+        <testcase name="Reset password link screen can be rendered" file="Password Reset (Tests\Feature\Auth\PasswordReset)::Reset password link screen can be rendered" class="Tests\Feature\Auth\PasswordResetTest" classname="Tests.Feature.Auth.PasswordResetTest" assertions="1" time="0.032657"/>
+        <testcase name="Reset password link can be requested" file="Password Reset (Tests\Feature\Auth\PasswordReset)::Reset password link can be requested" class="Tests\Feature\Auth\PasswordResetTest" classname="Tests.Feature.Auth.PasswordResetTest" assertions="1" time="0.238609"/>
+        <testcase name="Reset password screen can be rendered" file="Password Reset (Tests\Feature\Auth\PasswordReset)::Reset password screen can be rendered" class="Tests\Feature\Auth\PasswordResetTest" classname="Tests.Feature.Auth.PasswordResetTest" assertions="2" time="0.240464"/>
+        <testcase name="Password can be reset with valid token" file="Password Reset (Tests\Feature\Auth\PasswordReset)::Password can be reset with valid token" class="Tests\Feature\Auth\PasswordResetTest" classname="Tests.Feature.Auth.PasswordResetTest" assertions="4" time="0.252514"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\Auth\PasswordUpdateTest" file="Password Update (Tests\Feature\Auth\PasswordUpdate)" tests="2" assertions="8" errors="0" failures="0" skipped="0" time="0.101902">
+        <testcase name="Password can be updated" file="Password Update (Tests\Feature\Auth\PasswordUpdate)::Password can be updated" class="Tests\Feature\Auth\PasswordUpdateTest" classname="Tests.Feature.Auth.PasswordUpdateTest" assertions="4" time="0.068865"/>
+        <testcase name="Correct password must be provided to update password" file="Password Update (Tests\Feature\Auth\PasswordUpdate)::Correct password must be provided to update password" class="Tests\Feature\Auth\PasswordUpdateTest" classname="Tests.Feature.Auth.PasswordUpdateTest" assertions="4" time="0.033037"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\Auth\RegistrationTest" file="Registration (Tests\Feature\Auth\Registration)" tests="2" assertions="4" errors="0" failures="0" skipped="0" time="0.064359">
+        <testcase name="Registration screen can be rendered" file="Registration (Tests\Feature\Auth\Registration)::Registration screen can be rendered" class="Tests\Feature\Auth\RegistrationTest" classname="Tests.Feature.Auth.RegistrationTest" assertions="1" time="0.033999"/>
+        <testcase name="New users can register" file="Registration (Tests\Feature\Auth\Registration)::New users can register" class="Tests\Feature\Auth\RegistrationTest" classname="Tests.Feature.Auth.RegistrationTest" assertions="3" time="0.030360"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\Auth\StaffAuthTest" file="tests\Feature\Auth\StaffAuthTest.php" tests="6" assertions="20" errors="0" failures="0" skipped="0" time="0.422897">
+        <testcase name="it shows the staff login page" file="tests\Feature\Auth\StaffAuthTest.php::it shows the staff login page" class="Tests\Feature\Auth\StaffAuthTest" classname="Tests.Feature.Auth.StaffAuthTest" assertions="1" time="0.032220"/>
+        <testcase name="it logs in a valid rdc_clerk and redirects to orders" file="tests\Feature\Auth\StaffAuthTest.php::it logs in a valid rdc_clerk and redirects to orders" class="Tests\Feature\Auth\StaffAuthTest" classname="Tests.Feature.Auth.StaffAuthTest" assertions="5" time="0.032992"/>
+        <testcase name="it logs in a valid hq_admin and redirects to admin dashboard" file="tests\Feature\Auth\StaffAuthTest.php::it logs in a valid hq_admin and redirects to admin dashboard" class="Tests\Feature\Auth\StaffAuthTest" classname="Tests.Feature.Auth.StaffAuthTest" assertions="5" time="0.032815"/>
+        <testcase name="it rejects invalid credentials" file="tests\Feature\Auth\StaffAuthTest.php::it rejects invalid credentials" class="Tests\Feature\Auth\StaffAuthTest" classname="Tests.Feature.Auth.StaffAuthTest" assertions="3" time="0.242093"/>
+        <testcase name="it blocks a retail_customer from staff login" file="tests\Feature\Auth\StaffAuthTest.php::it blocks a retail_customer from staff login" class="Tests\Feature\Auth\StaffAuthTest" classname="Tests.Feature.Auth.StaffAuthTest" assertions="3" time="0.046574"/>
+        <testcase name="it logs out successfully" file="tests\Feature\Auth\StaffAuthTest.php::it logs out successfully" class="Tests\Feature\Auth\StaffAuthTest" classname="Tests.Feature.Auth.StaffAuthTest" assertions="3" time="0.036203"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\Commands\CancelAbandonedOrdersTest" file="Cancel Abandoned Orders (Tests\Feature\Commands\CancelAbandonedOrders)" tests="4" assertions="7" errors="0" failures="0" skipped="0" time="0.165182">
+        <testcase name="It cancels orders pending longer than threshold" file="Cancel Abandoned Orders (Tests\Feature\Commands\CancelAbandonedOrders)::It cancels orders pending longer than threshold" class="Tests\Feature\Commands\CancelAbandonedOrdersTest" classname="Tests.Feature.Commands.CancelAbandonedOrdersTest" assertions="3" time="0.052699"/>
+        <testcase name="Dry run shows orders without cancelling them" file="Cancel Abandoned Orders (Tests\Feature\Commands\CancelAbandonedOrders)::Dry run shows orders without cancelling them" class="Tests\Feature\Commands\CancelAbandonedOrdersTest" classname="Tests.Feature.Commands.CancelAbandonedOrdersTest" assertions="1" time="0.034954"/>
+        <testcase name="Respects custom hours option" file="Cancel Abandoned Orders (Tests\Feature\Commands\CancelAbandonedOrders)::Respects custom hours option" class="Tests\Feature\Commands\CancelAbandonedOrdersTest" classname="Tests.Feature.Commands.CancelAbandonedOrdersTest" assertions="2" time="0.043188"/>
+        <testcase name="Does not cancel confirmed orders" file="Cancel Abandoned Orders (Tests\Feature\Commands\CancelAbandonedOrders)::Does not cancel confirmed orders" class="Tests\Feature\Commands\CancelAbandonedOrdersTest" classname="Tests.Feature.Commands.CancelAbandonedOrdersTest" assertions="1" time="0.034341"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\Commands\CheckLowStockTest" file="Check Low Stock (Tests\Feature\Commands\CheckLowStock)" tests="3" assertions="4" errors="0" failures="0" skipped="0" time="0.103504">
+        <testcase name="It detects products below reorder level" file="Check Low Stock (Tests\Feature\Commands\CheckLowStock)::It detects products below reorder level" class="Tests\Feature\Commands\CheckLowStockTest" classname="Tests.Feature.Commands.CheckLowStockTest" assertions="2" time="0.036534"/>
+        <testcase name="It fires low stock event with notify flag" file="Check Low Stock (Tests\Feature\Commands\CheckLowStock)::It fires low stock event with notify flag" class="Tests\Feature\Commands\CheckLowStockTest" classname="Tests.Feature.Commands.CheckLowStockTest" assertions="1" time="0.031266"/>
+        <testcase name="It reports clean bill of health when stock is healthy" file="Check Low Stock (Tests\Feature\Commands\CheckLowStock)::It reports clean bill of health when stock is healthy" class="Tests\Feature\Commands\CheckLowStockTest" classname="Tests.Feature.Commands.CheckLowStockTest" assertions="1" time="0.035705"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\Commands\CommandIntegrationTest" file="tests\Feature\Commands\CommandIntegrationTest.php" tests="5" assertions="13" errors="0" failures="0" skipped="0" time="0.231122">
+        <testcase name="it full abandoned order flow: create then age then cancel then inventory restored" file="tests\Feature\Commands\CommandIntegrationTest.php::it full abandoned order flow: create then age then cancel then inventory restored" class="Tests\Feature\Commands\CommandIntegrationTest" classname="Tests.Feature.Commands.CommandIntegrationTest" assertions="3" time="0.073153"/>
+        <testcase name="it inventory sync detects and fixes real discrepancy" file="tests\Feature\Commands\CommandIntegrationTest.php::it inventory sync detects and fixes real discrepancy" class="Tests\Feature\Commands\CommandIntegrationTest" classname="Tests.Feature.Commands.CommandIntegrationTest" assertions="3" time="0.038839"/>
+        <testcase name="it delivery timeout command marks stale deliveries failed" file="tests\Feature\Commands\CommandIntegrationTest.php::it delivery timeout command marks stale deliveries failed" class="Tests\Feature\Commands\CommandIntegrationTest" classname="Tests.Feature.Commands.CommandIntegrationTest" assertions="2" time="0.047411"/>
+        <testcase name="it daily sales report command outputs correct revenue" file="tests\Feature\Commands\CommandIntegrationTest.php::it daily sales report command outputs correct revenue" class="Tests\Feature\Commands\CommandIntegrationTest" classname="Tests.Feature.Commands.CommandIntegrationTest" assertions="1" time="0.038325"/>
+        <testcase name="it audit prune removes old records and logs the action" file="tests\Feature\Commands\CommandIntegrationTest.php::it audit prune removes old records and logs the action" class="Tests\Feature\Commands\CommandIntegrationTest" classname="Tests.Feature.Commands.CommandIntegrationTest" assertions="4" time="0.033394"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\Commands\GenerateDailySalesReportTest" file="Generate Daily Sales Report (Tests\Feature\Commands\GenerateDailySalesReport)" tests="3" assertions="5" errors="0" failures="0" skipped="0" time="0.106104">
+        <testcase name="It generates the daily sales report summary" file="Generate Daily Sales Report (Tests\Feature\Commands\GenerateDailySalesReport)::It generates the daily sales report summary" class="Tests\Feature\Commands\GenerateDailySalesReportTest" classname="Tests.Feature.Commands.GenerateDailySalesReportTest" assertions="2" time="0.042857"/>
+        <testcase name="It sends the report via email with email flag" file="Generate Daily Sales Report (Tests\Feature\Commands\GenerateDailySalesReport)::It sends the report via email with email flag" class="Tests\Feature\Commands\GenerateDailySalesReportTest" classname="Tests.Feature.Commands.GenerateDailySalesReportTest" assertions="1" time="0.031168"/>
+        <testcase name="It respects the custom date option" file="Generate Daily Sales Report (Tests\Feature\Commands\GenerateDailySalesReport)::It respects the custom date option" class="Tests\Feature\Commands\GenerateDailySalesReportTest" classname="Tests.Feature.Commands.GenerateDailySalesReportTest" assertions="2" time="0.032079"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\Commands\ProcessDeliveryTimeoutsTest" file="Process Delivery Timeouts (Tests\Feature\Commands\ProcessDeliveryTimeouts)" tests="3" assertions="6" errors="0" failures="0" skipped="0" time="0.132856">
+        <testcase name="It marks stale in transit deliveries as failed" file="Process Delivery Timeouts (Tests\Feature\Commands\ProcessDeliveryTimeouts)::It marks stale in transit deliveries as failed" class="Tests\Feature\Commands\ProcessDeliveryTimeoutsTest" classname="Tests.Feature.Commands.ProcessDeliveryTimeoutsTest" assertions="3" time="0.050406"/>
+        <testcase name="It respects custom hours option" file="Process Delivery Timeouts (Tests\Feature\Commands\ProcessDeliveryTimeouts)::It respects custom hours option" class="Tests\Feature\Commands\ProcessDeliveryTimeoutsTest" classname="Tests.Feature.Commands.ProcessDeliveryTimeoutsTest" assertions="2" time="0.043767"/>
+        <testcase name="Dry run shows timed out deliveries without changes" file="Process Delivery Timeouts (Tests\Feature\Commands\ProcessDeliveryTimeouts)::Dry run shows timed out deliveries without changes" class="Tests\Feature\Commands\ProcessDeliveryTimeoutsTest" classname="Tests.Feature.Commands.ProcessDeliveryTimeoutsTest" assertions="1" time="0.038683"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\Commands\PruneAuditLogsTest" file="Prune Audit Logs (Tests\Feature\Commands\PruneAuditLogs)" tests="3" assertions="6" errors="0" failures="0" skipped="0" time="0.081614">
+        <testcase name="It deletes audit logs older than threshold" file="Prune Audit Logs (Tests\Feature\Commands\PruneAuditLogs)::It deletes audit logs older than threshold" class="Tests\Feature\Commands\PruneAuditLogsTest" classname="Tests.Feature.Commands.PruneAuditLogsTest" assertions="3" time="0.029173"/>
+        <testcase name="Dry run counts without deleting" file="Prune Audit Logs (Tests\Feature\Commands\PruneAuditLogs)::Dry run counts without deleting" class="Tests\Feature\Commands\PruneAuditLogsTest" classname="Tests.Feature.Commands.PruneAuditLogsTest" assertions="2" time="0.026150"/>
+        <testcase name="It records the prune action in audit log" file="Prune Audit Logs (Tests\Feature\Commands\PruneAuditLogs)::It records the prune action in audit log" class="Tests\Feature\Commands\PruneAuditLogsTest" classname="Tests.Feature.Commands.PruneAuditLogsTest" assertions="1" time="0.026291"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\Commands\SendOverdueInvoiceRemindersTest" file="Send Overdue Invoice Reminders (Tests\Feature\Commands\SendOverdueInvoiceReminders)" tests="3" assertions="6" errors="0" failures="0" skipped="0" time="0.098493">
+        <testcase name="It sends reminders for overdue invoices" file="Send Overdue Invoice Reminders (Tests\Feature\Commands\SendOverdueInvoiceReminders)::It sends reminders for overdue invoices" class="Tests\Feature\Commands\SendOverdueInvoiceRemindersTest" classname="Tests.Feature.Commands.SendOverdueInvoiceRemindersTest" assertions="2" time="0.035517"/>
+        <testcase name="Dry run shows invoices without sending reminders" file="Send Overdue Invoice Reminders (Tests\Feature\Commands\SendOverdueInvoiceReminders)::Dry run shows invoices without sending reminders" class="Tests\Feature\Commands\SendOverdueInvoiceRemindersTest" classname="Tests.Feature.Commands.SendOverdueInvoiceRemindersTest" assertions="2" time="0.030104"/>
+        <testcase name="Skips paid invoices" file="Send Overdue Invoice Reminders (Tests\Feature\Commands\SendOverdueInvoiceReminders)::Skips paid invoices" class="Tests\Feature\Commands\SendOverdueInvoiceRemindersTest" classname="Tests.Feature.Commands.SendOverdueInvoiceRemindersTest" assertions="2" time="0.032872"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\Commands\SyncInventoryAvailabilityTest" file="Sync Inventory Availability (Tests\Feature\Commands\SyncInventoryAvailability)" tests="3" assertions="6" errors="0" failures="0" skipped="0" time="0.105583">
+        <testcase name="It detects quantity available discrepancies" file="Sync Inventory Availability (Tests\Feature\Commands\SyncInventoryAvailability)::It detects quantity available discrepancies" class="Tests\Feature\Commands\SyncInventoryAvailabilityTest" classname="Tests.Feature.Commands.SyncInventoryAvailabilityTest" assertions="2" time="0.042679"/>
+        <testcase name="It fixes discrepancies with fix flag" file="Sync Inventory Availability (Tests\Feature\Commands\SyncInventoryAvailability)::It fixes discrepancies with fix flag" class="Tests\Feature\Commands\SyncInventoryAvailabilityTest" classname="Tests.Feature.Commands.SyncInventoryAvailabilityTest" assertions="3" time="0.034150"/>
+        <testcase name="It reports no issues when inventory is consistent" file="Sync Inventory Availability (Tests\Feature\Commands\SyncInventoryAvailability)::It reports no issues when inventory is consistent" class="Tests\Feature\Commands\SyncInventoryAvailabilityTest" classname="Tests.Feature.Commands.SyncInventoryAvailabilityTest" assertions="1" time="0.028755"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\Database\DatabaseIntegrityTest" file="tests\Feature\Database\DatabaseIntegrityTest.php" tests="8" assertions="30" errors="0" failures="0" skipped="0" time="0.453695">
+        <testcase name="it placing an order creates correct inventory_movement records after dispatch" file="tests\Feature\Database\DatabaseIntegrityTest.php::it placing an order creates correct inventory_movement records after dispatch" class="Tests\Feature\Database\DatabaseIntegrityTest" classname="Tests.Feature.Database.DatabaseIntegrityTest" assertions="1" time="0.058596"/>
+        <testcase name="it stock transfer creates movement records for both RDCs" file="tests\Feature\Database\DatabaseIntegrityTest.php::it stock transfer creates movement records for both RDCs" class="Tests\Feature\Database\DatabaseIntegrityTest" classname="Tests.Feature.Database.DatabaseIntegrityTest" assertions="2" time="0.060371"/>
+        <testcase name="it inventory quantities stay consistent after concurrent reservations" file="tests\Feature\Database\DatabaseIntegrityTest.php::it inventory quantities stay consistent after concurrent reservations" class="Tests\Feature\Database\DatabaseIntegrityTest" classname="Tests.Feature.Database.DatabaseIntegrityTest" assertions="5" time="0.053753"/>
+        <testcase name="it order_items line_total matches quantity times unit_price" file="tests\Feature\Database\DatabaseIntegrityTest.php::it order_items line_total matches quantity times unit_price" class="Tests\Feature\Database\DatabaseIntegrityTest" classname="Tests.Feature.Database.DatabaseIntegrityTest" assertions="4" time="0.053308"/>
+        <testcase name="it invoice total_amount matches order total_amount" file="tests\Feature\Database\DatabaseIntegrityTest.php::it invoice total_amount matches order total_amount" class="Tests\Feature\Database\DatabaseIntegrityTest" classname="Tests.Feature.Database.DatabaseIntegrityTest" assertions="4" time="0.072058"/>
+        <testcase name="it payment amount_paid updates correctly on partial payments" file="tests\Feature\Database\DatabaseIntegrityTest.php::it payment amount_paid updates correctly on partial payments" class="Tests\Feature\Database\DatabaseIntegrityTest" classname="Tests.Feature.Database.DatabaseIntegrityTest" assertions="10" time="0.050667"/>
+        <testcase name="it soft deleted products do not appear in active product listings" file="tests\Feature\Database\DatabaseIntegrityTest.php::it soft deleted products do not appear in active product listings" class="Tests\Feature\Database\DatabaseIntegrityTest" classname="Tests.Feature.Database.DatabaseIntegrityTest" assertions="2" time="0.044775"/>
+        <testcase name="it cancelled order order_items remain in database for records" file="tests\Feature\Database\DatabaseIntegrityTest.php::it cancelled order order_items remain in database for records" class="Tests\Feature\Database\DatabaseIntegrityTest" classname="Tests.Feature.Database.DatabaseIntegrityTest" assertions="2" time="0.060167"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\ExampleTest" file="Example (Tests\Feature\Example)" tests="1" assertions="0" errors="1" failures="0" skipped="0" time="0.000000">
+        <testcase name="The application returns a successful response" file="Example (Tests\Feature\Example)::The application returns a successful response" class="Tests\Feature\ExampleTest" classname="Tests.Feature.ExampleTest" assertions="0" time="0.000000">
+          <error type="Illuminate\Database\QueryException">The application returns a successful responseIlluminate\Database\QueryException: SQLSTATE[HY000]: General error: 1 no such table: roles (Connection: sqlite, Database: :memory:, SQL: select * from "roles" where ("name" = hq_admin and "guard_name" = web) limit 1)&#13;
+at vendor\laravel\framework\src\Illuminate\Database\Connection.php:420
+at vendor\laravel\framework\src\Illuminate\Database\Connection.php:827
+at vendor\laravel\framework\src\Illuminate\Database\Connection.php:794
+at vendor\laravel\framework\src\Illuminate\Database\Connection.php:411
+at vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3505
+at vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3490
+at vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:4080
+at vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3489
+at vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:902
+at vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:884
+at vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:366
+at vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:708
+at vendor\laravel\framework\src\Illuminate\Support\Traits\ForwardsCalls.php:23
+at vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2540
+at vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2556
+at tests\TestCase.php:18
+Caused by
+PDOException: SQLSTATE[HY000]: General error: 1 no such table: roles
+
+at vendor\laravel\framework\src\Illuminate\Database\Connection.php:420
+at vendor\laravel\framework\src\Illuminate\Database\Connection.php:827
+at vendor\laravel\framework\src\Illuminate\Database\Connection.php:794
+at vendor\laravel\framework\src\Illuminate\Database\Connection.php:411
+at vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3505
+at vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3490
+at vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:4080
+at vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php:3489
+at vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:902
+at vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:884
+at vendor\laravel\framework\src\Illuminate\Database\Concerns\BuildsQueries.php:366
+at vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php:708
+at vendor\laravel\framework\src\Illuminate\Support\Traits\ForwardsCalls.php:23
+at vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2540
+at vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php:2556
+at tests\TestCase.php:18</error>
+        </testcase>
+      </testsuite>
+      <testsuite name="Tests\Feature\Flows\DebugOrderTest" file="Debug Order (Tests\Feature\Flows\DebugOrder)" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Feature\Flows\OrderLifecycleTest" file="tests\Feature\Flows\OrderLifecycleTest.php" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Feature\Flows\ReturnLifecycleTest" file="tests\Feature\Flows\ReturnLifecycleTest.php" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Feature\Flows\StockTransferLifecycleTest" file="tests\Feature\Flows\StockTransferLifecycleTest.php" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Feature\Mail\MailablesTest" file="tests\Feature\Mail\MailablesTest.php" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Feature\ProfileTest" file="Profile (Tests\Feature\Profile)" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Feature\Queue\QueuedJobsTest" file="tests\Feature\Queue\QueuedJobsTest.php" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Feature\Security\IdorTest" file="tests\Feature\Security\IdorTest.php" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+      <testsuite name="Tests\Feature\Security\RoleEscalationTest" file="tests\Feature\Security\RoleEscalationTest.php" tests="0" assertions="0" errors="0" failures="0" skipped="0" time="0.000000"/>
+    </testsuite>
+  </testsuite>
+</testsuites>
